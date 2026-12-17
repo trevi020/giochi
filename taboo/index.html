@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1C2A5E">
+<title>Taboo</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   TABOO · tema "Neve e Mezzanotte"
+   Tutta l'interfaccia vive in un "palco" (#stage) di misura fissa
+   (1280 di larghezza in orizzontale, 720 in verticale) che viene scalato
+   per riempire lo schermo: niente scorrimento, su tablet, TV o telefono.
+   ===================================================================== */
+:root{
+  --night:#1C2A5E; --night-deep:#0D1533; --ink:#1A1A1A; --white:#FFFFFF;
+  --yellow:#FFE14D; --red:#D83A34; --green:#239157; --chip:#EEF2FB;
+  --b:3px solid var(--ink); --sh:5px 5px 0 var(--ink); --sh-n:4px 4px 0 var(--night-deep);
+  --font:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --k:1;   /* fattore di scala verticale, calcolato in JS in base all'altezza disponibile */
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:var(--night);color:var(--white);font-family:var(--font);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+input,textarea{user-select:text;-webkit-user-select:text}
+button,input,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.hidden{display:none!important}
+
+/* ---------- neve: collina e fiocchi (dietro a tutto, a tutto schermo) ---------- */
+.hill{position:fixed;left:0;right:0;bottom:0;height:13vh;max-height:150px;min-height:60px;z-index:0;pointer-events:none}
+.hill svg{width:100%;height:100%;display:block}
+#snow{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+@keyframes snowfall{from{transform:translateY(calc(-1 * var(--y) - 30px))}to{transform:translateY(calc(var(--h) + 30px - var(--y)))}}
+@keyframes snowsway{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.flake{position:absolute;animation:snowfall linear infinite}
+.flake i{display:block;border-radius:50%;background:#fff;animation:snowsway ease-in-out infinite alternate}
+
+/* ---------- palco scalato ---------- */
+#stage{position:fixed;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;z-index:2}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;gap:calc(16px * var(--k));padding:calc(22px * var(--k)) 32px calc(20px * var(--k))}
+.screen.on{display:flex}
+body.portrait .screen{padding:calc(24px * var(--k)) 26px calc(24px * var(--k))}
+
+/* ---------- pezzi comuni ---------- */
+.logo{display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:var(--ink);border:var(--b);border-radius:14px;padding:5px 15px;font-weight:800;font-size:28px;letter-spacing:2px;box-shadow:var(--sh);white-space:nowrap}
+.logo span{background:var(--ink);color:var(--yellow);border-radius:8px;padding:2px 8px;font-size:15px;letter-spacing:0}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-shrink:0}
+.pill{background:var(--white);color:var(--ink);border:var(--b);border-radius:14px;padding:9px 14px;font-weight:700;font-size:16px;white-space:nowrap}
+a.icon-btn{text-decoration:none}
+.icon-btn{width:50px;height:50px;flex-shrink:0;border-radius:14px;border:var(--b);background:var(--white);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--sh)}
+.icon-btn:active{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+.icon-btn svg{width:22px;height:22px}
+.fs-exit{display:none}
+body.fs .fs-enter{display:none}
+body.fs .fs-exit{display:block}
+.top-actions{display:flex;gap:12px;align-items:center}
+.btn{min-height:56px;padding:0 26px;border:4px solid var(--ink);border-radius:18px;background:var(--white);color:var(--ink);font-weight:800;font-size:20px;text-transform:uppercase;box-shadow:6px 6px 0 var(--ink);transition:transform .08s,box-shadow .08s;white-space:nowrap}
+.btn:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+.btn.yellow{background:var(--yellow)}
+.btn.green{background:var(--green);color:var(--white)}
+.btn.big{min-height:calc(70px * var(--k));font-size:24px;padding:0 40px}
+.panel{background:var(--white);color:var(--ink);border:4px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--night-deep);padding:18px 20px}
+.kicker{font-size:15px;font-weight:700;letter-spacing:3px;color:var(--yellow);text-transform:uppercase}
+
+/* ---------- CONFIGURAZIONE ---------- */
+.setup-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px}
+body.portrait .setup-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+.setup-grid .panel{min-height:0;overflow:auto;display:flex;flex-direction:column}
+.setup-grid h2{margin:0 0 6px;font-size:22px;font-weight:800;text-transform:uppercase}
+.setup-grid h3{margin:12px 0 6px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#4A4F63}
+.team-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 0;border-bottom:2px dashed #D5DAE8}
+.team-row:last-child{border-bottom:none}
+.swatch{width:42px;height:42px;border-radius:12px;border:var(--b)}
+.team-line{display:flex;gap:10px;align-items:center}
+.team-line input{flex:1;min-width:0}
+input[type=text],input[type=number],textarea{width:100%;background:#F6F8FD;border:var(--b);border-radius:12px;padding:8px 12px;color:var(--ink);font-size:17px}
+textarea{margin-top:6px;resize:none;height:42px;font-size:15px;line-height:1.3}
+.colors{display:flex;gap:5px;flex-shrink:0}
+.colors button{width:26px;height:26px;border-radius:8px;border:3px solid transparent;padding:0}
+.colors button[aria-pressed="true"]{border-color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.del{width:42px;height:42px;border-radius:12px;border:var(--b);background:#fff;color:var(--ink);font-weight:800}
+.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.field label{display:block;font-size:12.5px;font-weight:600;color:#4A4F63;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{min-height:36px;padding:0 12px;border-radius:11px;border:var(--b);background:#fff;color:var(--ink);font-size:14px;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--yellow);box-shadow:3px 3px 0 var(--ink)}
+.setup-note{font-size:13px;color:#4A4F63;margin:8px 0 0}
+.setup-foot{display:flex;justify-content:center;align-items:center;gap:18px;flex-shrink:0}
+.linkbtn{background:none;border:none;padding:0 2px;color:#2F6BE0;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.cards-count{margin-top:8px;font-size:14px;font-weight:700;color:#4A4F63}
+
+/* ---------- TOCCA A ---------- */
+.ready{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(20px * var(--k));text-align:center}
+.team-badge{display:inline-block;background:var(--team);color:#fff;border:4px solid var(--ink);border-radius:24px;padding:8px 36px;font-weight:800;font-size:calc(84px * var(--k));line-height:1.05;text-transform:uppercase;box-shadow:8px 8px 0 var(--ink);max-width:100%;overflow-wrap:anywhere}
+.who{font-size:22px;font-weight:600;line-height:1.6}
+.who b{background:var(--yellow);color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:1px 8px;white-space:nowrap}
+.keys{font-size:14px;color:#C9D1EE}
+.keys kbd{display:inline-block;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:0 6px;font-family:inherit;font-weight:700}
+body.touch .keys{display:none}
+
+/* ---------- punteggi ---------- */
+.scores{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;min-width:0}
+.score{display:flex;align-items:center;gap:10px;background:var(--team);color:#fff;border:var(--b);border-radius:16px;padding:4px 16px;opacity:.85}
+.score.on{opacity:1;box-shadow:var(--sh)}
+.score .n{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.score .t{font-size:15px;font-weight:700;text-transform:uppercase;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs{font-weight:800;font-size:16px}
+.scores.many .score{padding:3px 12px}.scores.many .score .n{font-size:28px}.scores.many .score .t{max-width:100px;font-size:13px}.scores.many .vs{display:none}
+body.portrait #playScores{order:3;flex-basis:100%}
+body.portrait #scr-play .topbar{flex-wrap:wrap;row-gap:calc(14px * var(--k))}
+
+/* ---------- GIOCO ---------- */
+.timebar{flex-shrink:0;height:20px;background:#fff;border:var(--b);border-radius:12px;overflow:hidden}
+.timebar i{display:block;height:100%;width:100%;background:var(--yellow);transition:width .1s linear}
+.timebar.low i{background:var(--red)}
+.play-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) calc(430px * var(--k)) minmax(0,1fr);grid-template-areas:"clock card stats";gap:32px;align-items:center}
+.clock{grid-area:clock;display:flex;flex-direction:column;align-items:center;gap:8px}
+.clock .num{font-size:calc(118px * var(--k));font-weight:800;line-height:1;font-variant-numeric:tabular-nums;text-shadow:5px 5px 0 var(--night-deep)}
+.clock.low .num{color:var(--yellow);animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.07)}}
+.clock .lbl{font-size:15px;font-weight:700;letter-spacing:2px;color:var(--yellow)}
+.describer{background:var(--yellow);color:var(--ink);border:var(--b);border-radius:10px;padding:5px 12px;font-weight:700;font-size:16px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-wrap{grid-area:card;position:relative;width:100%;justify-self:center}
+.card{position:relative;background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:28px;box-shadow:10px 10px 0 var(--night-deep);transform:rotate(-1.5deg)}
+.card .cap{position:absolute;left:-4px;top:-14px;width:calc(100% + 8px);height:34px}
+.card-head{background:var(--red);color:#fff;padding:calc(28px * var(--k)) 22px calc(18px * var(--k));text-align:center;border-bottom:4px solid var(--ink);border-radius:24px 24px 0 0}
+.card-cat{font-size:calc(13px * var(--k));font-weight:700;letter-spacing:2px;color:#FFE7A0;text-transform:uppercase}
+.card-word{font-size:calc(var(--wf, 50px) * var(--k));font-weight:800;line-height:1.06;text-transform:uppercase;overflow-wrap:anywhere}
+.card-tabu{list-style:none;margin:0;padding:calc(16px * var(--k)) 24px calc(20px * var(--k));display:flex;flex-direction:column;gap:calc(7px * var(--k));text-align:center;font-size:calc(23px * var(--k));font-weight:700}
+.card-tabu li{background:var(--chip);border-radius:12px;padding:calc(7px * var(--k)) 8px}
+.card.enter{animation:cardIn .3s ease-out}
+@keyframes cardIn{from{transform:rotate(-1.5deg) translateY(22px) scale(.95);opacity:.3}}
+.veil{position:absolute;inset:-6px;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--night);border:4px dashed #fff;border-radius:28px;font-size:34px;font-weight:800;text-transform:uppercase}
+.stats{grid-area:stats;display:flex;flex-direction:column;gap:12px}
+.stat{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;color:var(--ink);border:var(--b);border-radius:14px;padding:calc(11px * var(--k)) 16px;font-size:17px;font-weight:700;box-shadow:var(--sh-n)}
+.stat b{font-size:22px;font-variant-numeric:tabular-nums}
+.actions{flex-shrink:0;display:flex;justify-content:center;gap:24px}
+.act{height:calc(72px * var(--k));min-height:58px;min-width:210px;padding:0 22px;border:4px solid var(--ink);border-radius:20px;font-size:26px;font-weight:800;text-transform:uppercase;box-shadow:6px 6px 0 var(--ink);transition:transform .08s,box-shadow .08s;white-space:nowrap}
+.act:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+.act small{font-size:.75em}
+.act.tabu{background:var(--ink);color:var(--yellow);box-shadow:6px 6px 0 var(--red)}
+.act.tabu:active{box-shadow:3px 3px 0 var(--red)}
+.act.passo{background:#fff;color:var(--ink)}
+.act.ok{min-width:290px;background:var(--green);color:#fff}
+.flash{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0}
+.flash.go{animation:flash .45s ease-out}
+@keyframes flash{from{opacity:.3}to{opacity:0}}
+
+/* gioco in verticale */
+body.portrait .play-grid{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"clock stats" "card card";gap:calc(22px * var(--k)) 22px;align-items:center}
+body.portrait .clock{flex-direction:row;gap:16px;justify-content:flex-start}
+body.portrait .clock .lbl{display:none}
+body.portrait .clock .num{font-size:calc(96px * var(--k));min-width:1.3em;text-align:center}
+body.portrait .clock .describer{max-width:200px}
+body.portrait .stats{flex-direction:row;gap:10px}
+body.portrait .stat{flex:1;flex-direction:column;gap:0;text-align:center;padding:8px 6px;font-size:14px}
+body.portrait .card-wrap{width:600px;max-width:100%;align-self:center}
+body.portrait .card-word{font-size:calc(var(--wf, 58px) * var(--k))}
+body.portrait .card-tabu{font-size:calc(29px * var(--k));gap:calc(10px * var(--k));padding:calc(22px * var(--k)) 30px calc(26px * var(--k))}
+body.portrait .card-tabu li{padding:calc(10px * var(--k)) 8px}
+body.portrait .card-head{padding:calc(34px * var(--k)) 22px calc(24px * var(--k))}
+body.portrait .actions{gap:14px}
+body.portrait .act{flex:1;min-width:0;height:calc(92px * var(--k));font-size:26px;padding:0 8px}
+body.portrait .act.ok{flex:1.35}
+
+/* ---------- RIEPILOGO ---------- */
+.recap{flex:1;min-height:0;width:100%;max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.recap-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-shrink:0}
+.recap-team{font-size:28px!important;padding:5px 20px!important;margin-top:6px;box-shadow:5px 5px 0 var(--ink)!important}
+.recap-pts{font-size:64px;font-weight:800;line-height:1;text-shadow:5px 5px 0 var(--night-deep);font-variant-numeric:tabular-nums}
+.recap-hint{margin:0;font-size:15px;color:#C9D1EE;flex-shrink:0}
+.loglist{flex:1;min-height:0;overflow:auto;list-style:none;margin:0;padding:2px 8px 8px 2px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+body.portrait .loglist{grid-template-columns:minmax(0,1fr)}
+.loglist button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border:var(--b);border-radius:14px;background:#fff;color:var(--ink);text-align:left;font-size:18px;font-weight:700;box-shadow:var(--sh-n)}
+.loglist button span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{font-size:13px;font-weight:800;padding:4px 10px;border-radius:10px;border:2px solid var(--ink);white-space:nowrap;flex-shrink:0}
+.b-ok{background:var(--green);color:#fff}
+.b-tabu{background:var(--red);color:#fff}
+.b-passo{background:var(--yellow);color:var(--ink)}
+.b-tempo{background:#fff;color:#4A4F63;border-style:dashed}
+.recap-foot{display:flex;justify-content:center;flex-shrink:0;padding-top:4px}
+
+/* ---------- FINE ---------- */
+.end{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(22px * var(--k));text-align:center}
+.rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;width:min(480px,100%)}
+.rank li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(11px * var(--k)) 18px;background:#fff;color:var(--ink);border:var(--b);border-radius:14px;font-size:20px;font-weight:700;box-shadow:var(--sh-n)}
+.rank li i{display:inline-block;width:14px;height:14px;border-radius:7px;border:2px solid var(--ink);margin-right:8px;vertical-align:middle}
+.confetti{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;border:1.5px solid var(--ink);animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+/* ---------- MENU / AVVISI (dentro il palco, scalati con lui) ---------- */
+.overlay{position:absolute;inset:0;z-index:20;background:rgba(13,21,51,.72);display:flex;align-items:center;justify-content:center;padding:20px}
+.dialog{width:min(560px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:14px}
+.dialog h2{margin:0;font-size:24px;text-transform:uppercase}
+.adj{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:2px dashed #D5DAE8;font-size:18px}
+.adj .ctr{display:flex;align-items:center;gap:10px}
+.adj .ctr button{width:48px;height:48px;border-radius:12px;border:var(--b);background:#fff;font-size:24px;font-weight:800}
+.adj .ctr b{min-width:46px;text-align:center;font-size:24px;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.dialog .btn{min-height:52px;font-size:16px;padding:0 16px;box-shadow:4px 4px 0 var(--ink)}
+.toast{position:absolute;left:50%;top:96px;z-index:30;transform:translateX(-50%);max-width:90%;background:var(--yellow);color:var(--ink);border:var(--b);border-radius:14px;padding:12px 20px;font-weight:700;font-size:17px;box-shadow:var(--sh);text-align:center}
+.loading{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-weight:600;font-size:18px}
+.spinner{width:46px;height:46px;border-radius:50%;border:5px solid rgba(255,255,255,.25);border-top-color:var(--yellow);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media (prefers-reduced-motion:reduce){
+  .flake,.flake i,.card.enter,.clock.low .num,.flash.go,.confetti i{animation:none}
+  .spinner{animation-duration:3s}
+  .timebar i{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="hill" aria-hidden="true">
+  <svg viewBox="0 0 1280 150" preserveAspectRatio="none"><path d="M0 70 Q200 20 420 64 T860 54 T1280 60 V150 H0z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+</div>
+<div id="snow" aria-hidden="true"></div>
+
+<!-- Icona riutilizzata dai pulsanti "schermo intero" -->
+<template id="fsIcon">
+  <svg class="fs-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  <svg class="fs-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+</template>
+
+<div id="stage">
+
+<!-- CARICAMENTO -->
+<section class="screen on" id="scr-loading">
+  <div class="loading"><div class="spinner" aria-hidden="true"></div><div id="loadMsg" style="max-width:760px;text-align:center">Carico il mazzo dal foglio…</div><button class="btn yellow hidden" id="btnRetry" onclick="init()">Riprova</button></div>
+</section>
+
+<!-- CONFIGURAZIONE -->
+<section class="screen" id="scr-setup">
+  <header class="topbar">
+    <div class="logo">TABOO<span class="year"></span></div>
+    <div class="top-actions">
+      <button class="btn hidden" id="btnResume">Riprendi partita</button>
+      <a class="icon-btn home-link" href="../" aria-label="Tutti i giochi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+            <button class="icon-btn" data-fs aria-label="Schermo intero"></button>
+    </div>
+  </header>
+  <div class="setup-grid">
+    <div class="panel">
+      <h2>Squadre</h2>
+      <div id="teamList"></div>
+      <div class="row" style="margin-top:10px;align-items:center"><button class="btn" id="btnAddTeam" style="min-height:46px;font-size:16px;box-shadow:4px 4px 0 var(--ink)">+ Squadra</button></div>
+      <p class="setup-note">Giocatori facoltativi, separati da virgola o uno per riga: servono per far ruotare chi descrive.</p>
+    </div>
+    <div class="panel">
+      <h2>Regole</h2>
+      <div class="fields">
+        <div class="field"><label for="fDurata">Secondi turno</label><input id="fDurata" type="number" inputmode="numeric" min="15" max="300" step="5"></div>
+        <div class="field"><label for="fTarget">Punti vittoria</label><input id="fTarget" type="number" inputmode="numeric" min="5" max="500"></div>
+        <div class="field"><label for="fPassi">Passo (−1 = ∞)</label><input id="fPassi" type="number" inputmode="numeric" min="-1" max="50"></div>
+        <div class="field"><label for="fPenTabu">Penalità tabù</label><input id="fPenTabu" type="number" inputmode="numeric" min="0" max="10"></div>
+      </div>
+      <h3>Categorie</h3>
+      <div class="chips" id="catChips"></div>
+      <h3>Difficoltà</h3>
+      <div class="chips" id="diffChips"></div>
+      <div class="cards-count" id="cardsCount"></div>
+      <h3>Atmosfera</h3>
+      <div class="chips">
+        <button class="chip" id="chipSuoni" aria-pressed="true">Suoni</button>
+        <button class="chip" id="chipNeve" aria-pressed="true">Neve che cade</button>
+      </div>
+    </div>
+  </div>
+  <div class="setup-foot"><button class="btn green big" id="btnStart">Inizia la partita</button></div>
+</section>
+
+<!-- TOCCA A -->
+<section class="screen" id="scr-ready">
+  <header class="topbar">
+    <div class="logo">TABOO<span class="year"></span></div>
+    <div class="top-actions">
+      <span class="pill" id="readyRound"></span>
+      <a class="icon-btn home-link" href="../" aria-label="Tutti i giochi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+      <button class="icon-btn" data-fs aria-label="Schermo intero"></button>
+      <button class="icon-btn" data-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </header>
+  <div class="ready">
+    <div class="kicker">Tocca a</div>
+    <div class="team-badge" id="readyTeam"></div>
+    <div class="who" id="readyWho"></div>
+    <div class="scores" id="readyScores"></div>
+    <button class="btn yellow big" id="btnGo">Via! Gira la carta</button>
+    <div class="keys">Durante il turno: <kbd>→</kbd> presa · <kbd>↓</kbd> passo · <kbd>←</kbd> tabù · <kbd>Spazio</kbd> pausa</div>
+  </div>
+</section>
+
+<!-- GIOCO -->
+<section class="screen" id="scr-play">
+  <header class="topbar">
+    <div class="logo">TABOO<span class="year"></span></div>
+    <div class="scores" id="playScores"></div>
+    <div class="top-actions">
+      <span class="pill" id="playRound"></span>
+      <button class="icon-btn" id="btnPause" aria-label="Pausa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+      <button class="icon-btn" data-fs aria-label="Schermo intero"></button>
+      <button class="icon-btn" data-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </header>
+  <div class="timebar" id="timebar" role="progressbar" aria-label="Tempo rimasto" aria-valuemin="0" aria-valuemax="100"><i id="timebarFill"></i></div>
+  <main class="play-grid">
+    <section class="clock" id="clock">
+      <div class="lbl">MANCANO</div>
+      <div class="num" id="timeTxt" role="timer">60</div>
+      <div class="describer hidden" id="describer"></div>
+    </section>
+    <div class="card-wrap">
+      <article class="card" id="card" aria-live="polite">
+        <svg class="cap" viewBox="0 0 440 34" preserveAspectRatio="none" aria-hidden="true"><path d="M18 22 Q18 8 34 8 H406 Q422 8 422 22 Q404 34 384 24 Q360 34 338 22 Q312 32 290 22 Q262 34 236 22 Q208 32 184 22 Q156 34 130 22 Q104 32 80 22 Q56 34 34 24 Q20 30 18 22z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+        <div class="card-head"><div class="card-cat" id="cardCat"></div><div class="card-word" id="cardWord"></div></div>
+        <ul class="card-tabu" id="cardTabu"></ul>
+      </article>
+      <div class="veil hidden" id="veil">In pausa<button class="btn yellow" id="btnResumeTurn">Riprendi</button></div>
+    </div>
+    <section class="stats">
+      <div class="stat"><span>Indovinate</span><b id="stOk">0</b></div>
+      <div class="stat"><span>Tabù</span><b id="stTabu">0</b></div>
+      <div class="stat"><span>Passo rimasti</span><b id="stPasso">0</b></div>
+    </section>
+  </main>
+  <footer class="actions">
+    <button class="act tabu" id="btnTabu">Tabù! <small id="penTxt">−1</small></button>
+    <button class="act passo" id="btnPasso">Passo</button>
+    <button class="act ok" id="btnOk">Presa! <small>+1</small></button>
+  </footer>
+  <div class="flash" id="flash"></div>
+</section>
+
+<!-- FINE TURNO -->
+<section class="screen" id="scr-recap">
+  <header class="topbar">
+    <div class="logo">TABOO<span class="year"></span></div>
+    <div class="top-actions"><span class="pill">Fine turno</span><button class="icon-btn" data-fs aria-label="Schermo intero"></button></div>
+  </header>
+  <div class="recap">
+    <div class="recap-head">
+      <div><div class="kicker">Punti del turno</div><div class="team-badge recap-team" id="recapTeam"></div></div>
+      <div class="recap-pts" id="recapPts">0</div>
+    </div>
+    <p class="recap-hint">Tocca una carta per correggere l'esito: presa → tabù → passo → nessun punto.</p>
+    <ul class="loglist" id="recapList"></ul>
+    <div class="recap-foot"><button class="btn yellow big" id="btnConfirm">Conferma e passa la mano</button></div>
+  </div>
+</section>
+
+<!-- FINE PARTITA -->
+<section class="screen" id="scr-end">
+  <header class="topbar"><div class="logo">TABOO<span class="year"></span></div><div class="top-actions"><a class="icon-btn home-link" href="../" aria-label="Tutti i giochi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a><button class="icon-btn" data-fs aria-label="Schermo intero"></button></div></header>
+  <div class="end">
+    <div class="kicker">Vince la partita</div>
+    <div class="team-badge" id="endWinner"></div>
+    <ol class="rank" id="endRank"></ol>
+    <div id="endSaved" style="font-size:15px;color:#C9D1EE"></div>
+    <div class="row" style="justify-content:center;gap:18px">
+      <button class="btn yellow big" id="btnRematch">Rivincita</button>
+      <button class="btn big" id="btnNew">Nuova partita</button>
+    </div>
+  </div>
+</section>
+
+<div id="overlayRoot"></div>
+</div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script>
+/* =====================================================================
+   TABOO – logica di gioco
+   ===================================================================== */
+const PALETTE = ['#D83A34', '#239157', '#2F6BE0', '#E07A12', '#8E44C9', '#0E8C8C'];
+const LS_KEY = 'taboo_partita_v2';
+
+/* Dati di prova: usati solo se la pagina è aperta fuori da Apps Script */
+const DEMO = {
+  impostazioni: { durataTurno: 60, punteggioVittoria: 30, passoPerTurno: 3, penalitaTabu: 1, penalitaPasso: 0, suoni: true, neve: true, fiocchiNeve: 70, escludiUscite: true, titoloEvento: '' },
+  carte: [
+    { id: 'D1', parola: 'Panettone', tabu: ['Natale', 'Dolce', 'Milano', 'Canditi', 'Pandoro'], categoria: 'Cibo e cucina', difficolta: 'Facile', uscite: 0 },
+    { id: 'D2', parola: 'Gondola', tabu: ['Venezia', 'Barca', 'Remo', 'Gondoliere', 'Canale'], categoria: 'Luoghi e viaggi', difficolta: 'Facile', uscite: 0 },
+    { id: 'D3', parola: 'Brindisi', tabu: ['Bicchiere', 'Cin cin', 'Spumante', 'Festa', 'Alzare'], categoria: 'Feste e tradizioni', difficolta: 'Media', uscite: 0 },
+    { id: 'D4', parola: 'Calendario dell\'Avvento', tabu: ['Natale', 'Dicembre', 'Finestrelle', 'Cioccolatini', 'Giorni'], categoria: 'Feste e tradizioni', difficolta: 'Media', uscite: 0 },
+    { id: 'D5', parola: 'Intelligenza artificiale', tabu: ['Computer', 'Robot', 'Pensare', 'Algoritmo', 'Chatbot'], categoria: 'Scienza e tecnologia', difficolta: 'Media', uscite: 0 }
+  ],
+  categorie: ['Cibo e cucina', 'Feste e tradizioni', 'Luoghi e viaggi', 'Scienza e tecnologia']
+};
+
+let DATA = null, BYID = {};
+let SETUP = null;   // stato della configurazione
+let S = null;       // stato della partita
+let timer = null, lastBeep = null, wakeLock = null;
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+const reduceMotion = () => !!(motionQuery && motionQuery.matches);
+
+/* L'anno sull'etichetta del logo: a dicembre mostra già l'anno nuovo */
+(function () {
+  const d = new Date();
+  const y = d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear();
+  document.querySelectorAll('.year').forEach((el) => { el.textContent = y; });
+})();
+/* Icone schermo intero */
+document.querySelectorAll('[data-fs]').forEach((b) => b.appendChild($('#fsIcon').content.cloneNode(true)));
+/* Su touch nascondo le scorciatoie da tastiera */
+if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) document.body.classList.add('touch');
+
+/* =====================================================================
+   ADATTAMENTO ALLO SCHERMO
+   Orizzontale: palco largo 1280, alto quanto serve per riempire lo schermo
+   (minimo 700). Verticale: palco largo 720 (minimo 1000 di altezza).
+   Il palco viene poi scalato: nessuno scorrimento, nessuna parte tagliata.
+   ===================================================================== */
+const stage = $('#stage');
+function viewportSize() {
+  const vv = window.visualViewport;
+  return { w: Math.round(window.innerWidth), h: Math.round(window.innerHeight || (vv && vv.height) || 0) };
+}
+function fit() {
+  const { w: vw, h: vh } = viewportSize();
+  if (!vw || !vh) return;
+  const portrait = vh > vw * 1.05;
+  const W = portrait ? 720 : 1280;
+  const minH = portrait ? 1000 : 700;
+  let s = vw / W;
+  let H = vh / s;
+  if (H < minH) { H = minH; s = vh / H; }
+  const left = (vw - W * s) / 2, top = (vh - H * s) / 2;
+  stage.style.width = W + 'px';
+  stage.style.height = Math.round(H) + 'px';
+  stage.style.transform = 'translate(' + left + 'px,' + top + 'px) scale(' + s + ')';
+  document.body.classList.toggle('portrait', portrait);
+  // --k: quanto "spazio verticale" c'è rispetto al progetto base (800 / 1180)
+  const k = portrait ? Math.max(0.82, Math.min(1.25, H / 1180)) : Math.max(0.84, Math.min(1.25, H / 800));
+  document.documentElement.style.setProperty('--k', k.toFixed(3));
+  fitCardWord();
+}
+let fitT = null;
+function scheduleFit() {
+  const a = document.activeElement;
+  // mentre si scrive in un campo, la tastiera cambia l'altezza: non ridimensiono finché non si esce dal campo
+  if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) return;
+  clearTimeout(fitT);
+  fitT = setTimeout(() => { fit(); buildSnow(); }, 120);
+}
+window.addEventListener('resize', scheduleFit);
+window.addEventListener('orientationchange', scheduleFit);
+document.addEventListener('focusout', () => setTimeout(scheduleFit, 300));
+fit();
+
+/* Parola lunga sulla carta: rimpicciolisco il carattere perché resti su max 2 righe */
+function fitCardWord() {
+  const el = $('#cardWord');
+  if (!el || !el.textContent) return;
+  const len = el.textContent.length;
+  const portrait = document.body.classList.contains('portrait');
+  const base = portrait ? 58 : 50;
+  const size = len > 20 ? base * 0.72 : len > 14 ? base * 0.84 : base;
+  el.style.setProperty('--wf', size + 'px');
+}
+
+/* =====================================================================
+   SCHERMO INTERO
+   ===================================================================== */
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+function toggleFullscreen() {
+  try {
+    if (fsEl()) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      return;
+    }
+    const el = document.documentElement;
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!req) { fsNotAllowed(); return; }
+    const p = req.call(el, { navigationUI: 'hide' });
+    if (p && p.catch) p.catch(fsNotAllowed);
+  } catch (e) { fsNotAllowed(); }
+}
+function fsNotAllowed() {
+  toast('Schermo intero bloccato da questa pagina: apri il link del gioco direttamente nel browser oppure usa il suo menu → "Schermo intero"');
+}
+function onFsChange() {
+  document.body.classList.toggle('fs', !!fsEl());
+  document.querySelectorAll('[data-fs]').forEach((b) => b.setAttribute('aria-label', fsEl() ? 'Esci da schermo intero' : 'Schermo intero'));
+  scheduleFit();
+  try { if (fsEl() && screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) { /* ok */ }
+}
+document.addEventListener('fullscreenchange', onFsChange);
+document.addEventListener('webkitfullscreenchange', onFsChange);
+
+/* =====================================================================
+   NEVE
+   ===================================================================== */
+let snowCount = 70, snowOn = true;
+function buildSnow() {
+  const box = $('#snow');
+  box.innerHTML = '';
+  if (!snowOn || snowCount <= 0) return;
+  const { w: W, h: H } = viewportSize();
+  const n = Math.round(snowCount * Math.min(1.4, Math.max(0.5, W / 1280)));
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < n; i++) {
+    const y = Math.round(Math.random() * H);
+    const size = (3 + Math.random() * 6).toFixed(1);
+    const dur = 7 + Math.random() * 9;
+    const f = document.createElement('div');
+    f.className = 'flake';
+    f.style.cssText = '--y:' + y + 'px;--h:' + H + 'px;left:' + Math.round(Math.random() * W) + 'px;top:' + y + 'px;animation-duration:' + dur.toFixed(1) + 's;animation-delay:-' + (Math.random() * dur).toFixed(1) + 's';
+    const dot = document.createElement('i');
+    dot.style.cssText = 'width:' + size + 'px;height:' + size + 'px;opacity:' + (0.45 + Math.random() * 0.5).toFixed(2) + ';animation-duration:' + (2 + Math.random() * 3).toFixed(1) + 's';
+    f.appendChild(dot);
+    frag.appendChild(f);
+  }
+  box.appendChild(frag);
+}
+function setSnow(on) { snowOn = on; buildSnow(); }
+
+/* =====================================================================
+   AVVIO
+   ===================================================================== */
+/* Sito statico (GitHub Pages): le carte arrivano da carte.json, nella stessa
+   cartella, generato dal foglio Google con il menu "Esporta per GitHub".
+   Nessun collegamento al foglio: quello che serve ricordare tra una partita e
+   l'altra (carte già uscite, storico) resta nella memoria di questo dispositivo.
+   Aperto come file (doppio clic) il browser blocca la lettura del JSON:
+   in quel caso usa le carte di prova. */
+const DATA_URL = 'carte.json';
+const LS_USCITE = 'taboo_uscite_v1';
+const LS_STORICO = 'taboo_storico_v1';
+
+async function caricaCarte() {
+  if (location.protocol === 'file:') return DEMO;
+  // no-cache: il browser chiede sempre se c'è una versione nuova (GitHub tiene in cache 10 minuti)
+  const r = await fetch(DATA_URL, { cache: 'no-cache' });
+  if (!r.ok) throw new Error('carte.json non trovato (errore ' + r.status + ')');
+  const d = await r.json();
+  if (!d || !Array.isArray(d.carte) || !d.carte.length) throw new Error('carte.json non contiene carte');
+  d.impostazioni = Object.assign({}, DEMO.impostazioni, d.impostazioni || {});
+  if (!Array.isArray(d.categorie) || !d.categorie.length) d.categorie = Array.from(new Set(d.carte.map((c) => c.categoria))).sort();
+  return d;
+}
+
+/* ---------- memoria locale: carte uscite e storico ---------- */
+function leggiLocale(key, def) {
+  try { const v = JSON.parse(localStorage.getItem(key) || 'null'); return v == null ? def : v; } catch (e) { return def; }
+}
+function scriviLocale(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; }
+}
+function applicaUscite() {
+  const u = leggiLocale(LS_USCITE, {});
+  DATA.carte.forEach((c) => { c.uscite = u[c.id] || 0; });
+}
+function registraPartita(dati) {
+  const u = leggiLocale(LS_USCITE, {});
+  dati.carte.forEach((id) => { u[id] = (u[id] || 0) + 1; });
+  const storico = leggiLocale(LS_STORICO, []);
+  storico.unshift({ data: new Date().toISOString(), squadre: dati.squadre, punteggi: dati.punteggi, vincitore: dati.vincitore, turni: dati.turni, carte: dati.carte.length });
+  const ok = scriviLocale(LS_USCITE, u) && scriviLocale(LS_STORICO, storico.slice(0, 100));
+  applicaUscite();
+  return ok;
+}
+function azzeraUscite() {
+  scriviLocale(LS_USCITE, {});
+  applicaUscite();
+}
+
+function init() {
+  $('#loadMsg').textContent = 'Carico il mazzo…';
+  $('#btnRetry').classList.add('hidden');
+  caricaCarte()
+    .then(onData)
+    .catch((e) => {
+      $('#loadMsg').textContent = 'Non riesco a caricare le carte: ' + (e && e.message ? e.message : e);
+      $('#btnRetry').classList.remove('hidden');
+    });
+}
+
+function onData(d) {
+  DATA = d;
+  BYID = {};
+  d.carte.forEach((c) => { BYID[c.id] = c; });
+  applicaUscite();
+  const imp = d.impostazioni;
+  if (imp.titoloEvento) document.title = 'Taboo · ' + imp.titoloEvento;
+  snowCount = imp.fiocchiNeve != null ? imp.fiocchiNeve : 70;
+  SETUP = {
+    teams: [
+      { name: 'Rossi', color: PALETTE[0], players: '' },
+      { name: 'Verdi', color: PALETTE[1], players: '' }
+    ],
+    cats: new Set(d.categorie),
+    diffs: new Set(['Facile', 'Media', 'Difficile']),
+    suoni: imp.suoni !== false,
+    neve: imp.neve !== false
+  };
+  $('#fDurata').value = imp.durataTurno;
+  $('#fTarget').value = imp.punteggioVittoria;
+  $('#fPassi').value = imp.passoPerTurno;
+  $('#fPenTabu').value = imp.penalitaTabu;
+  setSnow(SETUP.neve);
+  renderSetup();
+  $('#btnResume').classList.toggle('hidden', !loadSaved());
+  show('setup');
+}
+
+/* ---------------- UTILITÀ ---------------- */
+function show(name) {
+  document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.id === 'scr-' + name));
+}
+function setTeamColor(c) { document.body.style.setProperty('--team', c); }
+function toast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+  stage.appendChild(t);
+  setTimeout(() => t.remove(), msg.length > 60 ? 5000 : 2400);
+}
+
+/* ---------------- SUONI (WebAudio, nessun file esterno) ---------------- */
+let actx = null;
+function beep(freq, dur, type, vol, delay) {
+  const on = S ? S.cfg.suoni : SETUP && SETUP.suoni;
+  if (!on) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    const t0 = actx.currentTime + (delay || 0);
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(vol || 0.2, t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(t0); o.stop(t0 + dur + 0.02);
+  } catch (e) { /* audio non disponibile */ }
+}
+const SFX = {
+  ok: () => { beep(784, 0.12, 'sine', 0.22); beep(1175, 0.22, 'sine', 0.2, 0.09); },
+  tabu: () => { beep(140, 0.45, 'square', 0.18); beep(118, 0.45, 'sawtooth', 0.1); },
+  passo: () => beep(440, 0.12, 'triangle', 0.18),
+  tick: () => beep(988, 0.06, 'square', 0.08),
+  end: () => { beep(523, 0.25, 'triangle', 0.25); beep(392, 0.25, 'triangle', 0.25, 0.22); beep(262, 0.6, 'triangle', 0.25, 0.44); },
+  win: () => [659, 659, 659, 659, 659, 659, 659, 784, 523, 587, 659].forEach((f, i) => {
+    const t = [0, .18, .36, .6, .78, .96, 1.2, 1.38, 1.56, 1.74, 1.92][i];
+    beep(f, i === 2 || i === 5 || i === 10 ? 0.35 : 0.15, 'triangle', 0.2, t);   // "Jingle Bells"
+  })
+};
+
+/* ---------------- CONFIGURAZIONE ---------------- */
+function renderSetup() {
+  $('#teamList').innerHTML = SETUP.teams.map((t, i) => `
+    <div class="team-row">
+      <div class="swatch" style="background:${t.color}"></div>
+      <div>
+        <div class="team-line">
+          <input type="text" aria-label="Nome squadra ${i + 1}" data-name="${i}" value="${esc(t.name)}" maxlength="20">
+          <div class="colors">${PALETTE.map((c) => `<button aria-label="Colore ${c}" aria-pressed="${c === t.color}" data-color="${i}" data-c="${c}" style="background:${c}"></button>`).join('')}</div>
+        </div>
+        <textarea aria-label="Giocatori squadra ${i + 1}" data-players="${i}" rows="1" placeholder="Giocatori: Giulia, Marco, Elena…">${esc(t.players)}</textarea>
+      </div>
+      <button class="del" data-del="${i}" aria-label="Rimuovi squadra" ${SETUP.teams.length <= 2 ? 'disabled' : ''}>✕</button>
+    </div>`).join('');
+  $('#btnAddTeam').disabled = SETUP.teams.length >= 4;
+  $('#catChips').innerHTML = DATA.categorie.map((c) => `<button class="chip" data-cat="${esc(c)}" aria-pressed="${SETUP.cats.has(c)}">${esc(c)}</button>`).join('') +
+    `<button class="chip" data-cat="__all" aria-pressed="false">Tutte / nessuna</button>`;
+  $('#diffChips').innerHTML = ['Facile', 'Media', 'Difficile'].map((d) => `<button class="chip" data-diff="${d}" aria-pressed="${SETUP.diffs.has(d)}">${d}</button>`).join('');
+  $('#chipSuoni').setAttribute('aria-pressed', String(SETUP.suoni));
+  $('#chipNeve').setAttribute('aria-pressed', String(SETUP.neve));
+  const n = DATA.carte.filter((c) => SETUP.cats.has(c.categoria) && SETUP.diffs.has(c.difficolta)).length;
+  const giocate = DATA.carte.filter((c) => c.uscite && SETUP.cats.has(c.categoria) && SETUP.diffs.has(c.difficolta)).length;
+  $('#cardsCount').innerHTML = n + ' carte nel mazzo' + (giocate ? ' · ' + giocate + ' già uscite in partite precedenti <button class="linkbtn" id="btnAzzera">Rimettile in gioco</button>' : '');
+  $('#btnStart').disabled = n === 0;
+}
+
+document.addEventListener('input', (e) => {
+  const el = e.target;
+  if (el.dataset.name !== undefined) SETUP.teams[+el.dataset.name].name = el.value;
+  if (el.dataset.players !== undefined) SETUP.teams[+el.dataset.players].players = el.value;
+});
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.hasAttribute('data-fs')) { toggleFullscreen(); return; }
+  if (b.hasAttribute('data-menu')) { openMenu(); return; }
+  if (!SETUP) return;
+  if (b.dataset.color !== undefined) { SETUP.teams[+b.dataset.color].color = b.dataset.c; renderSetup(); }
+  else if (b.dataset.del !== undefined) { SETUP.teams.splice(+b.dataset.del, 1); renderSetup(); }
+  else if (b.dataset.cat !== undefined) {
+    if (b.dataset.cat === '__all') SETUP.cats = SETUP.cats.size === DATA.categorie.length ? new Set() : new Set(DATA.categorie);
+    else if (SETUP.cats.has(b.dataset.cat)) SETUP.cats.delete(b.dataset.cat); else SETUP.cats.add(b.dataset.cat);
+    renderSetup();
+  }
+  else if (b.id === 'btnAzzera') { if (confirm('Rimettere in gioco tutte le carte già uscite?')) { azzeraUscite(); renderSetup(); } }
+  else if (b.dataset.diff !== undefined) { if (SETUP.diffs.has(b.dataset.diff)) SETUP.diffs.delete(b.dataset.diff); else SETUP.diffs.add(b.dataset.diff); renderSetup(); }
+});
+$('#btnAddTeam').onclick = () => {
+  const used = SETUP.teams.map((t) => t.color);
+  SETUP.teams.push({ name: 'Squadra ' + (SETUP.teams.length + 1), color: PALETTE.find((c) => used.indexOf(c) < 0), players: '' });
+  renderSetup();
+};
+$('#chipSuoni').onclick = () => { SETUP.suoni = !SETUP.suoni; renderSetup(); };
+$('#chipNeve').onclick = () => { SETUP.neve = !SETUP.neve; setSnow(SETUP.neve); renderSetup(); };
+$('#btnStart').onclick = startGame;
+$('#btnResume').onclick = () => {
+  const saved = loadSaved();
+  if (!saved) return;
+  S = saved;
+  SETUP.suoni = S.cfg.suoni; SETUP.neve = S.cfg.neve;
+  setSnow(S.cfg.neve);
+  goReady();
+};
+
+function num(id, min, max, def) {
+  const v = parseInt($(id).value, 10);
+  return isNaN(v) ? def : Math.max(min, Math.min(max, v));
+}
+
+function startGame() {
+  const imp = DATA.impostazioni;
+  S = {
+    cfg: {
+      durata: num('#fDurata', 15, 300, imp.durataTurno),
+      target: num('#fTarget', 5, 500, imp.punteggioVittoria),
+      passi: num('#fPassi', -1, 50, imp.passoPerTurno),
+      penTabu: num('#fPenTabu', 0, 10, imp.penalitaTabu),
+      penPasso: imp.penalitaPasso || 0,
+      suoni: SETUP.suoni, neve: SETUP.neve, escludiUscite: imp.escludiUscite !== false
+    },
+    teams: SETUP.teams.map((t, i) => ({
+      name: (t.name || '').trim() || 'Squadra ' + (i + 1),
+      color: t.color,
+      players: t.players.split(/[\n,;]+/).map((p) => p.trim()).filter(Boolean),
+      score: 0, pIdx: 0
+    })),
+    cats: Array.from(SETUP.cats), diffs: Array.from(SETUP.diffs),
+    turnTeam: 0, round: 1, turni: 0, played: [], deck: [], turn: null, saved: false, phase: 'ready'
+  };
+  buildDeck();
+  goReady();
+}
+
+/* ---------------- MAZZO ---------------- */
+function buildDeck() {
+  const cats = new Set(S.cats), diffs = new Set(S.diffs), played = new Set(S.played);
+  const filtro = (c) => cats.has(c.categoria) && diffs.has(c.difficolta);
+  let pool = DATA.carte.filter((c) => filtro(c) && !played.has(c.id));
+  if (!pool.length) {
+    S.played = [];
+    pool = DATA.carte.filter(filtro);
+    toast('Mazzo finito: rimescolo tutte le carte');
+  }
+  let ordine;
+  if (S.cfg.escludiUscite) {
+    // prima le carte mai uscite nelle partite precedenti, poi le altre (le meno usate per prime)
+    const nuove = shuffle(pool.filter((c) => !c.uscite));
+    const vecchie = shuffle(pool.filter((c) => c.uscite)).sort((a, b) => a.uscite - b.uscite);
+    ordine = nuove.concat(vecchie);
+  } else {
+    ordine = shuffle(pool.slice());
+  }
+  S.deck = ordine.map((c) => c.id);
+}
+function drawCard() {
+  if (!S.deck.length) buildDeck();
+  const id = S.deck.shift();
+  S.played.push(id);
+  return BYID[id];
+}
+
+/* ---------------- PUNTEGGI ---------------- */
+function renderScores(el) {
+  el.classList.toggle('many', S.teams.length > 2);
+  el.innerHTML = S.teams.map((t, i) => {
+    const pill = `<div class="score ${i === S.turnTeam ? 'on' : ''}" style="--team:${t.color}"><span class="t">${esc(t.name)}</span><span class="n">${t.score}</span></div>`;
+    return (i > 0 ? '<span class="vs">VS</span>' : '') + pill;
+  }).join('');
+}
+function currentPlayer(t) { return t.players.length ? t.players[t.pIdx % t.players.length] : null; }
+function nextTeamIdx() { return (S.turnTeam + 1) % S.teams.length; }
+
+/* ---------------- TOCCA A ---------------- */
+function goReady() {
+  S.phase = 'ready'; S.turn = null; save();
+  const t = S.teams[S.turnTeam], buzz = S.teams[nextTeamIdx()];
+  setTeamColor(t.color);
+  $('#readyRound').textContent = 'Giro ' + S.round + ' · a ' + S.cfg.target + ' punti';
+  $('#readyTeam').textContent = t.name;
+  const p = currentPlayer(t);
+  $('#readyWho').innerHTML = (p ? 'Descrive <b>' + esc(p) + '</b> · ' : '') + 'controlla il tabù <b>' + esc(buzz.name) + '</b>';
+  renderScores($('#readyScores'));
+  show('ready');
+}
+$('#btnGo').onclick = startTurn;
+
+/* ---------------- TURNO ---------------- */
+function startTurn() {
+  S.phase = 'play';
+  S.turn = { log: [], passi: 0, remaining: S.cfg.durata * 1000, endAt: 0, paused: false, card: null };
+  const t = S.teams[S.turnTeam];
+  const p = currentPlayer(t);
+  $('#describer').textContent = p ? 'descrive ' + p : '';
+  $('#describer').classList.toggle('hidden', !p);
+  $('#playRound').textContent = 'Giro ' + S.round;
+  $('#penTxt').textContent = S.cfg.penTabu ? '−' + S.cfg.penTabu : '';
+  renderScores($('#playScores'));
+  updateStats();
+  nextCard();
+  show('play');
+  resumeTimer();
+  requestWake();
+}
+
+function nextCard() {
+  const c = drawCard();
+  S.turn.card = c;
+  $('#cardCat').textContent = c.categoria;
+  $('#cardWord').textContent = c.parola;
+  fitCardWord();
+  $('#cardTabu').innerHTML = c.tabu.map((w) => `<li>${esc(w)}</li>`).join('');
+  const card = $('#card');
+  card.classList.remove('enter'); void card.offsetWidth; card.classList.add('enter');
+  updatePassoBtn();
+}
+
+function updateStats() {
+  const l = S.turn.log, lim = S.cfg.passi;
+  $('#stOk').textContent = l.filter((x) => x.esito === 'ok').length;
+  $('#stTabu').textContent = l.filter((x) => x.esito === 'tabu').length;
+  $('#stPasso').textContent = lim < 0 ? '∞' : Math.max(0, lim - S.turn.passi);
+}
+function updatePassoBtn() {
+  const lim = S.cfg.passi;
+  $('#btnPasso').disabled = lim >= 0 && S.turn.passi >= lim;
+}
+function flash(color) {
+  if (reduceMotion()) return;
+  const f = $('#flash');
+  f.style.background = color;
+  f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+}
+
+function mark(esito) {
+  if (!S || S.phase !== 'play' || S.turn.paused) return;
+  if (esito === 'passo') {
+    const lim = S.cfg.passi;
+    if (lim >= 0 && S.turn.passi >= lim) return;
+    S.turn.passi++;
+  }
+  S.turn.log.push({ id: S.turn.card.id, parola: S.turn.card.parola, esito: esito });
+  if (esito === 'ok') { SFX.ok(); flash('var(--green)'); }
+  else if (esito === 'tabu') { SFX.tabu(); flash('var(--red)'); if (navigator.vibrate) navigator.vibrate(250); }
+  else SFX.passo();
+  updateStats();
+  nextCard();
+}
+$('#btnOk').onclick = () => mark('ok');
+$('#btnTabu').onclick = () => mark('tabu');
+$('#btnPasso').onclick = () => mark('passo');
+
+/* Timer basato sull'orologio: resta preciso anche se il browser rallenta gli intervalli */
+function resumeTimer() {
+  S.turn.paused = false;
+  S.turn.endAt = Date.now() + S.turn.remaining;
+  $('#veil').classList.add('hidden');
+  lastBeep = null;
+  clearInterval(timer);
+  timer = setInterval(tick, 100);
+  tick();
+}
+function pauseTimer() {
+  if (!S || S.phase !== 'play' || S.turn.paused) return;
+  S.turn.paused = true;
+  S.turn.remaining = Math.max(0, S.turn.endAt - Date.now());
+  clearInterval(timer);
+  $('#veil').classList.remove('hidden');
+}
+function tick() {
+  const rem = Math.max(0, S.turn.endAt - Date.now());
+  S.turn.remaining = rem;
+  const sec = Math.ceil(rem / 1000);
+  const pct = Math.max(0, Math.min(100, rem / (S.cfg.durata * 1000) * 100));
+  $('#timeTxt').textContent = sec;
+  $('#timebarFill').style.width = pct + '%';
+  $('#timebar').setAttribute('aria-valuenow', Math.round(pct));
+  const low = sec <= 10;
+  $('#clock').classList.toggle('low', low);
+  $('#timebar').classList.toggle('low', low);
+  if (sec <= 5 && sec > 0 && sec !== lastBeep) { lastBeep = sec; SFX.tick(); }
+  if (rem <= 0) endTurn();
+}
+$('#btnPause').onclick = pauseTimer;
+$('#btnResumeTurn').onclick = resumeTimer;
+
+function endTurn() {
+  clearInterval(timer);
+  releaseWake();
+  SFX.end();
+  if (S.turn.card) S.turn.log.push({ id: S.turn.card.id, parola: S.turn.card.parola, esito: 'tempo' });
+  S.turn.card = null;
+  S.phase = 'recap';
+  renderRecap();
+  show('recap');
+}
+
+/* ---------------- FINE TURNO ---------------- */
+const ESITI = ['ok', 'tabu', 'passo', 'tempo'];
+const ESITO_LBL = { ok: 'Presa', tabu: 'Tabù', passo: 'Passo', tempo: 'Nessun punto' };
+function turnPoints() {
+  return S.turn.log.reduce((p, x) => p + (x.esito === 'ok' ? 1 : x.esito === 'tabu' ? -S.cfg.penTabu : x.esito === 'passo' ? -S.cfg.penPasso : 0), 0);
+}
+function renderRecap() {
+  const t = S.teams[S.turnTeam];
+  $('#recapTeam').textContent = t.name;
+  const pts = turnPoints();
+  $('#recapPts').textContent = (pts > 0 ? '+' : '') + pts;
+  $('#recapList').innerHTML = S.turn.log.length
+    ? S.turn.log.map((x, i) => `<li><button data-log="${i}"><span>${esc(x.parola)}</span><span class="badge b-${x.esito}">${ESITO_LBL[x.esito]}</span></button></li>`).join('')
+    : '<li style="color:#C9D1EE">Nessuna carta giocata.</li>';
+}
+$('#recapList').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-log]');
+  if (!b) return;
+  const x = S.turn.log[+b.dataset.log];
+  x.esito = ESITI[(ESITI.indexOf(x.esito) + 1) % ESITI.length];
+  renderRecap();
+});
+$('#btnConfirm').onclick = () => {
+  const t = S.teams[S.turnTeam];
+  t.score += turnPoints();
+  t.pIdx++;
+  S.turni++;
+  const next = nextTeamIdx();
+  if (next === 0) {
+    // giro completo: tutte le squadre hanno giocato lo stesso numero di turni
+    const max = Math.max.apply(null, S.teams.map((x) => x.score));
+    const leaders = S.teams.filter((x) => x.score === max);
+    if (max >= S.cfg.target && leaders.length === 1) { endGame(); return; }
+    if (max >= S.cfg.target && leaders.length > 1) toast('Pareggio in testa: giro di spareggio!');
+    S.round++;
+  }
+  S.turnTeam = next;
+  goReady();
+};
+
+/* ---------------- FINE PARTITA ---------------- */
+function endGame() {
+  clearInterval(timer);
+  releaseWake();
+  S.phase = 'end';
+  const rank = S.teams.slice().sort((a, b) => b.score - a.score);
+  const w = rank[0];
+  setTeamColor(w.color);
+  $('#endWinner').textContent = w.name;
+  $('#endRank').innerHTML = rank.map((t, i) => `<li><span><i style="background:${t.color}"></i>${i + 1}. ${esc(t.name)}</span><b>${t.score}</b></li>`).join('');
+  show('end');
+  SFX.win();
+  confetti(rank.map((t) => t.color).concat(['#FFE14D', '#FFFFFF']));
+  clearSaved();
+
+  if (!S.saved) {
+    S.saved = true;
+    const ok = registraPartita({
+      squadre: S.teams.map((t) => t.name),
+      punteggi: S.teams.map((t) => t.score),
+      vincitore: w.name,
+      turni: S.turni,
+      carte: S.played
+    });
+    $('#endSaved').textContent = ok ? 'Partita registrata su questo dispositivo: le carte giocate passano in fondo al mazzo.' : '';
+  }
+}
+function confetti(colors) {
+  const box = $('#confetti');
+  box.innerHTML = '';
+  if (reduceMotion()) return;
+  for (let i = 0; i < 120; i++) {
+    const c = document.createElement('i');
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colors[i % colors.length];
+    c.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+    c.style.animationDelay = (Math.random() * 1.2) + 's';
+    box.appendChild(c);
+  }
+}
+$('#btnRematch').onclick = () => {
+  S.teams.forEach((t) => { t.score = 0; });
+  S.turnTeam = 0; S.round = 1; S.turni = 0; S.saved = false;
+  $('#confetti').innerHTML = '';
+  goReady();
+};
+$('#btnNew').onclick = () => {
+  S = null;
+  $('#confetti').innerHTML = '';
+  clearSaved();
+  $('#btnResume').classList.add('hidden');
+  renderSetup();
+  show('setup');
+};
+
+/* ---------------- MENU (pausa, punteggi, opzioni) ---------------- */
+function openMenu() {
+  if (!S) return;
+  pauseTimer();
+  const root = $('#overlayRoot');
+  const draw = () => {
+    root.innerHTML = `<div class="overlay" id="ov"><div class="panel dialog" role="dialog" aria-modal="true" aria-label="Menu partita">
+      <h2>Menu partita</h2>
+      <div>${S.teams.map((t, i) => `<div class="adj"><span style="font-weight:800"><span style="display:inline-block;width:14px;height:14px;border-radius:7px;border:2px solid #1A1A1A;background:${t.color};margin-right:8px;vertical-align:middle"></span>${esc(t.name)}</span>
+        <div class="ctr"><button data-adj="${i}" data-d="-1" aria-label="Togli un punto a ${esc(t.name)}">−</button><b>${t.score}</b><button data-adj="${i}" data-d="1" aria-label="Aggiungi un punto a ${esc(t.name)}">+</button></div></div>`).join('')}</div>
+      <div class="row">
+        <button class="btn" id="mSound">${S.cfg.suoni ? 'Spegni suoni' : 'Accendi suoni'}</button>
+        <button class="btn" id="mSnow">${S.cfg.neve ? 'Ferma la neve' : 'Fai nevicare'}</button>
+      </div>
+      <div class="row">
+        ${S.phase === 'play' ? '<button class="btn" id="mEndTurn">Chiudi il turno</button>' : ''}
+        <button class="btn" id="mEndGame">Termina partita</button>
+        <button class="btn" id="mSetup">Configurazione</button>
+        <button class="btn" id="mHome">Menu giochi</button>
+      </div>
+      <button class="btn yellow" id="mClose">Chiudi menu</button>
+    </div></div>`;
+  };
+  draw();
+  root.onclick = (e) => {
+    if (e.target.id === 'ov') { close(); return; }
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.adj !== undefined) { S.teams[+b.dataset.adj].score += +b.dataset.d; save(); draw(); }
+    else if (b.id === 'mSound') { S.cfg.suoni = SETUP.suoni = !S.cfg.suoni; save(); draw(); }
+    else if (b.id === 'mSnow') { S.cfg.neve = SETUP.neve = !S.cfg.neve; setSnow(S.cfg.neve); save(); draw(); }
+    else if (b.id === 'mEndTurn') { root.innerHTML = ''; endTurn(); }
+    else if (b.id === 'mEndGame') { if (confirm('Terminare la partita adesso? Vince chi è in testa.')) { root.innerHTML = ''; endGame(); } }
+    else if (b.id === 'mSetup') {
+      if (confirm('Tornare alla configurazione? La partita resta salvata e la puoi riprendere.')) {
+        root.innerHTML = ''; clearInterval(timer); releaseWake();
+        S.phase = 'ready'; S.turn = null; save();
+        $('#btnResume').classList.remove('hidden');
+        renderSetup();
+        show('setup');
+      }
+    }
+    else if (b.id === 'mHome') {
+      const msg = S.phase === 'play'
+        ? 'Tornare al menu dei giochi? Il turno in corso si perde, la partita resta salvata e la riprendi da "Riprendi partita".'
+        : 'Tornare al menu dei giochi? La partita resta salvata e la riprendi da "Riprendi partita".';
+      if (confirm(msg)) { clearInterval(timer); releaseWake(); S.phase = 'ready'; S.turn = null; save(); location.href = '../'; }
+    }
+    else if (b.id === 'mClose') close();
+  };
+  function close() {
+    root.innerHTML = '';
+    if (S.phase === 'play') renderScores($('#playScores'));
+    if (S.phase === 'ready') renderScores($('#readyScores'));
+  }
+}
+
+/* ---------------- TASTIERA ---------------- */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'f' || e.key === 'F') {
+    const tag0 = (e.target.tagName || '').toLowerCase();
+    if (tag0 !== 'input' && tag0 !== 'textarea') { toggleFullscreen(); return; }
+  }
+  if (!S || $('#overlayRoot').innerHTML) return;
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'textarea') return;
+  if (S.phase === 'play') {
+    if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); mark('ok'); }
+    else if (e.key === 'ArrowLeft' || e.key === 'Backspace') { e.preventDefault(); mark('tabu'); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); mark('passo'); }
+    else if (e.key === ' ') { e.preventDefault(); if (S.turn.paused) resumeTimer(); else pauseTimer(); }
+  } else if (S.phase === 'ready' && (e.key === ' ' || e.key === 'Enter')) {
+    e.preventDefault(); startTurn();
+  }
+});
+
+/* ---------------- SALVATAGGIO LOCALE (ripresa dopo un ricaricamento) ---------------- */
+function save() {
+  if (!S) return;
+  try {
+    const copy = Object.assign({}, S, { turn: null, phase: 'ready' });
+    localStorage.setItem(LS_KEY, JSON.stringify(copy));
+  } catch (e) { /* memoria del browser non disponibile */ }
+}
+function loadSaved() {
+  try {
+    const s = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+    return s && s.teams && s.cfg ? s : null;
+  } catch (e) { return null; }
+}
+function clearSaved() { try { localStorage.removeItem(LS_KEY); } catch (e) { /* ok */ } }
+
+/* ---------------- SCHERMO SEMPRE ACCESO DURANTE IL TURNO ---------------- */
+async function requestWake() {
+  try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) { wakeLock = null; }
+}
+function releaseWake() { try { if (wakeLock) wakeLock.release(); } catch (e) { /* ok */ } wakeLock = null; }
+document.addEventListener('visibilitychange', () => { if (document.hidden) pauseTimer(); });
+
+init();
+</script>
+</body>
+</html>

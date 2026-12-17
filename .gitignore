@@ -1,0 +1,15 @@
+# originali da Apps Script e file di lavoro: non pubblicarli
+_originali/
+
+# clasp (se mai lo userai)
+.clasp.json
+.clasprc.json
+
+# sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
+node_modules/
+
+# configurazione locale di Claude Code
+.claude/

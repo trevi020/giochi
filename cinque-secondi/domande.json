@@ -1,0 +1,1008 @@
+{
+ "gioco": "cinque-secondi",
+ "versione": "2026-12-17T23:30",
+ "impostazioni": {
+  "secondi": 5,
+  "punteggioVittoria": 10,
+  "escludiUscite": true,
+  "suoni": true,
+  "titoloEvento": "Capodanno 2027"
+ },
+ "categorie": [
+  "Vita quotidiana",
+  "Cibo e cucina",
+  "Natura e animali",
+  "Geografia",
+  "Cinema, TV e musica",
+  "Sport e giochi",
+  "Scuola e lavoro",
+  "Feste e Capodanno",
+  "Fantasia e risate"
+ ],
+ "domande": [
+  {
+   "id": "S001",
+   "testo": "Dimmi 3 cose fredde",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S002",
+   "testo": "Dimmi 3 cose che si trovano in cucina",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S003",
+   "testo": "Dimmi 3 cose da mettere in valigia",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S004",
+   "testo": "Dimmi 3 cose rosse",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S005",
+   "testo": "Dimmi 3 cose che si trovano in bagno",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S006",
+   "testo": "Dimmi 3 cose che si tengono in borsa",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S007",
+   "testo": "Dimmi 3 cose che hanno le ruote",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S008",
+   "testo": "Dimmi 3 cose che si accendono",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S009",
+   "testo": "Dimmi 3 cose morbide",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S010",
+   "testo": "Dimmi 3 cose rotonde",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S011",
+   "testo": "Dimmi 3 cose che fanno rumore",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S012",
+   "testo": "Dimmi 3 cose di plastica",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S013",
+   "testo": "Dimmi 3 cose che si trovano in camera da letto",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S014",
+   "testo": "Dimmi 3 cose che hanno i bottoni",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S015",
+   "testo": "Dimmi 3 cose che si comprano in farmacia",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S016",
+   "testo": "Dimmi 3 cose che si perdono spesso",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S017",
+   "testo": "Dimmi 3 cose che si fanno appena svegli",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S018",
+   "testo": "Dimmi 3 scuse per non andare in palestra",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S019",
+   "testo": "Dimmi 3 cose che si trovano in un'auto",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S020",
+   "testo": "Dimmi 3 cose che hanno uno schermo",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S021",
+   "testo": "Dimmi 3 cose che si trovano in un ufficio",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S022",
+   "testo": "Dimmi 3 cose che si possono piegare",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S023",
+   "testo": "Dimmi 3 regali adatti a una nonna",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S024",
+   "testo": "Dimmi 3 cose che si collegano alla corrente",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S025",
+   "testo": "Dimmi 3 cose che costano meno di un euro",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S026",
+   "testo": "Dimmi 3 attrezzi da cassetta degli attrezzi",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S027",
+   "testo": "Dimmi 3 oggetti che usavano i nonni e oggi non si usano più",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S028",
+   "testo": "Dimmi 3 cose che si possono riciclare",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S029",
+   "testo": "Dimmi 3 cose che si trovano in un'edicola",
+   "categoria": "Vita quotidiana",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S030",
+   "testo": "Dimmi 3 frutti",
+   "categoria": "Cibo e cucina",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S031",
+   "testo": "Dimmi 3 tipi di pasta",
+   "categoria": "Cibo e cucina",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S032",
+   "testo": "Dimmi 3 gusti di gelato",
+   "categoria": "Cibo e cucina",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S033",
+   "testo": "Dimmi 3 verdure verdi",
+   "categoria": "Cibo e cucina",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S034",
+   "testo": "Dimmi 3 cose da mettere sulla pizza",
+   "categoria": "Cibo e cucina",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S035",
+   "testo": "Dimmi 3 dolci di Natale",
+   "categoria": "Cibo e cucina",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S036",
+   "testo": "Dimmi 3 bevande calde",
+   "categoria": "Cibo e cucina",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S037",
+   "testo": "Dimmi 3 cose che si mangiano a colazione",
+   "categoria": "Cibo e cucina",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S038",
+   "testo": "Dimmi 3 formaggi italiani",
+   "categoria": "Cibo e cucina",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S039",
+   "testo": "Dimmi 3 spezie",
+   "categoria": "Cibo e cucina",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S040",
+   "testo": "Dimmi 3 cocktail",
+   "categoria": "Cibo e cucina",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S041",
+   "testo": "Dimmi 3 tipi di pane",
+   "categoria": "Cibo e cucina",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S042",
+   "testo": "Dimmi 3 piatti con il riso",
+   "categoria": "Cibo e cucina",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S043",
+   "testo": "Dimmi 3 cibi che si mangiano con le mani",
+   "categoria": "Cibo e cucina",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S044",
+   "testo": "Dimmi 3 ingredienti del tiramisù",
+   "categoria": "Cibo e cucina",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S045",
+   "testo": "Dimmi 3 piatti della cucina giapponese",
+   "categoria": "Cibo e cucina",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S046",
+   "testo": "Dimmi 3 vini italiani",
+   "categoria": "Cibo e cucina",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S047",
+   "testo": "Dimmi 3 piatti tipici siciliani",
+   "categoria": "Cibo e cucina",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S048",
+   "testo": "Dimmi 3 tipi di cottura",
+   "categoria": "Cibo e cucina",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S049",
+   "testo": "Dimmi 3 salumi italiani",
+   "categoria": "Cibo e cucina",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S050",
+   "testo": "Dimmi 3 piatti tipici romani",
+   "categoria": "Cibo e cucina",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S051",
+   "testo": "Dimmi 3 animali della fattoria",
+   "categoria": "Natura e animali",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S052",
+   "testo": "Dimmi 3 animali che volano",
+   "categoria": "Natura e animali",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S053",
+   "testo": "Dimmi 3 animali marini",
+   "categoria": "Natura e animali",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S054",
+   "testo": "Dimmi 3 fiori",
+   "categoria": "Natura e animali",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S055",
+   "testo": "Dimmi 3 insetti",
+   "categoria": "Natura e animali",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S056",
+   "testo": "Dimmi 3 animali domestici",
+   "categoria": "Natura e animali",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S057",
+   "testo": "Dimmi 3 uccelli",
+   "categoria": "Natura e animali",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S058",
+   "testo": "Dimmi 3 animali che vivono in Africa",
+   "categoria": "Natura e animali",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S059",
+   "testo": "Dimmi 3 animali che vanno in letargo",
+   "categoria": "Natura e animali",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S060",
+   "testo": "Dimmi 3 razze di cani",
+   "categoria": "Natura e animali",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S061",
+   "testo": "Dimmi 3 animali con il guscio",
+   "categoria": "Natura e animali",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S062",
+   "testo": "Dimmi 3 cose che si trovano in un bosco",
+   "categoria": "Natura e animali",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S063",
+   "testo": "Dimmi 3 alberi",
+   "categoria": "Natura e animali",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S064",
+   "testo": "Dimmi 3 fenomeni atmosferici",
+   "categoria": "Natura e animali",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S065",
+   "testo": "Dimmi 3 animali che iniziano con la C",
+   "categoria": "Natura e animali",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S066",
+   "testo": "Dimmi 3 pesci che si mangiano",
+   "categoria": "Natura e animali",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S067",
+   "testo": "Dimmi 3 razze di gatti",
+   "categoria": "Natura e animali",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S068",
+   "testo": "Dimmi 3 dinosauri",
+   "categoria": "Natura e animali",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S069",
+   "testo": "Dimmi 3 animali che vivono in Australia",
+   "categoria": "Natura e animali",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S070",
+   "testo": "Dimmi 3 piante aromatiche",
+   "categoria": "Natura e animali",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S071",
+   "testo": "Dimmi 3 città italiane",
+   "categoria": "Geografia",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S072",
+   "testo": "Dimmi 3 regioni italiane",
+   "categoria": "Geografia",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S073",
+   "testo": "Dimmi 3 paesi europei",
+   "categoria": "Geografia",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S074",
+   "testo": "Dimmi 3 mari",
+   "categoria": "Geografia",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S075",
+   "testo": "Dimmi 3 capitali europee",
+   "categoria": "Geografia",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S076",
+   "testo": "Dimmi 3 città che iniziano con la M",
+   "categoria": "Geografia",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S077",
+   "testo": "Dimmi 3 fiumi italiani",
+   "categoria": "Geografia",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S078",
+   "testo": "Dimmi 3 isole italiane",
+   "categoria": "Geografia",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S079",
+   "testo": "Dimmi 3 paesi dell'America del Sud",
+   "categoria": "Geografia",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S080",
+   "testo": "Dimmi 3 stati degli Stati Uniti",
+   "categoria": "Geografia",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S081",
+   "testo": "Dimmi 3 laghi italiani",
+   "categoria": "Geografia",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S082",
+   "testo": "Dimmi 3 vulcani",
+   "categoria": "Geografia",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S083",
+   "testo": "Dimmi 3 capitali asiatiche",
+   "categoria": "Geografia",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S084",
+   "testo": "Dimmi 3 paesi africani",
+   "categoria": "Geografia",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S085",
+   "testo": "Dimmi 3 città spagnole",
+   "categoria": "Geografia",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S086",
+   "testo": "Dimmi 3 capoluoghi della Toscana",
+   "categoria": "Geografia",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S087",
+   "testo": "Dimmi 3 paesi senza sbocco sul mare",
+   "categoria": "Geografia",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S088",
+   "testo": "Dimmi 3 città tedesche",
+   "categoria": "Geografia",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S089",
+   "testo": "Dimmi 3 cartoni animati",
+   "categoria": "Cinema, TV e musica",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S090",
+   "testo": "Dimmi 3 film Disney",
+   "categoria": "Cinema, TV e musica",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S091",
+   "testo": "Dimmi 3 supereroi",
+   "categoria": "Cinema, TV e musica",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S092",
+   "testo": "Dimmi 3 cantanti italiani",
+   "categoria": "Cinema, TV e musica",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S093",
+   "testo": "Dimmi 3 strumenti musicali",
+   "categoria": "Cinema, TV e musica",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S094",
+   "testo": "Dimmi 3 programmi TV",
+   "categoria": "Cinema, TV e musica",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S095",
+   "testo": "Dimmi 3 canzoni di Natale",
+   "categoria": "Cinema, TV e musica",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S096",
+   "testo": "Dimmi 3 personaggi di Harry Potter",
+   "categoria": "Cinema, TV e musica",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S097",
+   "testo": "Dimmi 3 film di Natale",
+   "categoria": "Cinema, TV e musica",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S098",
+   "testo": "Dimmi 3 band straniere",
+   "categoria": "Cinema, TV e musica",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S099",
+   "testo": "Dimmi 3 attori italiani",
+   "categoria": "Cinema, TV e musica",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S100",
+   "testo": "Dimmi 3 serie TV",
+   "categoria": "Cinema, TV e musica",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S101",
+   "testo": "Dimmi 3 personaggi dei Simpson",
+   "categoria": "Cinema, TV e musica",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S102",
+   "testo": "Dimmi 3 film con un animale protagonista",
+   "categoria": "Cinema, TV e musica",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S103",
+   "testo": "Dimmi 3 cantautori italiani",
+   "categoria": "Cinema, TV e musica",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S104",
+   "testo": "Dimmi 3 registi italiani",
+   "categoria": "Cinema, TV e musica",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S105",
+   "testo": "Dimmi 3 film premiati con l'Oscar",
+   "categoria": "Cinema, TV e musica",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S106",
+   "testo": "Dimmi 3 opere liriche",
+   "categoria": "Cinema, TV e musica",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S107",
+   "testo": "Dimmi 3 vincitori di Sanremo",
+   "categoria": "Cinema, TV e musica",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S108",
+   "testo": "Dimmi 3 sport con la palla",
+   "categoria": "Sport e giochi",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S109",
+   "testo": "Dimmi 3 squadre di calcio italiane",
+   "categoria": "Sport e giochi",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S110",
+   "testo": "Dimmi 3 sport invernali",
+   "categoria": "Sport e giochi",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S111",
+   "testo": "Dimmi 3 giochi da tavolo",
+   "categoria": "Sport e giochi",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S112",
+   "testo": "Dimmi 3 sport olimpici",
+   "categoria": "Sport e giochi",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S113",
+   "testo": "Dimmi 3 calciatori famosi",
+   "categoria": "Sport e giochi",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S114",
+   "testo": "Dimmi 3 giochi di carte",
+   "categoria": "Sport e giochi",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S115",
+   "testo": "Dimmi 3 cose che servono per sciare",
+   "categoria": "Sport e giochi",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S116",
+   "testo": "Dimmi 3 sport acquatici",
+   "categoria": "Sport e giochi",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S117",
+   "testo": "Dimmi 3 tennisti",
+   "categoria": "Sport e giochi",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S118",
+   "testo": "Dimmi 3 piloti di Formula 1",
+   "categoria": "Sport e giochi",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S119",
+   "testo": "Dimmi 3 squadre di calcio straniere",
+   "categoria": "Sport e giochi",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S120",
+   "testo": "Dimmi 3 ruoli in una squadra di calcio",
+   "categoria": "Sport e giochi",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S121",
+   "testo": "Dimmi 3 specialità dell'atletica",
+   "categoria": "Sport e giochi",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S122",
+   "testo": "Dimmi 3 materie scolastiche",
+   "categoria": "Scuola e lavoro",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S123",
+   "testo": "Dimmi 3 cose nell'astuccio",
+   "categoria": "Scuola e lavoro",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S124",
+   "testo": "Dimmi 3 mestieri",
+   "categoria": "Scuola e lavoro",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S125",
+   "testo": "Dimmi 3 pianeti del sistema solare",
+   "categoria": "Scuola e lavoro",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S126",
+   "testo": "Dimmi 3 mestieri che si fanno di notte",
+   "categoria": "Scuola e lavoro",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S127",
+   "testo": "Dimmi 3 lavori con la divisa",
+   "categoria": "Scuola e lavoro",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S128",
+   "testo": "Dimmi 3 cose che si trovano in un'aula",
+   "categoria": "Scuola e lavoro",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S129",
+   "testo": "Dimmi 3 professioni che iniziano con la P",
+   "categoria": "Scuola e lavoro",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S130",
+   "testo": "Dimmi 3 scrittori italiani",
+   "categoria": "Scuola e lavoro",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S131",
+   "testo": "Dimmi 3 poeti italiani",
+   "categoria": "Scuola e lavoro",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S132",
+   "testo": "Dimmi 3 elementi della tavola periodica",
+   "categoria": "Scuola e lavoro",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S133",
+   "testo": "Dimmi 3 inventori famosi",
+   "categoria": "Scuola e lavoro",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S134",
+   "testo": "Dimmi 3 lingue morte o antiche",
+   "categoria": "Scuola e lavoro",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S135",
+   "testo": "Dimmi 3 cose che si fanno a Capodanno",
+   "categoria": "Feste e Capodanno",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S136",
+   "testo": "Dimmi 3 cose che fanno pensare al Natale",
+   "categoria": "Feste e Capodanno",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S137",
+   "testo": "Dimmi 3 regali di Natale",
+   "categoria": "Feste e Capodanno",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S138",
+   "testo": "Dimmi 3 decorazioni per l'albero",
+   "categoria": "Feste e Capodanno",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S139",
+   "testo": "Dimmi 3 portafortuna",
+   "categoria": "Feste e Capodanno",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S140",
+   "testo": "Dimmi 3 buoni propositi per l'anno nuovo",
+   "categoria": "Feste e Capodanno",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S141",
+   "testo": "Dimmi 3 cose che si mangiano a Capodanno",
+   "categoria": "Feste e Capodanno",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S142",
+   "testo": "Dimmi 3 cose che servono per una festa",
+   "categoria": "Feste e Capodanno",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S143",
+   "testo": "Dimmi 3 feste dell'anno",
+   "categoria": "Feste e Capodanno",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S144",
+   "testo": "Dimmi 3 canzoni da ballare",
+   "categoria": "Feste e Capodanno",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S145",
+   "testo": "Dimmi 3 costumi di Carnevale",
+   "categoria": "Feste e Capodanno",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S146",
+   "testo": "Dimmi 3 tradizioni di Capodanno nel mondo",
+   "categoria": "Feste e Capodanno",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S147",
+   "testo": "Dimmi 3 renne di Babbo Natale",
+   "categoria": "Feste e Capodanno",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S148",
+   "testo": "Dimmi 3 cose che si fanno allo scoccare della mezzanotte",
+   "categoria": "Feste e Capodanno",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S149",
+   "testo": "Dimmi 3 versi di animali",
+   "categoria": "Fantasia e risate",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S150",
+   "testo": "Dimmi 3 nomi per un cane",
+   "categoria": "Fantasia e risate",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S151",
+   "testo": "Dimmi 3 cose che fanno ridere",
+   "categoria": "Fantasia e risate",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S152",
+   "testo": "Dimmi 3 nomi per un gatto",
+   "categoria": "Fantasia e risate",
+   "difficolta": "Facile"
+  },
+  {
+   "id": "S153",
+   "testo": "Dimmi 3 scuse per arrivare in ritardo",
+   "categoria": "Fantasia e risate",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S154",
+   "testo": "Dimmi 3 cose da fare su un'isola deserta",
+   "categoria": "Fantasia e risate",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S155",
+   "testo": "Dimmi 3 superpoteri che vorresti",
+   "categoria": "Fantasia e risate",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S156",
+   "testo": "Dimmi 3 cose da non dire mai alla suocera",
+   "categoria": "Fantasia e risate",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S157",
+   "testo": "Dimmi 3 cose che si possono fare con una banana",
+   "categoria": "Fantasia e risate",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S158",
+   "testo": "Dimmi 3 parole che fanno rima con «cuore»",
+   "categoria": "Fantasia e risate",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S159",
+   "testo": "Dimmi 3 parole che finiscono in «-ina»",
+   "categoria": "Fantasia e risate",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S160",
+   "testo": "Dimmi 3 modi gentili per dire «sei matto»",
+   "categoria": "Fantasia e risate",
+   "difficolta": "Media"
+  },
+  {
+   "id": "S161",
+   "testo": "Dimmi 3 parole con la doppia Z",
+   "categoria": "Fantasia e risate",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S162",
+   "testo": "Dimmi 3 parole che iniziano con «super»",
+   "categoria": "Fantasia e risate",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S163",
+   "testo": "Dimmi 3 parole di almeno 10 lettere",
+   "categoria": "Fantasia e risate",
+   "difficolta": "Difficile"
+  },
+  {
+   "id": "S164",
+   "testo": "Dimmi 3 parole palindrome",
+   "categoria": "Fantasia e risate",
+   "difficolta": "Difficile"
+  }
+ ]
+}

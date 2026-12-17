@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E3B2E">
+<title>Giochi di Capodanno</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   MENU DEI GIOCHI · stile "Déco nero e oro" (bozzetto 1A) su verde smeraldo
+   Raggiera dorata dal basso, angoli a gradoni, carte con doppio filo d'oro,
+   titoli in Limelight e testi in Josefin Sans. Volutamente diverso dallo
+   stile dei singoli giochi.
+   ===================================================================== */
+:root{
+  --green:#0E3B2E; --card:#12483A; --gold:#D4AF5A; --gold-2:#E8CF8A;
+  --ivory:#F3EBD7; --text:#D9E5DD; --muted:#A9C2B5;
+  --deco:'Limelight',Georgia,serif;
+  --sans:'Josefin Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--green);color:var(--ivory);font-family:var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+:focus-visible{outline:2px solid var(--gold-2);outline-offset:4px}
+
+/* decorazioni fisse: raggiera e angoli a gradoni */
+.rays{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.corner{position:fixed;width:clamp(64px,10vmin,120px);height:clamp(64px,10vmin,120px);z-index:0;pointer-events:none}
+.corner.tl{left:clamp(10px,2vmin,24px);top:clamp(10px,2vmin,24px)}
+.corner.tr{right:clamp(10px,2vmin,24px);top:clamp(10px,2vmin,24px);transform:scaleX(-1)}
+.corner.bl{left:clamp(10px,2vmin,24px);bottom:clamp(10px,2vmin,24px);transform:scaleY(-1)}
+.corner.br{right:clamp(10px,2vmin,24px);bottom:clamp(10px,2vmin,24px);transform:scale(-1,-1)}
+
+/* pagina */
+.page{position:relative;z-index:1;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:clamp(22px,5.5vmin,48px) clamp(26px,7vw,88px) clamp(18px,4vmin,40px)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{font-family:var(--deco);font-size:clamp(26px,4.4vmin,34px);letter-spacing:.18em;color:var(--gold);line-height:1}
+.year{background:var(--gold);color:var(--green);font-size:clamp(12px,1.8vmin,14px);font-weight:700;letter-spacing:.18em;padding:5px 10px 3px}
+.icon-btn{width:48px;height:48px;flex-shrink:0;background:transparent;border:1px solid var(--gold);outline:1px solid rgba(212,175,90,.4);outline-offset:4px;color:var(--gold);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.icon-btn:hover{color:var(--gold-2);border-color:var(--gold-2)}
+.icon-btn:focus-visible{outline:2px solid var(--gold-2);outline-offset:4px}
+.icon-btn svg{width:20px;height:20px}
+.fs-exit{display:none} body.fs .fs-enter{display:none} body.fs .fs-exit{display:block}
+
+.main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,4.4vmin,44px)}
+.heading{text-align:center}
+.kicker{font-size:clamp(11px,1.9vmin,15px);font-weight:600;letter-spacing:.45em;color:var(--gold);text-transform:uppercase}
+h1{margin:clamp(6px,1.4vmin,12px) 0 0;font-family:var(--deco);font-weight:400;font-size:clamp(34px,8vmin,68px);line-height:1.05;letter-spacing:.02em;color:var(--ivory)}
+.ornament{display:block;width:clamp(180px,26vmin,260px);height:auto;margin:clamp(8px,1.6vmin,14px) auto 0}
+
+/* carte dei giochi */
+.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.6vmin,28px);width:100%;max-width:1240px}
+@media (orientation:portrait) and (min-width:641px){ .games{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px} }
+.game{min-width:0;display:flex;flex-direction:column;gap:clamp(9px,1.7vmin,13px);padding:clamp(20px,3.6vmin,28px) clamp(22px,3.8vmin,32px) clamp(22px,3.8vmin,30px);text-align:center;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--gold);box-shadow:inset 0 0 0 6px var(--card),inset 0 0 0 7px rgba(212,175,90,.55),0 16px 34px rgba(0,0,0,.35);transition:transform .2s ease,box-shadow .2s ease}
+.game:hover,.game:focus-visible{transform:translateY(-4px);box-shadow:inset 0 0 0 6px var(--card),inset 0 0 0 7px rgba(232,207,138,.8),0 22px 40px rgba(0,0,0,.45)}
+.game:active{transform:translateY(-1px)}
+.zig{display:block;width:84px;height:24px;margin:0 auto}
+.tag{margin:0;font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+.game h2{margin:0;min-height:2.2em;display:flex;align-items:center;justify-content:center;font-family:var(--deco);font-weight:400;font-size:clamp(22px,3.5vmin,32px);line-height:1.1;letter-spacing:.05em;text-transform:uppercase;color:var(--ivory)}
+.desc{margin:0;font-size:clamp(15px,2.2vmin,17px);line-height:1.45;color:var(--text)}
+.meta{margin:0;font-size:clamp(12.5px,1.8vmin,14px);font-weight:600;letter-spacing:.08em;color:var(--gold)}
+.play{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:clamp(46px,7vmin,52px);padding-top:3px;background:var(--gold);color:var(--green);font-size:clamp(15px,2.3vmin,17px);font-weight:700;letter-spacing:.32em;text-transform:uppercase;transition:background .2s}
+.game:hover .play{background:var(--gold-2)}
+.game.soon{cursor:default;border-color:rgba(212,175,90,.5)}
+.game.soon:hover{transform:none}
+.game.soon .play{background:transparent;color:var(--gold);border:1px dashed var(--gold)}
+.foot{margin:0;font-size:clamp(11px,1.7vmin,13px);letter-spacing:.06em;color:var(--muted);text-align:center;line-height:1.5}
+
+/* telefono in verticale: carte una sotto l'altra, più compatte */
+@media (max-width:640px){
+  .games{grid-template-columns:minmax(0,1fr);max-width:440px;gap:14px}
+  .game{flex-direction:row;align-items:center;gap:14px;padding:14px 16px 14px 20px;text-align:left}
+  .game h2{min-height:0;justify-content:flex-start;flex:1;font-size:22px}
+  .play{margin:0;flex-shrink:0;width:104px;min-height:46px;letter-spacing:.24em}
+  .zig,.desc,.tag,.meta{display:none}
+  .kicker{letter-spacing:.3em}
+  .corner{width:34px;height:34px}
+  .corner.tl,.corner.bl{left:8px} .corner.tr,.corner.br{right:8px}
+  .corner.tl,.corner.tr{top:8px} .corner.bl,.corner.br{bottom:8px}
+  .page{padding-top:30px;padding-left:28px;padding-right:28px}
+}
+@media (max-height:620px){ .kicker,.foot,.ornament,.zig,.desc,.meta{display:none} }
+@media (prefers-reduced-motion:reduce){ .game,.play{transition:none} }
+</style>
+</head>
+<body>
+<svg class="rays" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <g stroke="#D4AF5A" stroke-width="1" opacity=".16">
+    <path d="M640 900 L-200 0"/><path d="M640 900 L0 0"/><path d="M640 900 L160 0"/><path d="M640 900 L300 0"/><path d="M640 900 L420 0"/><path d="M640 900 L530 0"/><path d="M640 900 L640 0"/><path d="M640 900 L750 0"/><path d="M640 900 L860 0"/><path d="M640 900 L980 0"/><path d="M640 900 L1120 0"/><path d="M640 900 L1280 0"/><path d="M640 900 L1480 0"/>
+  </g>
+</svg>
+<svg class="corner tl" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#D4AF5A" stroke-width="1.5"><path d="M0 96 V0 H96"/><path d="M12 72 V12 H72"/><path d="M24 48 V24 H48"/></g></svg>
+<svg class="corner tr" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#D4AF5A" stroke-width="1.5"><path d="M0 96 V0 H96"/><path d="M12 72 V12 H72"/><path d="M24 48 V24 H48"/></g></svg>
+<svg class="corner bl" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#D4AF5A" stroke-width="1.5"><path d="M0 96 V0 H96"/><path d="M12 72 V12 H72"/><path d="M24 48 V24 H48"/></g></svg>
+<svg class="corner br" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#D4AF5A" stroke-width="1.5"><path d="M0 96 V0 H96"/><path d="M12 72 V12 H72"/><path d="M24 48 V24 H48"/></g></svg>
+
+<div class="page">
+  <header class="topbar">
+    <div class="brand"><div class="logo">GIOCHI</div><div class="year" id="year"></div></div>
+    <button class="icon-btn" id="btnFs" aria-label="Schermo intero">
+      <svg class="fs-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      <svg class="fs-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+    </button>
+  </header>
+
+  <main class="main">
+    <div class="heading">
+      <div class="kicker" id="evento">Serata giochi</div>
+      <h1>A cosa giochiamo?</h1>
+      <svg class="ornament" viewBox="0 0 260 18" aria-hidden="true"><g fill="none" stroke="#D4AF5A" stroke-width="1.2"><path d="M0 9 H100"/><path d="M160 9 H260"/><path d="M130 1 L138 9 L130 17 L122 9 Z"/><path d="M112 9 L118 3 L118 15 Z"/><path d="M148 9 L142 3 L142 15 Z"/></g></svg>
+    </div>
+    <nav class="games" id="games" aria-label="Giochi disponibili"></nav>
+    <p class="foot">Dal menu del browser scegli “Aggiungi a schermata Home” per giocare a tutto schermo.</p>
+  </main>
+</div>
+
+<script>
+/* =====================================================================
+   ELENCO DEI GIOCHI
+   Per aggiungere un gioco: una riga qui + la sua cartella (es. quiz/)
+   + il suo file JSON esportato dal foglio Google.
+   attivo:false lo mostra come "in arrivo".
+   ===================================================================== */
+const TITOLO = 'Gran ballo di Capodanno';   // compare sopra "A cosa giochiamo?", seguito dall'anno
+const GIOCHI = [
+  {
+    nome: 'Taboo', url: 'taboo/', attivo: true, etichetta: 'Gioco di squadra',
+    descrizione: 'Fai indovinare la parola alla tua squadra senza dire le cinque parole proibite.',
+    meta: ['2–4 squadre', 'Turni a tempo', 'Carte dal foglio']
+  },
+  {
+    nome: 'Quiz Master', url: 'quiz/', attivo: true, etichetta: 'Domande e risposte',
+    descrizione: 'Domande a categorie, dado e jolly: vince chi ne sa di più.',
+    meta: ['2–4 giocatori', 'Dado e Jolly', 'Domande dal foglio']
+  },
+  {
+    nome: 'Nomi, Cose, Città', url: 'nomi-cose-citta/', attivo: true, etichetta: 'Carta e penna',
+    descrizione: 'Il tablet estrae la lettera e tiene il tempo, voi scrivete. Con jolly e imprevisti.',
+    meta: ['2–10 giocatori', 'Lettera a sorte', 'Segnapunti']
+  },
+  {
+    nome: '5 Secondi', url: 'cinque-secondi/', attivo: true, etichetta: 'Riflessi pronti',
+    descrizione: 'Tre risposte in cinque secondi: se esiti, la richiesta passa al vicino.',
+    meta: ['2–10 giocatori', 'Conto alla rovescia', 'Richieste dal foglio']
+  }
+];
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* A dicembre mostra già l'anno nuovo */
+(function () {
+  const d = new Date();
+  const y = d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear();
+  $('#year').textContent = y;
+  $('#evento').textContent = TITOLO + ' · ' + y;
+})();
+
+const ZIG = '<svg class="zig" viewBox="0 0 84 24" aria-hidden="true"><path d="M0 24 V18 H14 V12 H28 V6 H42 V0 M84 24 V18 H70 V12 H56 V6 H42" fill="none" stroke="#D4AF5A" stroke-width="1.5"/></svg>';
+$('#games').innerHTML = GIOCHI.map((g) => {
+  const inner = `${ZIG}
+    <p class="tag">${esc(g.attivo ? g.etichetta || '' : 'In arrivo')}</p>
+    <h2>${esc(g.nome)}</h2>
+    <p class="desc">${esc(g.descrizione)}</p>
+    <p class="meta">${(g.meta || []).map(esc).join(' · ')}</p>
+    <div class="play">${g.attivo ? 'Gioca' : 'In arrivo'}</div>`;
+  return g.attivo
+    ? `<a class="game" href="${esc(g.url)}" aria-label="Gioca a ${esc(g.nome)}">${inner}</a>`
+    : `<div class="game soon" aria-disabled="true">${inner}</div>`;
+}).join('');
+
+/* Schermo intero (anche con il tasto F) */
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+$('#btnFs').onclick = () => {
+  try {
+    if (fsEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    const el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (req) { const p = req.call(el, { navigationUI: 'hide' }); if (p && p.catch) p.catch(() => {}); }
+  } catch (e) { /* non supportato */ }
+};
+const onFs = () => {
+  document.body.classList.toggle('fs', !!fsEl());
+  $('#btnFs').setAttribute('aria-label', fsEl() ? 'Esci da schermo intero' : 'Schermo intero');
+};
+document.addEventListener('fullscreenchange', onFs);
+document.addEventListener('webkitfullscreenchange', onFs);
+document.addEventListener('keydown', (e) => { if (e.key === 'f' || e.key === 'F') $('#btnFs').click(); });
+</script>
+</body>
+</html>

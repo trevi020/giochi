@@ -1,0 +1,198 @@
+{
+ "gioco": "nomi-cose-citta",
+ "versione": "2026-12-17T23:30",
+ "impostazioni": {
+  "secondiRound": 90,
+  "numeroRound": 10,
+  "secondiDopoStop": 3,
+  "lettere": "ABCDEFGILMNOPQRSTUVZ",
+  "probabilitaJolly": 30,
+  "probabilitaImprevisto": 25,
+  "suoni": true,
+  "titoloEvento": "Capodanno 2027"
+ },
+ "categorie": [
+  {
+   "nome": "Nomi",
+   "predefinita": true
+  },
+  {
+   "nome": "Cose",
+   "predefinita": true
+  },
+  {
+   "nome": "Città",
+   "predefinita": true
+  },
+  {
+   "nome": "Animali",
+   "predefinita": true
+  },
+  {
+   "nome": "Frutta e verdura",
+   "predefinita": true
+  },
+  {
+   "nome": "Mestieri",
+   "predefinita": true
+  },
+  {
+   "nome": "Paesi del mondo",
+   "predefinita": false
+  },
+  {
+   "nome": "Fiori e piante",
+   "predefinita": false
+  },
+  {
+   "nome": "Cibi e piatti",
+   "predefinita": false
+  },
+  {
+   "nome": "Cantanti e band",
+   "predefinita": false
+  },
+  {
+   "nome": "Film e serie TV",
+   "predefinita": false
+  },
+  {
+   "nome": "Personaggi famosi",
+   "predefinita": false
+  },
+  {
+   "nome": "Marche",
+   "predefinita": false
+  },
+  {
+   "nome": "Sport",
+   "predefinita": false
+  },
+  {
+   "nome": "Parti del corpo",
+   "predefinita": false
+  },
+  {
+   "nome": "Oggetti di casa",
+   "predefinita": false
+  },
+  {
+   "nome": "Colori",
+   "predefinita": false
+  },
+  {
+   "nome": "Fiumi, laghi e monti",
+   "predefinita": false
+  },
+  {
+   "nome": "Verbi",
+   "predefinita": false
+  },
+  {
+   "nome": "Aggettivi",
+   "predefinita": false
+  },
+  {
+   "nome": "Mezzi di trasporto",
+   "predefinita": false
+  },
+  {
+   "nome": "Strumenti musicali",
+   "predefinita": false
+  },
+  {
+   "nome": "Abbigliamento",
+   "predefinita": false
+  },
+  {
+   "nome": "Personaggi dei cartoni",
+   "predefinita": false
+  }
+ ],
+ "jolly": [
+  "Cose che si trovano in frigorifero",
+  "Scuse per arrivare in ritardo",
+  "Cose che si regalano a Natale",
+  "Cose che fanno rumore",
+  "Cose da mettere in valigia",
+  "Cose rotonde",
+  "Cose che si trovano in un ufficio",
+  "Cose che si fanno a Capodanno",
+  "Nomi per un cane o un gatto",
+  "Cose che si comprano in farmacia",
+  "Cose morbide",
+  "Cose che brillano",
+  "Cose che si trovano in spiaggia",
+  "Cose che si trovano in auto",
+  "Cose che puzzano",
+  "Lavori di casa",
+  "Cose che si trovano in bagno",
+  "Superpoteri inventati",
+  "Cose fredde",
+  "Cose che volano",
+  "Cose di plastica",
+  "Cose che si mettono in testa",
+  "Giochi da tavolo e di carte",
+  "Cose che si aprono",
+  "Cose che si trovano al supermercato",
+  "Negozi e locali",
+  "Cose che fanno paura",
+  "Cose che si regalano alla mamma",
+  "Parole di almeno 8 lettere",
+  "Cose che si portano a una festa"
+ ],
+ "imprevisti": [
+  {
+   "testo": "Punti doppi! I punti di questo round valgono il doppio.",
+   "effetto": "doppio"
+  },
+  {
+   "testo": "Tempo dimezzato: sbrigatevi!",
+   "effetto": "tempoMeta"
+  },
+  {
+   "testo": "Tempo extra: 30 secondi in più.",
+   "effetto": "tempoExtra"
+  },
+  {
+   "testo": "Niente STOP: si scrive fino alla fine del tempo.",
+   "effetto": "senzaStop"
+  },
+  {
+   "testo": "Due lettere! Ogni risposta può iniziare con l'una o con l'altra.",
+   "effetto": "dueLettere"
+  },
+  {
+   "testo": "Valgono solo parole di almeno 5 lettere.",
+   "effetto": ""
+  },
+  {
+   "testo": "Si scrive con la mano sbagliata!",
+   "effetto": ""
+  },
+  {
+   "testo": "Le risposte uguali a quelle di un altro valgono 0 invece di 5.",
+   "effetto": ""
+  },
+  {
+   "testo": "Chi dice STOP legge per primo tutte le sue risposte.",
+   "effetto": ""
+  },
+  {
+   "testo": "Bonus: +5 punti a chi scrive la parola più lunga del round.",
+   "effetto": ""
+  },
+  {
+   "testo": "Silenzio assoluto: chi parla durante il round perde 5 punti.",
+   "effetto": ""
+  },
+  {
+   "testo": "Città solo italiane in questo round.",
+   "effetto": ""
+  },
+  {
+   "testo": "Scambio di fogli: a fine round correggete il foglio del vicino.",
+   "effetto": ""
+  }
+ ]
+}
