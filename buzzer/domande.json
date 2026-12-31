@@ -1,89 +1,1764 @@
 {
-  "gioco": "buzzer",
-  "versione": "2026-12-31T12:00",
-  "impostazioni": {
-    "puntiGiusta": 1,
-    "penalitaSbagliata": 0,
-    "secondiPrenotazione": 20,
-    "numeroDomande": 0,
-    "suoni": true,
-    "titoloEvento": "Capodanno 2027"
+ "gioco": "buzzer",
+ "versione": "2026-12-31T18:00",
+ "impostazioni": {
+  "puntiGiusta": 1,
+  "penalitaSbagliata": 0,
+  "secondiPrenotazione": 20,
+  "numeroDomande": 0,
+  "suoni": true,
+  "titoloEvento": "Capodanno 2027",
+  "secondiRisposta": 0
+ },
+ "categorie": [
+  "Bandiere",
+  "Luoghi del mondo",
+  "Arte",
+  "Geografia",
+  "Storia",
+  "Scienza e natura",
+  "Cinema e TV",
+  "Musica",
+  "Sport",
+  "Cibo e tradizioni",
+  "Curiosità"
+ ],
+ "domande": [
+  {
+   "id": "B001",
+   "categoria": "Bandiere",
+   "difficolta": "Facile",
+   "domanda": "Di quale regione italiana è questa bandiera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Flag_of_Sardinia%2C_Italy.svg/960px-Flag_of_Sardinia%2C_Italy.svg.png",
+   "risposta": "Sardegna",
+   "info": "Sono i \"quattro mori\": quattro teste bendate divise da una croce rossa.",
+   "fonte": "Angelus · CC BY-SA 3.0 · Wikimedia Commons"
   },
-  "categorie": ["Bandiere", "Fiumi", "Arte", "Scienza", "Musica", "Tradizioni"],
-  "domande": [
-    {
-      "id": "B001", "categoria": "Bandiere", "difficolta": "Facile",
-      "domanda": "Di quale regione italiana è questa bandiera?",
-      "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Flag_of_Sardinia%2C_Italy.svg/960px-Flag_of_Sardinia%2C_Italy.svg.png",
-      "risposta": "Sardegna",
-      "info": "Sono i \"quattro mori\": quattro teste bendate divise da una croce rossa.",
-      "fonte": "Angelus · CC BY-SA 3.0 · Wikimedia Commons"
-    },
-    {
-      "id": "B002", "categoria": "Bandiere", "difficolta": "Media",
-      "domanda": "Di quale regione italiana è questa bandiera?",
-      "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Flag_of_Sicily.svg/960px-Flag_of_Sicily.svg.png",
-      "risposta": "Sicilia",
-      "info": "Al centro c'è la Trinacria: la testa di Medusa con tre gambe piegate, una per ogni punta dell'isola.",
-      "fonte": "Angelo Romano · Pubblico dominio · Wikimedia Commons"
-    },
-    {
-      "id": "B003", "categoria": "Bandiere", "difficolta": "Media",
-      "domanda": "Di quale stato degli USA è questa bandiera?",
-      "immagine": "https://flagcdn.com/w640/us-tx.png",
-      "risposta": "Texas",
-      "info": "Per la sua unica stella il Texas è chiamato \"Lone Star State\".",
-      "fonte": "flagcdn.com"
-    },
-    {
-      "id": "B004", "categoria": "Fiumi", "difficolta": "Facile",
-      "domanda": "Quale fiume scorre sotto questo ponte?",
-      "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Castel_Sant%27Angelo-Ponte_Sant%27Angelo-Tiber-Rome.jpg/960px-Castel_Sant%27Angelo-Ponte_Sant%27Angelo-Tiber-Rome.jpg",
-      "risposta": "Tevere",
-      "info": "È Ponte Sant'Angelo a Roma, davanti a Castel Sant'Angelo.",
-      "fonte": "Yair Haklai · CC BY-SA 3.0 · Wikimedia Commons"
-    },
-    {
-      "id": "B005", "categoria": "Fiumi", "difficolta": "Difficile",
-      "domanda": "Quale fiume attraversa la città di questo ponte?",
-      "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Charles_Bridge%2C_Prague.jpg/960px-Charles_Bridge%2C_Prague.jpg",
-      "risposta": "Moldava (Vltava)",
-      "info": "È il Ponte Carlo di Praga, costruito nel Trecento.",
-      "fonte": "LibertinaGrim · CC BY-SA 3.0 · Wikimedia Commons"
-    },
-    {
-      "id": "B006", "categoria": "Fiumi", "difficolta": "Media",
-      "domanda": "Su quale fiume si affaccia questo palazzo?",
-      "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Parliament_Building%2C_Budapest%2C_outside.jpg/960px-Parliament_Building%2C_Budapest%2C_outside.jpg",
-      "risposta": "Danubio",
-      "info": "È il Parlamento di Budapest. Il Danubio divide la città in Buda e Pest.",
-      "fonte": "Epistola8 · CC BY-SA 4.0 · Wikimedia Commons"
-    },
-    {
-      "id": "B007", "categoria": "Arte", "difficolta": "Facile",
-      "domanda": "Chi ha dipinto questo quadro?",
-      "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/960px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
-      "risposta": "Vincent van Gogh",
-      "info": "È \"Notte stellata\" (1889), dipinta dalla finestra della casa di cura di Saint-Rémy.",
-      "fonte": "Pubblico dominio · Wikimedia Commons"
-    },
-    {
-      "id": "B008", "categoria": "Scienza", "difficolta": "Media",
-      "domanda": "Qual è il pianeta più caldo del Sistema Solare?",
-      "risposta": "Venere",
-      "info": "Non è il più vicino al Sole, ma la sua atmosfera densa di anidride carbonica trattiene il calore: oltre 460 °C."
-    },
-    {
-      "id": "B009", "categoria": "Tradizioni", "difficolta": "Media",
-      "domanda": "In quale paese a mezzanotte di Capodanno si mangiano 12 chicchi d'uva, uno per ogni rintocco?",
-      "risposta": "Spagna",
-      "info": "Sono le \"uvas de la suerte\": un chicco per ogni mese dell'anno nuovo."
-    },
-    {
-      "id": "B010", "categoria": "Musica", "difficolta": "Facile",
-      "domanda": "Quale gruppo ha pubblicato \"Bohemian Rhapsody\" nel 1975?",
-      "risposta": "Queen",
-      "info": "Dura quasi 6 minuti e non ha un ritornello: la casa discografica non la voleva come singolo."
-    }
-  ]
+  {
+   "id": "B002",
+   "categoria": "Bandiere",
+   "difficolta": "Facile",
+   "domanda": "Di quale stato degli USA è questa bandiera?",
+   "immagine": "https://flagcdn.com/w640/us-ca.png",
+   "risposta": "California",
+   "info": "Sulla bandiera c'è un orso grizzly e la scritta \"California Republic\".",
+   "fonte": "flagcdn.com"
+  },
+  {
+   "id": "B003",
+   "categoria": "Bandiere",
+   "difficolta": "Facile",
+   "domanda": "Di quale organizzazione è questa bandiera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Flag_of_Europe.svg/960px-Flag_of_Europe.svg.png",
+   "risposta": "Unione Europea",
+   "info": "Le 12 stelle non rappresentano i paesi membri: il 12 è simbolo di perfezione e unità.",
+   "fonte": "Public domain · Wikimedia Commons"
+  },
+  {
+   "id": "B004",
+   "categoria": "Bandiere",
+   "difficolta": "Facile",
+   "domanda": "Di quale organizzazione è questa bandiera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Flag_of_the_United_Nations.svg/960px-Flag_of_the_United_Nations.svg.png",
+   "risposta": "ONU (Nazioni Unite)",
+   "info": "Il mondo visto dal Polo Nord, circondato da due rami d'ulivo.",
+   "fonte": "Public domain · Wikimedia Commons"
+  },
+  {
+   "id": "B005",
+   "categoria": "Bandiere",
+   "difficolta": "Facile",
+   "domanda": "Di che cosa è la bandiera con questi cinque cerchi?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Olympic_rings_without_rims.svg/960px-Olympic_rings_without_rims.svg.png",
+   "risposta": "Delle Olimpiadi",
+   "info": "La disegnò Pierre de Coubertin nel 1913: i colori, con il bianco dello sfondo, comprendono quelli di tutte le bandiere del tempo.",
+   "fonte": "Public domain · Wikimedia Commons"
+  },
+  {
+   "id": "B006",
+   "categoria": "Bandiere",
+   "difficolta": "Facile",
+   "domanda": "Di quale regione italiana è questa bandiera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Flag_of_Veneto.svg/960px-Flag_of_Veneto.svg.png",
+   "risposta": "Veneto",
+   "info": "Il leone alato è il simbolo di San Marco, patrono di Venezia.",
+   "fonte": "CC BY-SA 3.0 · Wikimedia Commons"
+  },
+  {
+   "id": "B007",
+   "categoria": "Bandiere",
+   "difficolta": "Media",
+   "domanda": "Di quale regione italiana è questa bandiera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Flag_of_Sicily.svg/960px-Flag_of_Sicily.svg.png",
+   "risposta": "Sicilia",
+   "info": "Al centro c'è la Trinacria: la testa di Medusa con tre gambe piegate, una per ogni punta dell'isola.",
+   "fonte": "Angelo Romano · Pubblico dominio · Wikimedia Commons"
+  },
+  {
+   "id": "B008",
+   "categoria": "Bandiere",
+   "difficolta": "Media",
+   "domanda": "Di quale stato degli USA è questa bandiera?",
+   "immagine": "https://flagcdn.com/w640/us-tx.png",
+   "risposta": "Texas",
+   "info": "Per la sua unica stella il Texas è chiamato \"Lone Star State\".",
+   "fonte": "flagcdn.com"
+  },
+  {
+   "id": "B009",
+   "categoria": "Bandiere",
+   "difficolta": "Media",
+   "domanda": "Di quale stato degli USA è questa bandiera?",
+   "immagine": "https://flagcdn.com/w640/us-ak.png",
+   "risposta": "Alaska",
+   "info": "Le stelle sono l'Orsa Maggiore e la Stella Polare. La disegnò un ragazzino di 13 anni nel 1926.",
+   "fonte": "flagcdn.com"
+  },
+  {
+   "id": "B010",
+   "categoria": "Bandiere",
+   "difficolta": "Media",
+   "domanda": "Di quale stato degli USA è questa bandiera?",
+   "immagine": "https://flagcdn.com/w640/us-hi.png",
+   "risposta": "Hawaii",
+   "info": "È l'unica bandiera di uno stato USA con la Union Jack britannica.",
+   "fonte": "flagcdn.com"
+  },
+  {
+   "id": "B011",
+   "categoria": "Bandiere",
+   "difficolta": "Media",
+   "domanda": "Di quale stato degli USA è questa bandiera?",
+   "immagine": "https://flagcdn.com/w640/us-co.png",
+   "risposta": "Colorado",
+   "info": "La grande \"C\" rossa racchiude un disco d'oro.",
+   "fonte": "flagcdn.com"
+  },
+  {
+   "id": "B012",
+   "categoria": "Bandiere",
+   "difficolta": "Media",
+   "domanda": "Di quale organizzazione è questa bandiera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Flag_of_NATO.svg/960px-Flag_of_NATO.svg.png",
+   "risposta": "NATO",
+   "info": "La rosa dei venti indica la strada comune verso la pace.",
+   "fonte": "Public domain · Wikimedia Commons"
+  },
+  {
+   "id": "B013",
+   "categoria": "Bandiere",
+   "difficolta": "Media",
+   "domanda": "Di quale regione italiana è questa bandiera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Flag_of_Lombardy.svg/960px-Flag_of_Lombardy.svg.png",
+   "risposta": "Lombardia",
+   "info": "È la \"Rosa camuna\", ispirata alle incisioni rupestri della Val Camonica.",
+   "fonte": "Public domain · Wikimedia Commons"
+  },
+  {
+   "id": "B014",
+   "categoria": "Bandiere",
+   "difficolta": "Difficile",
+   "domanda": "Di quale stato degli USA è questa bandiera?",
+   "immagine": "https://flagcdn.com/w640/us-az.png",
+   "risposta": "Arizona",
+   "info": "I 13 raggi ricordano le colonie originarie, la stella di rame la produzione di rame dello stato.",
+   "fonte": "flagcdn.com"
+  },
+  {
+   "id": "B015",
+   "categoria": "Bandiere",
+   "difficolta": "Difficile",
+   "domanda": "Di quale stato degli USA è questa bandiera?",
+   "immagine": "https://flagcdn.com/w640/us-oh.png",
+   "risposta": "Ohio",
+   "info": "È l'unica bandiera di uno stato USA che non è rettangolare: ha la forma di un guidone.",
+   "fonte": "flagcdn.com"
+  },
+  {
+   "id": "B016",
+   "categoria": "Bandiere",
+   "difficolta": "Difficile",
+   "domanda": "Di quale stato degli USA è questa bandiera?",
+   "immagine": "https://flagcdn.com/w640/us-nm.png",
+   "risposta": "Nuovo Messico",
+   "info": "Il simbolo rosso è il sole Zia, sacro per il popolo Pueblo.",
+   "fonte": "flagcdn.com"
+  },
+  {
+   "id": "B017",
+   "categoria": "Bandiere",
+   "difficolta": "Difficile",
+   "domanda": "Di quale stato degli USA è questa bandiera?",
+   "immagine": "https://flagcdn.com/w640/us-wa.png",
+   "risposta": "Washington",
+   "info": "È l'unica bandiera di uno stato USA con il ritratto di un presidente.",
+   "fonte": "flagcdn.com"
+  },
+  {
+   "id": "B018",
+   "categoria": "Bandiere",
+   "difficolta": "Difficile",
+   "domanda": "Di quale regione italiana è questa bandiera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Flag_of_Valle_d%27Aosta.svg/960px-Flag_of_Valle_d%27Aosta.svg.png",
+   "risposta": "Valle d'Aosta",
+   "info": "Il nero e il rosso vengono dallo stemma storico del ducato di Aosta.",
+   "fonte": "F l a n k e r · Public domain · Wikimedia Commons"
+  },
+  {
+   "id": "B019",
+   "categoria": "Bandiere",
+   "difficolta": "Difficile",
+   "domanda": "Di quale regione italiana è questa bandiera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Flag_of_Friuli-Venezia_Giulia.svg/960px-Flag_of_Friuli-Venezia_Giulia.svg.png",
+   "risposta": "Friuli-Venezia Giulia",
+   "info": "L'aquila d'oro è quella dei patriarchi di Aquileia.",
+   "fonte": "Public domain · Wikimedia Commons"
+  },
+  {
+   "id": "B020",
+   "categoria": "Bandiere",
+   "difficolta": "Difficile",
+   "domanda": "Di quale regione italiana è questa bandiera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Flag_of_Piedmont.svg/960px-Flag_of_Piedmont.svg.png",
+   "risposta": "Piemonte",
+   "info": "La croce bianca su rosso è quella dei Savoia, con un bordo azzurro.",
+   "fonte": "Orzetto · Public domain · Wikimedia Commons"
+  },
+  {
+   "id": "B021",
+   "categoria": "Luoghi del mondo",
+   "difficolta": "Facile",
+   "domanda": "Quale fiume scorre sotto questo ponte?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Castel_Sant%27Angelo-Ponte_Sant%27Angelo-Tiber-Rome.jpg/960px-Castel_Sant%27Angelo-Ponte_Sant%27Angelo-Tiber-Rome.jpg",
+   "risposta": "Tevere",
+   "info": "È Ponte Sant'Angelo a Roma, davanti a Castel Sant'Angelo.",
+   "fonte": "Yair Haklai · CC BY-SA 3.0 · Wikimedia Commons"
+  },
+  {
+   "id": "B022",
+   "categoria": "Luoghi del mondo",
+   "difficolta": "Facile",
+   "domanda": "In quale città si trova questo monumento?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg/960px-Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg",
+   "risposta": "Barcellona",
+   "info": "È la Sagrada Família di Antoni Gaudí: i lavori sono iniziati nel 1882.",
+   "fonte": "ProtoplasmaKid · CC BY 4.0 · Wikimedia Commons"
+  },
+  {
+   "id": "B023",
+   "categoria": "Luoghi del mondo",
+   "difficolta": "Facile",
+   "domanda": "In quale città si trova questo monumento?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Sydney_opera_house_side_view.jpg/960px-Sydney_opera_house_side_view.jpg",
+   "risposta": "Sydney",
+   "info": "L'Opera House fu inaugurata nel 1973. Le \"vele\" sono coperte da oltre un milione di piastrelle.",
+   "fonte": "CC BY-SA 3.0 · Wikimedia Commons"
+  },
+  {
+   "id": "B024",
+   "categoria": "Luoghi del mondo",
+   "difficolta": "Facile",
+   "domanda": "In quale città si trova questo monumento?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Christ_the_Redeemer_-_Cristo_Redentor.jpg/960px-Christ_the_Redeemer_-_Cristo_Redentor.jpg",
+   "risposta": "Rio de Janeiro",
+   "info": "Il Cristo Redentore, sul monte Corcovado, è alto 30 metri senza il piedistallo.",
+   "fonte": "Arne Müseler · CC BY-SA 3.0 de · Wikimedia Commons"
+  },
+  {
+   "id": "B025",
+   "categoria": "Luoghi del mondo",
+   "difficolta": "Facile",
+   "domanda": "In quale città si trova questo monumento?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Golden_Gate_Bridge_as_seen_from_Battery_East.jpg/960px-Golden_Gate_Bridge_as_seen_from_Battery_East.jpg",
+   "risposta": "San Francisco",
+   "info": "Il Golden Gate Bridge è dipinto di un arancione chiamato \"International Orange\".",
+   "fonte": "Frank Schulenburg · CC BY-SA 4.0 · Wikimedia Commons"
+  },
+  {
+   "id": "B026",
+   "categoria": "Luoghi del mondo",
+   "difficolta": "Facile",
+   "domanda": "In quale paese si trova questo luogo?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/960px-Taj_Mahal_%28Edited%29.jpeg",
+   "risposta": "India",
+   "info": "Il Taj Mahal, ad Agra, è un mausoleo fatto costruire da un imperatore per la moglie.",
+   "fonte": "Yann; edited by Jim Carter · CC BY-SA 4.0 · Wikimedia Commons"
+  },
+  {
+   "id": "B027",
+   "categoria": "Luoghi del mondo",
+   "difficolta": "Facile",
+   "domanda": "In quale città si trova questo monumento?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg/960px-Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg",
+   "risposta": "Dubai",
+   "info": "Il Burj Khalifa, con 828 metri, è il grattacielo più alto del mondo.",
+   "fonte": "imran shahabuddin · CC BY 2.0 · Wikimedia Commons"
+  },
+  {
+   "id": "B028",
+   "categoria": "Luoghi del mondo",
+   "difficolta": "Media",
+   "domanda": "Su quale fiume si affaccia questo palazzo?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Parliament_Building%2C_Budapest%2C_outside.jpg/960px-Parliament_Building%2C_Budapest%2C_outside.jpg",
+   "risposta": "Danubio",
+   "info": "È il Parlamento di Budapest. Il Danubio divide la città in Buda e Pest.",
+   "fonte": "Epistola8 · CC BY-SA 4.0 · Wikimedia Commons"
+  },
+  {
+   "id": "B029",
+   "categoria": "Luoghi del mondo",
+   "difficolta": "Media",
+   "domanda": "In quale città si trova questo monumento?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Brandenburger_Tor_abends.jpg/960px-Brandenburger_Tor_abends.jpg",
+   "risposta": "Berlino",
+   "info": "La Porta di Brandeburgo, per decenni chiusa dal Muro, è il simbolo della riunificazione.",
+   "fonte": "Thomas Wolf, www.foto-tw.de · CC BY-SA 3.0 · Wikimedia Commons"
+  },
+  {
+   "id": "B030",
+   "categoria": "Luoghi del mondo",
+   "difficolta": "Media",
+   "domanda": "In quale città si trova questo monumento?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Hagia_Sophia_%28228968325%29.jpeg/960px-Hagia_Sophia_%28228968325%29.jpeg",
+   "risposta": "Istanbul",
+   "info": "Santa Sofia è stata chiesa, moschea, museo e di nuovo moschea dal 2020.",
+   "fonte": "Adli Wahid · CC BY-SA 3.0 · Wikimedia Commons"
+  },
+  {
+   "id": "B031",
+   "categoria": "Luoghi del mondo",
+   "difficolta": "Media",
+   "domanda": "In quale città si trova questo monumento?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Saint_Basil%27s_Cathedral_in_Moscow.jpg/960px-Saint_Basil%27s_Cathedral_in_Moscow.jpg",
+   "risposta": "Mosca",
+   "info": "È la Cattedrale di San Basilio, sulla Piazza Rossa.",
+   "fonte": "Tsy1980 · CC BY-SA 4.0 · Wikimedia Commons"
+  },
+  {
+   "id": "B032",
+   "categoria": "Luoghi del mondo",
+   "difficolta": "Media",
+   "domanda": "In quale città si trova questo monumento?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/The_Atomium_during_civil_twilight_%28DSCF1135%29.jpg/960px-The_Atomium_during_civil_twilight_%28DSCF1135%29.jpg",
+   "risposta": "Bruxelles",
+   "info": "L'Atomium, costruito per l'Expo del 1958, riproduce un cristallo di ferro ingrandito 165 miliardi di volte.",
+   "fonte": "Trougnouf (Benoit Brummer) · CC BY 4.0 · Wikimedia Commons"
+  },
+  {
+   "id": "B033",
+   "categoria": "Luoghi del mondo",
+   "difficolta": "Media",
+   "domanda": "In quale paese si trova questo luogo?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Schloss_Neuschwanstein_%2845_mm%29.jpg/960px-Schloss_Neuschwanstein_%2845_mm%29.jpg",
+   "risposta": "Germania",
+   "info": "Il castello di Neuschwanstein, in Baviera, ha ispirato il castello della Bella Addormentata di Disney.",
+   "fonte": "AuHaidhausen · CC BY 4.0 · Wikimedia Commons"
+  },
+  {
+   "id": "B034",
+   "categoria": "Luoghi del mondo",
+   "difficolta": "Media",
+   "domanda": "In quale paese si trova questo luogo?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Machu_Picchu%2C_2023_%28012%29.jpg/960px-Machu_Picchu%2C_2023_%28012%29.jpg",
+   "risposta": "Perù",
+   "info": "Machu Picchu, città inca a 2.400 metri, fu riscoperta nel 1911.",
+   "fonte": "Draceane · CC BY-SA 4.0 · Wikimedia Commons"
+  },
+  {
+   "id": "B035",
+   "categoria": "Luoghi del mondo",
+   "difficolta": "Difficile",
+   "domanda": "Quale fiume attraversa la città di questo ponte?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Charles_Bridge%2C_Prague.jpg/960px-Charles_Bridge%2C_Prague.jpg",
+   "risposta": "Moldava (Vltava)",
+   "info": "È il Ponte Carlo di Praga, costruito nel Trecento.",
+   "fonte": "LibertinaGrim · CC BY-SA 3.0 · Wikimedia Commons"
+  },
+  {
+   "id": "B036",
+   "categoria": "Luoghi del mondo",
+   "difficolta": "Difficile",
+   "domanda": "In quale città si trova questo monumento?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg/960px-Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg",
+   "risposta": "Granada",
+   "info": "L'Alhambra era la reggia dei sovrani musulmani di Granada.",
+   "fonte": "Diego Delso · CC BY-SA 4.0 · Wikimedia Commons"
+  },
+  {
+   "id": "B037",
+   "categoria": "Luoghi del mondo",
+   "difficolta": "Difficile",
+   "domanda": "In quale paese si trova questo luogo?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Al_Deir_Petra.JPG/960px-Al_Deir_Petra.JPG",
+   "risposta": "Giordania",
+   "info": "Petra è scavata nella roccia rosa. Compare in \"Indiana Jones e l'ultima crociata\".",
+   "fonte": "Azurfrog · CC BY-SA 3.0 · Wikimedia Commons"
+  },
+  {
+   "id": "B038",
+   "categoria": "Luoghi del mondo",
+   "difficolta": "Difficile",
+   "domanda": "In quale paese si trova questo luogo?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Angkor_Wat.jpg/960px-Angkor_Wat.jpg",
+   "risposta": "Cambogia",
+   "info": "Angkor Wat è il più grande monumento religioso del mondo e compare sulla bandiera cambogiana.",
+   "fonte": "Bjørn Christian Tørrissen · CC BY-SA 4.0 · Wikimedia Commons"
+  },
+  {
+   "id": "B039",
+   "categoria": "Luoghi del mondo",
+   "difficolta": "Difficile",
+   "domanda": "In quale paese si trova questo luogo?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Mont-Saint-Michel_vu_du_ciel.jpg/960px-Mont-Saint-Michel_vu_du_ciel.jpg",
+   "risposta": "Francia",
+   "info": "Mont-Saint-Michel, in Normandia: con l'alta marea diventa un'isola.",
+   "fonte": "Amaustan · CC BY-SA 4.0 · Wikimedia Commons"
+  },
+  {
+   "id": "B040",
+   "categoria": "Luoghi del mondo",
+   "difficolta": "Difficile",
+   "domanda": "In quale paese si trova questo luogo?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Chichen_Itza_3.jpg/960px-Chichen_Itza_3.jpg",
+   "risposta": "Messico",
+   "info": "È la piramide di Kukulcán a Chichén Itzá, città dei Maya nello Yucatán.",
+   "fonte": "Daniel Schwen · CC BY-SA 4.0 · Wikimedia Commons"
+  },
+  {
+   "id": "B041",
+   "categoria": "Arte",
+   "difficolta": "Facile",
+   "domanda": "Chi ha dipinto questo quadro?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/960px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+   "risposta": "Vincent van Gogh",
+   "info": "È \"Notte stellata\" (1889), dipinta dalla finestra della casa di cura di Saint-Rémy.",
+   "fonte": "Pubblico dominio · Wikimedia Commons"
+  },
+  {
+   "id": "B042",
+   "categoria": "Arte",
+   "difficolta": "Facile",
+   "domanda": "Chi ha dipinto quest'opera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/960px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg",
+   "risposta": "Leonardo da Vinci",
+   "info": "La Gioconda è al Louvre di Parigi; nel 1911 fu rubata e ritrovata due anni dopo a Firenze.",
+   "fonte": "Leonardo da Vinci · Public domain · Wikimedia Commons"
+  },
+  {
+   "id": "B043",
+   "categoria": "Arte",
+   "difficolta": "Facile",
+   "domanda": "Chi ha dipinto quest'opera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg/960px-Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg",
+   "risposta": "Edvard Munch",
+   "info": "\"L'urlo\" esiste in più versioni: dipinti, pastelli e litografie.",
+   "fonte": "Edvard Munch · Public domain · Wikimedia Commons"
+  },
+  {
+   "id": "B044",
+   "categoria": "Arte",
+   "difficolta": "Facile",
+   "domanda": "Chi ha dipinto quest'opera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/960px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
+   "risposta": "Sandro Botticelli",
+   "info": "\"La nascita di Venere\" è agli Uffizi di Firenze.",
+   "fonte": "Sandro Botticelli · Public domain · Wikimedia Commons"
+  },
+  {
+   "id": "B045",
+   "categoria": "Arte",
+   "difficolta": "Facile",
+   "domanda": "Chi ha dipinto quest'opera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg/960px-The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg",
+   "risposta": "Leonardo da Vinci",
+   "info": "\"L'Ultima Cena\" è dipinta su un muro del refettorio di Santa Maria delle Grazie a Milano.",
+   "fonte": "Leonardo da Vinci · Public domain · Wikimedia Commons"
+  },
+  {
+   "id": "B046",
+   "categoria": "Arte",
+   "difficolta": "Facile",
+   "domanda": "Chi ha dipinto quest'opera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg/960px-Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg",
+   "risposta": "Michelangelo",
+   "info": "\"La creazione di Adamo\" è sulla volta della Cappella Sistina.",
+   "fonte": "Michelangelo · Public domain · Wikimedia Commons"
+  },
+  {
+   "id": "B047",
+   "categoria": "Arte",
+   "difficolta": "Facile",
+   "domanda": "Chi ha scolpito questa statua?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Michelangelo%27s_David_-_right_view_2.jpg/960px-Michelangelo%27s_David_-_right_view_2.jpg",
+   "risposta": "Michelangelo",
+   "info": "Il David è alto più di 5 metri ed è alla Galleria dell'Accademia di Firenze.",
+   "fonte": "Commonists · CC BY-SA 4.0 · Wikimedia Commons"
+  },
+  {
+   "id": "B048",
+   "categoria": "Arte",
+   "difficolta": "Media",
+   "domanda": "Chi ha dipinto quest'opera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/960px-1665_Girl_with_a_Pearl_Earring.jpg",
+   "risposta": "Jan Vermeer",
+   "info": "\"La ragazza con l'orecchino di perla\" è all'Aia, nei Paesi Bassi.",
+   "fonte": "Johannes Vermeer · Public domain · Wikimedia Commons"
+  },
+  {
+   "id": "B049",
+   "categoria": "Arte",
+   "difficolta": "Media",
+   "domanda": "Chi ha dipinto quest'opera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg/960px-The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg",
+   "risposta": "Gustav Klimt",
+   "info": "\"Il bacio\" è decorato con vera foglia d'oro.",
+   "fonte": "Gustav Klimt · Public domain · Wikimedia Commons"
+  },
+  {
+   "id": "B050",
+   "categoria": "Arte",
+   "difficolta": "Media",
+   "domanda": "Quale artista giapponese ha realizzato questa stampa?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Tsunami_by_hokusai_19th_century.jpg/960px-Tsunami_by_hokusai_19th_century.jpg",
+   "risposta": "Katsushika Hokusai",
+   "info": "\"La grande onda di Kanagawa\": sullo sfondo c'è il monte Fuji.",
+   "fonte": "Katsushika Hokusai · Public domain · Wikimedia Commons"
+  },
+  {
+   "id": "B051",
+   "categoria": "Arte",
+   "difficolta": "Media",
+   "domanda": "Chi ha dipinto quest'opera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/960px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg",
+   "risposta": "Raffaello",
+   "info": "\"La scuola di Atene\" è nelle Stanze Vaticane; al centro ci sono Platone e Aristotele.",
+   "fonte": "Raphael · Public domain · Wikimedia Commons"
+  },
+  {
+   "id": "B052",
+   "categoria": "Arte",
+   "difficolta": "Media",
+   "domanda": "Chi ha dipinto quest'opera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Caravaggio_%E2%80%94_The_Calling_of_Saint_Matthew.jpg/960px-Caravaggio_%E2%80%94_The_Calling_of_Saint_Matthew.jpg",
+   "risposta": "Caravaggio",
+   "info": "\"La vocazione di San Matteo\" è nella chiesa di San Luigi dei Francesi a Roma.",
+   "fonte": "Gleb Simonov · CC0 · Wikimedia Commons"
+  },
+  {
+   "id": "B053",
+   "categoria": "Arte",
+   "difficolta": "Media",
+   "domanda": "Chi ha dipinto quest'opera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg/960px-La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg",
+   "risposta": "Rembrandt",
+   "info": "\"La ronda di notte\" è al Rijksmuseum di Amsterdam. In realtà la scena è di giorno: la vernice si era scurita.",
+   "fonte": "Rembrandt · Public domain · Wikimedia Commons"
+  },
+  {
+   "id": "B054",
+   "categoria": "Arte",
+   "difficolta": "Media",
+   "domanda": "Chi ha dipinto quest'opera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg/960px-La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg",
+   "risposta": "Eugène Delacroix",
+   "info": "\"La Libertà che guida il popolo\" ricorda la rivoluzione di luglio del 1830.",
+   "fonte": "Eugène Delacroix · Public domain · Wikimedia Commons"
+  },
+  {
+   "id": "B055",
+   "categoria": "Arte",
+   "difficolta": "Difficile",
+   "domanda": "Chi ha dipinto quest'opera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg/960px-Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg",
+   "risposta": "Diego Velázquez",
+   "info": "In \"Las Meninas\" il pittore ha ritratto anche sé stesso, con il pennello in mano.",
+   "fonte": "Diego Velázquez · Public domain · Wikimedia Commons"
+  },
+  {
+   "id": "B056",
+   "categoria": "Arte",
+   "difficolta": "Difficile",
+   "domanda": "Chi ha dipinto quest'opera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/The_Garden_of_earthly_delights.jpg/960px-The_Garden_of_earthly_delights.jpg",
+   "risposta": "Hieronymus Bosch",
+   "info": "\"Il giardino delle delizie\" è un trittico conservato al Prado di Madrid.",
+   "fonte": "Hieronymus Bosch · Public domain · Wikimedia Commons"
+  },
+  {
+   "id": "B057",
+   "categoria": "Arte",
+   "difficolta": "Difficile",
+   "domanda": "Chi ha dipinto quest'opera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/The_Arnolfini_portrait_%281434%29.jpg/960px-The_Arnolfini_portrait_%281434%29.jpg",
+   "risposta": "Jan van Eyck",
+   "info": "Nel \"Ritratto dei coniugi Arnolfini\" lo specchio sul fondo riflette altre due persone.",
+   "fonte": "Jan van Eyck · Public domain · Wikimedia Commons"
+  },
+  {
+   "id": "B058",
+   "categoria": "Arte",
+   "difficolta": "Difficile",
+   "domanda": "Chi ha dipinto quest'opera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Caspar_David_Friedrich_-_Wanderer_above_the_Sea_of_Fog.jpeg/960px-Caspar_David_Friedrich_-_Wanderer_above_the_Sea_of_Fog.jpeg",
+   "risposta": "Caspar David Friedrich",
+   "info": "\"Viandante sul mare di nebbia\" è il simbolo del Romanticismo tedesco.",
+   "fonte": "Caspar David Friedrich · Public domain · Wikimedia Commons"
+  },
+  {
+   "id": "B059",
+   "categoria": "Arte",
+   "difficolta": "Difficile",
+   "domanda": "Chi ha dipinto quest'opera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg/960px-A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg",
+   "risposta": "Georges Seurat",
+   "info": "\"Una domenica pomeriggio all'isola della Grande-Jatte\" è fatta di milioni di puntini colorati.",
+   "fonte": "Georges Seurat · Public domain · Wikimedia Commons"
+  },
+  {
+   "id": "B060",
+   "categoria": "Arte",
+   "difficolta": "Difficile",
+   "domanda": "Chi ha dipinto quest'opera?",
+   "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Renoir%2C_Pierre-Auguste_-_Dance_at_Le_Moulin_de_la_Galette%2C_1876.jpg/960px-Renoir%2C_Pierre-Auguste_-_Dance_at_Le_Moulin_de_la_Galette%2C_1876.jpg",
+   "risposta": "Pierre-Auguste Renoir",
+   "info": "\"Bal au moulin de la Galette\": una festa da ballo a Montmartre.",
+   "fonte": "Pierre-Auguste Renoir · Public domain · Wikimedia Commons"
+  },
+  {
+   "id": "B061",
+   "categoria": "Geografia",
+   "difficolta": "Facile",
+   "domanda": "Qual è la capitale del Canada?",
+   "risposta": "Ottawa",
+   "info": "Non è Toronto né Montréal: la scelse la regina Vittoria nel 1857."
+  },
+  {
+   "id": "B062",
+   "categoria": "Geografia",
+   "difficolta": "Facile",
+   "domanda": "In quale continente si trova l'Egitto?",
+   "risposta": "Africa",
+   "info": "Una piccola parte, la penisola del Sinai, è però in Asia."
+  },
+  {
+   "id": "B063",
+   "categoria": "Geografia",
+   "difficolta": "Facile",
+   "domanda": "Quale oceano bagna la California?",
+   "risposta": "Oceano Pacifico"
+  },
+  {
+   "id": "B064",
+   "categoria": "Geografia",
+   "difficolta": "Facile",
+   "domanda": "Qual è il vulcano attivo più alto d'Europa?",
+   "risposta": "Etna",
+   "info": "Supera i 3.300 metri e la sua altezza cambia con le eruzioni."
+  },
+  {
+   "id": "B065",
+   "categoria": "Geografia",
+   "difficolta": "Facile",
+   "domanda": "Qual è il capoluogo della Puglia?",
+   "risposta": "Bari"
+  },
+  {
+   "id": "B066",
+   "categoria": "Geografia",
+   "difficolta": "Facile",
+   "domanda": "Qual è lo stato più grande del mondo per superficie?",
+   "risposta": "Russia",
+   "info": "Si estende su 11 fusi orari."
+  },
+  {
+   "id": "B067",
+   "categoria": "Geografia",
+   "difficolta": "Facile",
+   "domanda": "In quale città italiana si trova la Mole Antonelliana?",
+   "risposta": "Torino",
+   "info": "Oggi ospita il Museo nazionale del cinema."
+  },
+  {
+   "id": "B068",
+   "categoria": "Geografia",
+   "difficolta": "Media",
+   "domanda": "Su quale lago si trova Bellagio, la \"perla del Lario\"?",
+   "risposta": "Lago di Como"
+  },
+  {
+   "id": "B069",
+   "categoria": "Geografia",
+   "difficolta": "Media",
+   "domanda": "Qual è la capitale dell'Australia?",
+   "risposta": "Canberra",
+   "info": "Fu costruita apposta come compromesso tra Sydney e Melbourne."
+  },
+  {
+   "id": "B070",
+   "categoria": "Geografia",
+   "difficolta": "Media",
+   "domanda": "Quale stretto separa la Spagna dal Marocco?",
+   "risposta": "Stretto di Gibilterra",
+   "info": "Nel punto più stretto è largo circa 14 km."
+  },
+  {
+   "id": "B071",
+   "categoria": "Geografia",
+   "difficolta": "Media",
+   "domanda": "Quanti sono gli stati degli USA?",
+   "risposta": "50",
+   "info": "Gli ultimi due, nel 1959, furono Alaska e Hawaii."
+  },
+  {
+   "id": "B072",
+   "categoria": "Geografia",
+   "difficolta": "Media",
+   "domanda": "In quale paese si trova la città di Marrakech?",
+   "risposta": "Marocco"
+  },
+  {
+   "id": "B073",
+   "categoria": "Geografia",
+   "difficolta": "Media",
+   "domanda": "In quale paese si trova la città di Porto, che dà il nome a un vino liquoroso?",
+   "risposta": "Portogallo"
+  },
+  {
+   "id": "B074",
+   "categoria": "Geografia",
+   "difficolta": "Media",
+   "domanda": "Quale paese confinante con l'Italia ha come capitale Lubiana?",
+   "risposta": "Slovenia"
+  },
+  {
+   "id": "B075",
+   "categoria": "Geografia",
+   "difficolta": "Difficile",
+   "domanda": "Qual è la capitale della Nuova Zelanda?",
+   "risposta": "Wellington",
+   "info": "È la capitale più a sud del mondo."
+  },
+  {
+   "id": "B076",
+   "categoria": "Geografia",
+   "difficolta": "Difficile",
+   "domanda": "In quale paese si trova il deserto di Atacama, uno dei più aridi del mondo?",
+   "risposta": "Cile"
+  },
+  {
+   "id": "B077",
+   "categoria": "Geografia",
+   "difficolta": "Difficile",
+   "domanda": "Qual è la capitale della Mongolia?",
+   "risposta": "Ulan Bator",
+   "info": "È la capitale più fredda del mondo."
+  },
+  {
+   "id": "B078",
+   "categoria": "Geografia",
+   "difficolta": "Difficile",
+   "domanda": "Qual è il punto più basso delle terre emerse?",
+   "risposta": "Le rive del Mar Morto",
+   "info": "Sono circa 430 metri sotto il livello del mare."
+  },
+  {
+   "id": "B079",
+   "categoria": "Geografia",
+   "difficolta": "Difficile",
+   "domanda": "Quale fiume attraversa Baghdad?",
+   "risposta": "Tigri",
+   "info": "Insieme all'Eufrate delimita la Mesopotamia."
+  },
+  {
+   "id": "B080",
+   "categoria": "Geografia",
+   "difficolta": "Difficile",
+   "domanda": "Quale isola caraibica è divisa tra Haiti e Repubblica Dominicana?",
+   "risposta": "Hispaniola",
+   "info": "Cristoforo Colombo vi sbarcò nel 1492."
+  },
+  {
+   "id": "B081",
+   "categoria": "Storia",
+   "difficolta": "Facile",
+   "domanda": "Chi è stato il primo presidente degli Stati Uniti?",
+   "risposta": "George Washington",
+   "info": "Il suo ritratto è sulla banconota da un dollaro."
+  },
+  {
+   "id": "B082",
+   "categoria": "Storia",
+   "difficolta": "Facile",
+   "domanda": "In quale città fu ucciso Giulio Cesare nel 44 a.C.?",
+   "risposta": "Roma",
+   "info": "Fu ucciso alle Idi di marzo, il 15 marzo."
+  },
+  {
+   "id": "B083",
+   "categoria": "Storia",
+   "difficolta": "Facile",
+   "domanda": "Quale città fu sepolta dall'eruzione del Vesuvio nel 79 d.C. insieme a Ercolano?",
+   "risposta": "Pompei"
+  },
+  {
+   "id": "B084",
+   "categoria": "Storia",
+   "difficolta": "Facile",
+   "domanda": "Come si chiamava il transatlantico affondato nel 1912 dopo aver urtato un iceberg?",
+   "risposta": "Titanic",
+   "info": "Era al suo viaggio inaugurale, da Southampton a New York."
+  },
+  {
+   "id": "B085",
+   "categoria": "Storia",
+   "difficolta": "Facile",
+   "domanda": "Quale imperatore francese fu esiliato all'isola d'Elba?",
+   "risposta": "Napoleone Bonaparte",
+   "info": "Ci rimase meno di un anno, poi fuggì e tornò in Francia."
+  },
+  {
+   "id": "B086",
+   "categoria": "Storia",
+   "difficolta": "Facile",
+   "domanda": "Quale re di Francia fu ghigliottinato nel 1793?",
+   "risposta": "Luigi XVI",
+   "info": "Pochi mesi dopo toccò anche alla regina Maria Antonietta."
+  },
+  {
+   "id": "B087",
+   "categoria": "Storia",
+   "difficolta": "Facile",
+   "domanda": "Quale antico popolo costruì le piramidi di Giza?",
+   "risposta": "Gli Egizi",
+   "info": "La piramide di Cheope è l'unica delle sette meraviglie antiche ancora in piedi."
+  },
+  {
+   "id": "B088",
+   "categoria": "Storia",
+   "difficolta": "Media",
+   "domanda": "Quale condottiero cartaginese attraversò le Alpi con gli elefanti?",
+   "risposta": "Annibale",
+   "info": "Era il 218 a.C., durante la seconda guerra punica."
+  },
+  {
+   "id": "B089",
+   "categoria": "Storia",
+   "difficolta": "Media",
+   "domanda": "Chi guidò la spedizione dei Mille?",
+   "risposta": "Giuseppe Garibaldi",
+   "info": "Partirono da Quarto, vicino a Genova, nel 1860."
+  },
+  {
+   "id": "B090",
+   "categoria": "Storia",
+   "difficolta": "Media",
+   "domanda": "Quale fu la prima capitale del Regno d'Italia?",
+   "risposta": "Torino",
+   "info": "Poi fu la volta di Firenze e dal 1871 di Roma."
+  },
+  {
+   "id": "B091",
+   "categoria": "Storia",
+   "difficolta": "Media",
+   "domanda": "Chi fu il primo imperatore romano?",
+   "risposta": "Augusto (Ottaviano)",
+   "info": "Il mese di agosto porta il suo nome."
+  },
+  {
+   "id": "B092",
+   "categoria": "Storia",
+   "difficolta": "Media",
+   "domanda": "In che anno gli italiani scelsero la Repubblica con un referendum?",
+   "risposta": "1946",
+   "info": "Si votò il 2 giugno: per la prima volta votarono anche le donne in un voto nazionale."
+  },
+  {
+   "id": "B093",
+   "categoria": "Storia",
+   "difficolta": "Media",
+   "domanda": "Quale regina britannica regnò per quasi 64 anni nell'Ottocento?",
+   "risposta": "Vittoria",
+   "info": "Il suo record fu superato solo da Elisabetta II."
+  },
+  {
+   "id": "B094",
+   "categoria": "Storia",
+   "difficolta": "Media",
+   "domanda": "Chi guidava l'Unione Sovietica durante la Seconda guerra mondiale?",
+   "risposta": "Stalin"
+  },
+  {
+   "id": "B095",
+   "categoria": "Storia",
+   "difficolta": "Difficile",
+   "domanda": "Chi fu l'ultimo re d'Italia, detto \"il re di maggio\"?",
+   "risposta": "Umberto II",
+   "info": "Regnò poco più di un mese, nel 1946."
+  },
+  {
+   "id": "B096",
+   "categoria": "Storia",
+   "difficolta": "Difficile",
+   "domanda": "In quale battaglia del 1815 fu sconfitto definitivamente Napoleone?",
+   "risposta": "Waterloo",
+   "info": "Waterloo è in Belgio, a sud di Bruxelles."
+  },
+  {
+   "id": "B097",
+   "categoria": "Storia",
+   "difficolta": "Difficile",
+   "domanda": "Come si chiamava la nave con cui Charles Darwin fece il giro del mondo?",
+   "risposta": "Beagle",
+   "info": "Il viaggio durò quasi cinque anni, dal 1831 al 1836."
+  },
+  {
+   "id": "B098",
+   "categoria": "Storia",
+   "difficolta": "Difficile",
+   "domanda": "In quale reggia fu firmato nel 1919 il trattato di pace con la Germania dopo la Prima guerra mondiale?",
+   "risposta": "Versailles",
+   "info": "Fu firmato nella Galleria degli Specchi."
+  },
+  {
+   "id": "B099",
+   "categoria": "Storia",
+   "difficolta": "Difficile",
+   "domanda": "Come si chiamava il cavallo di Alessandro Magno?",
+   "risposta": "Bucefalo",
+   "info": "Alessandro gli dedicò anche una città, Bucefala."
+  },
+  {
+   "id": "B100",
+   "categoria": "Storia",
+   "difficolta": "Difficile",
+   "domanda": "Quale imperatore bizantino fece costruire la basilica di Santa Sofia che vediamo oggi?",
+   "risposta": "Giustiniano",
+   "info": "Fu completata nel 537 in meno di sei anni."
+  },
+  {
+   "id": "B101",
+   "categoria": "Scienza e natura",
+   "difficolta": "Facile",
+   "domanda": "Qual è il pianeta più vicino al Sole?",
+   "risposta": "Mercurio",
+   "info": "Un anno su Mercurio dura solo 88 giorni terrestri."
+  },
+  {
+   "id": "B102",
+   "categoria": "Scienza e natura",
+   "difficolta": "Facile",
+   "domanda": "Qual è l'animale terrestre più veloce?",
+   "risposta": "Ghepardo",
+   "info": "Può superare i 100 km/h, ma solo per pochi secondi."
+  },
+  {
+   "id": "B103",
+   "categoria": "Scienza e natura",
+   "difficolta": "Facile",
+   "domanda": "Quale gas assorbono le piante per la fotosintesi?",
+   "risposta": "Anidride carbonica",
+   "info": "In cambio liberano ossigeno."
+  },
+  {
+   "id": "B104",
+   "categoria": "Scienza e natura",
+   "difficolta": "Facile",
+   "domanda": "Qual è l'animale più grande del mondo?",
+   "risposta": "Balenottera azzurra",
+   "info": "Può superare i 30 metri: è più grande di qualsiasi dinosauro conosciuto."
+  },
+  {
+   "id": "B105",
+   "categoria": "Scienza e natura",
+   "difficolta": "Facile",
+   "domanda": "A quanti gradi bolle l'acqua al livello del mare?",
+   "risposta": "100 °C",
+   "info": "In montagna bolle prima, perché la pressione è più bassa."
+  },
+  {
+   "id": "B106",
+   "categoria": "Scienza e natura",
+   "difficolta": "Facile",
+   "domanda": "Qual è la stella più vicina alla Terra?",
+   "risposta": "Il Sole",
+   "info": "Dopo il Sole, la più vicina è Proxima Centauri, a circa 4,2 anni luce."
+  },
+  {
+   "id": "B107",
+   "categoria": "Scienza e natura",
+   "difficolta": "Media",
+   "domanda": "Qual è il pianeta più caldo del Sistema Solare?",
+   "risposta": "Venere",
+   "info": "Non è il più vicino al Sole, ma la sua atmosfera densa di anidride carbonica trattiene il calore: oltre 460 °C."
+  },
+  {
+   "id": "B108",
+   "categoria": "Scienza e natura",
+   "difficolta": "Media",
+   "domanda": "Quanti cuori ha un polpo?",
+   "risposta": "Tre",
+   "info": "E il suo sangue è blu."
+  },
+  {
+   "id": "B109",
+   "categoria": "Scienza e natura",
+   "difficolta": "Media",
+   "domanda": "Quale animale australiano dorme fino a 20 ore al giorno?",
+   "risposta": "Koala",
+   "info": "Mangia quasi solo foglie di eucalipto, che danno pochissima energia."
+  },
+  {
+   "id": "B110",
+   "categoria": "Scienza e natura",
+   "difficolta": "Media",
+   "domanda": "Quale gas forma la maggior parte dell'aria che respiriamo?",
+   "risposta": "Azoto",
+   "info": "È circa il 78%; l'ossigeno è solo il 21%."
+  },
+  {
+   "id": "B111",
+   "categoria": "Scienza e natura",
+   "difficolta": "Media",
+   "domanda": "Quale organo produce l'insulina?",
+   "risposta": "Pancreas"
+  },
+  {
+   "id": "B112",
+   "categoria": "Scienza e natura",
+   "difficolta": "Media",
+   "domanda": "Chi ha formulato la teoria della relatività?",
+   "risposta": "Albert Einstein",
+   "info": "La famosa formula E = mc² è del 1905."
+  },
+  {
+   "id": "B113",
+   "categoria": "Scienza e natura",
+   "difficolta": "Media",
+   "domanda": "Quanto impiega circa la luce del Sole ad arrivare sulla Terra?",
+   "risposta": "Circa 8 minuti",
+   "info": "Per essere precisi, circa 8 minuti e 20 secondi."
+  },
+  {
+   "id": "B114",
+   "categoria": "Scienza e natura",
+   "difficolta": "Media",
+   "domanda": "Qual è l'unico mammifero capace di volare davvero?",
+   "risposta": "Il pipistrello",
+   "info": "Gli scoiattoli \"volanti\" in realtà planano."
+  },
+  {
+   "id": "B115",
+   "categoria": "Scienza e natura",
+   "difficolta": "Difficile",
+   "domanda": "Qual è l'elemento chimico più abbondante nell'universo?",
+   "risposta": "Idrogeno",
+   "info": "Costituisce circa tre quarti della materia ordinaria."
+  },
+  {
+   "id": "B116",
+   "categoria": "Scienza e natura",
+   "difficolta": "Difficile",
+   "domanda": "Chi ha scoperto la penicillina nel 1928?",
+   "risposta": "Alexander Fleming",
+   "info": "La scoprì per caso, in una piastra dimenticata durante le vacanze."
+  },
+  {
+   "id": "B117",
+   "categoria": "Scienza e natura",
+   "difficolta": "Difficile",
+   "domanda": "Qual è l'osso più lungo del corpo umano?",
+   "risposta": "Femore"
+  },
+  {
+   "id": "B118",
+   "categoria": "Scienza e natura",
+   "difficolta": "Difficile",
+   "domanda": "Quante zampe ha un'aragosta, chele comprese?",
+   "risposta": "Dieci",
+   "info": "Appartiene ai decapodi, cioè \"dieci piedi\"."
+  },
+  {
+   "id": "B119",
+   "categoria": "Scienza e natura",
+   "difficolta": "Difficile",
+   "domanda": "A che velocità viaggia circa la luce nel vuoto?",
+   "risposta": "Circa 300.000 km al secondo",
+   "info": "In un secondo farebbe più di sette volte il giro della Terra."
+  },
+  {
+   "id": "B120",
+   "categoria": "Scienza e natura",
+   "difficolta": "Difficile",
+   "domanda": "Quale scienziata vinse due premi Nobel, per la fisica e per la chimica?",
+   "risposta": "Marie Curie",
+   "info": "Il secondo, nel 1911, per la scoperta del radio e del polonio."
+  },
+  {
+   "id": "B121",
+   "categoria": "Cinema e TV",
+   "difficolta": "Facile",
+   "domanda": "Chi ha diretto \"Jurassic Park\"?",
+   "risposta": "Steven Spielberg"
+  },
+  {
+   "id": "B122",
+   "categoria": "Cinema e TV",
+   "difficolta": "Facile",
+   "domanda": "Come si chiama il leoncino protagonista de \"Il re leone\"?",
+   "risposta": "Simba",
+   "info": "In swahili \"simba\" significa proprio \"leone\"."
+  },
+  {
+   "id": "B123",
+   "categoria": "Cinema e TV",
+   "difficolta": "Facile",
+   "domanda": "In quale saga si dice \"Che la Forza sia con te\"?",
+   "risposta": "Star Wars (Guerre stellari)"
+  },
+  {
+   "id": "B124",
+   "categoria": "Cinema e TV",
+   "difficolta": "Facile",
+   "domanda": "Come si chiama la principessa che sposa Shrek?",
+   "risposta": "Fiona"
+  },
+  {
+   "id": "B125",
+   "categoria": "Cinema e TV",
+   "difficolta": "Facile",
+   "domanda": "Quale attore interpreta il capitano Jack Sparrow?",
+   "risposta": "Johnny Depp"
+  },
+  {
+   "id": "B126",
+   "categoria": "Cinema e TV",
+   "difficolta": "Facile",
+   "domanda": "Come si chiama la scuola di magia di Harry Potter?",
+   "risposta": "Hogwarts"
+  },
+  {
+   "id": "B127",
+   "categoria": "Cinema e TV",
+   "difficolta": "Facile",
+   "domanda": "In quale città si perde Kevin in \"Mamma, ho riperso l'aereo\"?",
+   "risposta": "New York",
+   "info": "Il film è del 1992: Kevin finisce al Plaza Hotel."
+  },
+  {
+   "id": "B128",
+   "categoria": "Cinema e TV",
+   "difficolta": "Media",
+   "domanda": "Quale attore interpreta Rocky Balboa?",
+   "risposta": "Sylvester Stallone",
+   "info": "Scrisse anche la sceneggiatura del primo \"Rocky\"."
+  },
+  {
+   "id": "B129",
+   "categoria": "Cinema e TV",
+   "difficolta": "Media",
+   "domanda": "Chi ha diretto \"Pulp Fiction\"?",
+   "risposta": "Quentin Tarantino",
+   "info": "Vinse la Palma d'oro a Cannes nel 1994."
+  },
+  {
+   "id": "B130",
+   "categoria": "Cinema e TV",
+   "difficolta": "Media",
+   "domanda": "Quale attore interpreta Forrest Gump?",
+   "risposta": "Tom Hanks",
+   "info": "Con quel ruolo vinse il suo secondo Oscar di fila."
+  },
+  {
+   "id": "B131",
+   "categoria": "Cinema e TV",
+   "difficolta": "Media",
+   "domanda": "Quale attore interpreta Indiana Jones?",
+   "risposta": "Harrison Ford"
+  },
+  {
+   "id": "B132",
+   "categoria": "Cinema e TV",
+   "difficolta": "Media",
+   "domanda": "In quale serie TV un professore di chimica diventa Heisenberg?",
+   "risposta": "Breaking Bad",
+   "info": "Il professore si chiama Walter White."
+  },
+  {
+   "id": "B133",
+   "categoria": "Cinema e TV",
+   "difficolta": "Media",
+   "domanda": "Chi ha composto la colonna sonora de \"Il buono, il brutto, il cattivo\"?",
+   "risposta": "Ennio Morricone"
+  },
+  {
+   "id": "B134",
+   "categoria": "Cinema e TV",
+   "difficolta": "Media",
+   "domanda": "Quale regista ha vinto l'Oscar con \"La grande bellezza\"?",
+   "risposta": "Paolo Sorrentino"
+  },
+  {
+   "id": "B135",
+   "categoria": "Cinema e TV",
+   "difficolta": "Difficile",
+   "domanda": "Quale film di Fellini con Giulietta Masina vinse il primo Oscar per il film straniero?",
+   "risposta": "La strada",
+   "info": "Era il 1957; Fellini ne vinse poi altri tre."
+  },
+  {
+   "id": "B136",
+   "categoria": "Cinema e TV",
+   "difficolta": "Difficile",
+   "domanda": "Come si chiama l'albergo di \"Shining\"?",
+   "risposta": "Overlook Hotel"
+  },
+  {
+   "id": "B137",
+   "categoria": "Cinema e TV",
+   "difficolta": "Difficile",
+   "domanda": "Quale attrice ha vinto quattro Oscar come protagonista, un record?",
+   "risposta": "Katharine Hepburn"
+  },
+  {
+   "id": "B138",
+   "categoria": "Cinema e TV",
+   "difficolta": "Difficile",
+   "domanda": "In \"Ritorno al futuro\", a che velocità deve andare la DeLorean per viaggiare nel tempo?",
+   "risposta": "88 miglia orarie",
+   "info": "Circa 141 km/h."
+  },
+  {
+   "id": "B139",
+   "categoria": "Cinema e TV",
+   "difficolta": "Difficile",
+   "domanda": "In quale film del 1939 la protagonista si chiama Rossella O'Hara?",
+   "risposta": "Via col vento"
+  },
+  {
+   "id": "B140",
+   "categoria": "Cinema e TV",
+   "difficolta": "Difficile",
+   "domanda": "Chi ha diretto \"Nuovo Cinema Paradiso\"?",
+   "risposta": "Giuseppe Tornatore",
+   "info": "Vinse l'Oscar come miglior film straniero nel 1990."
+  },
+  {
+   "id": "B141",
+   "categoria": "Musica",
+   "difficolta": "Facile",
+   "domanda": "Quale gruppo ha pubblicato \"Bohemian Rhapsody\" nel 1975?",
+   "risposta": "Queen",
+   "info": "Dura quasi 6 minuti e non ha un ritornello: la casa discografica non la voleva come singolo."
+  },
+  {
+   "id": "B142",
+   "categoria": "Musica",
+   "difficolta": "Facile",
+   "domanda": "Quale cantante italiano canta \"Laura non c'è\"?",
+   "risposta": "Nek",
+   "info": "Il brano è del 1997."
+  },
+  {
+   "id": "B143",
+   "categoria": "Musica",
+   "difficolta": "Facile",
+   "domanda": "Di quale città inglese erano i Beatles?",
+   "risposta": "Liverpool"
+  },
+  {
+   "id": "B144",
+   "categoria": "Musica",
+   "difficolta": "Facile",
+   "domanda": "In quale città ligure si tiene il Festival della canzone italiana?",
+   "risposta": "Sanremo",
+   "info": "La prima edizione fu nel 1951."
+  },
+  {
+   "id": "B145",
+   "categoria": "Musica",
+   "difficolta": "Facile",
+   "domanda": "Quanti musicisti suonano in un quartetto?",
+   "risposta": "Quattro"
+  },
+  {
+   "id": "B146",
+   "categoria": "Musica",
+   "difficolta": "Facile",
+   "domanda": "Chi canta \"Albachiara\"?",
+   "risposta": "Vasco Rossi",
+   "info": "Uscì nel 1979."
+  },
+  {
+   "id": "B147",
+   "categoria": "Musica",
+   "difficolta": "Facile",
+   "domanda": "Quale gruppo svedese cantava \"Dancing Queen\"?",
+   "risposta": "ABBA",
+   "info": "Il nome è fatto dalle iniziali dei quattro componenti."
+  },
+  {
+   "id": "B148",
+   "categoria": "Musica",
+   "difficolta": "Media",
+   "domanda": "Quante corde ha un violino?",
+   "risposta": "Quattro"
+  },
+  {
+   "id": "B149",
+   "categoria": "Musica",
+   "difficolta": "Media",
+   "domanda": "Quale cantante è soprannominata \"la Tigre di Cremona\"?",
+   "risposta": "Mina"
+  },
+  {
+   "id": "B150",
+   "categoria": "Musica",
+   "difficolta": "Media",
+   "domanda": "Quante note ha la scala musicale do-re-mi?",
+   "risposta": "Sette"
+  },
+  {
+   "id": "B151",
+   "categoria": "Musica",
+   "difficolta": "Media",
+   "domanda": "Quale band irlandese ha come cantante Bono?",
+   "risposta": "U2"
+  },
+  {
+   "id": "B152",
+   "categoria": "Musica",
+   "difficolta": "Media",
+   "domanda": "Chi ha composto l'opera \"La traviata\"?",
+   "risposta": "Giuseppe Verdi"
+  },
+  {
+   "id": "B153",
+   "categoria": "Musica",
+   "difficolta": "Media",
+   "domanda": "Quale strumento suonava Jimi Hendrix?",
+   "risposta": "La chitarra elettrica",
+   "info": "Era mancino e suonava una chitarra per destri capovolta."
+  },
+  {
+   "id": "B154",
+   "categoria": "Musica",
+   "difficolta": "Media",
+   "domanda": "Chi canta \"Like a Virgin\" (1984)?",
+   "risposta": "Madonna"
+  },
+  {
+   "id": "B155",
+   "categoria": "Musica",
+   "difficolta": "Media",
+   "domanda": "Come si chiama il teatro d'opera più famoso di Milano?",
+   "risposta": "Teatro alla Scala"
+  },
+  {
+   "id": "B156",
+   "categoria": "Musica",
+   "difficolta": "Media",
+   "domanda": "Quale cantante americana è soprannominata \"Queen B\"?",
+   "risposta": "Beyoncé"
+  },
+  {
+   "id": "B157",
+   "categoria": "Musica",
+   "difficolta": "Difficile",
+   "domanda": "Chi ha composto il balletto \"Lo schiaccianoci\"?",
+   "risposta": "Pëtr Il'ič Čajkovskij",
+   "info": "Debuttò a San Pietroburgo nel 1892."
+  },
+  {
+   "id": "B158",
+   "categoria": "Musica",
+   "difficolta": "Difficile",
+   "domanda": "Come si chiamava il batterista dei Beatles?",
+   "risposta": "Ringo Starr"
+  },
+  {
+   "id": "B159",
+   "categoria": "Musica",
+   "difficolta": "Difficile",
+   "domanda": "Come si chiamava il cantante dei Queen?",
+   "risposta": "Freddie Mercury",
+   "info": "Il suo vero nome era Farrokh Bulsara."
+  },
+  {
+   "id": "B160",
+   "categoria": "Musica",
+   "difficolta": "Difficile",
+   "domanda": "Quale rapper ha vinto l'Oscar per la canzone \"Lose Yourself\"?",
+   "risposta": "Eminem",
+   "info": "È la canzone del film \"8 Mile\" (2002)."
+  },
+  {
+   "id": "B161",
+   "categoria": "Sport",
+   "difficolta": "Facile",
+   "domanda": "Quanti giocatori ha in campo una squadra di calcio?",
+   "risposta": "Undici"
+  },
+  {
+   "id": "B162",
+   "categoria": "Sport",
+   "difficolta": "Facile",
+   "domanda": "Ogni quanti anni si tengono le Olimpiadi estive?",
+   "risposta": "Quattro"
+  },
+  {
+   "id": "B163",
+   "categoria": "Sport",
+   "difficolta": "Facile",
+   "domanda": "In quale sport si fa uno \"strike\"?",
+   "risposta": "Bowling",
+   "info": "Strike vuol dire abbattere tutti i birilli al primo tiro."
+  },
+  {
+   "id": "B164",
+   "categoria": "Sport",
+   "difficolta": "Facile",
+   "domanda": "Di che colore è la maglia del primo in classifica al Giro d'Italia?",
+   "risposta": "Rosa",
+   "info": "Come le pagine della Gazzetta dello Sport, che organizzò il primo Giro."
+  },
+  {
+   "id": "B165",
+   "categoria": "Sport",
+   "difficolta": "Facile",
+   "domanda": "In quale sport ha corso Valentino Rossi?",
+   "risposta": "Motociclismo (MotoGP)",
+   "info": "Ha vinto nove titoli mondiali."
+  },
+  {
+   "id": "B166",
+   "categoria": "Sport",
+   "difficolta": "Facile",
+   "domanda": "Quale nazionale ha vinto più Mondiali di calcio?",
+   "risposta": "Brasile",
+   "info": "Cinque titoli."
+  },
+  {
+   "id": "B167",
+   "categoria": "Sport",
+   "difficolta": "Facile",
+   "domanda": "In quale sport si usa il \"disco\" (puck)?",
+   "risposta": "Hockey su ghiaccio"
+  },
+  {
+   "id": "B168",
+   "categoria": "Sport",
+   "difficolta": "Media",
+   "domanda": "In quale sport si passa il gessetto sulla punta della stecca?",
+   "risposta": "Biliardo"
+  },
+  {
+   "id": "B169",
+   "categoria": "Sport",
+   "difficolta": "Media",
+   "domanda": "Quante buche ha un percorso completo da golf?",
+   "risposta": "Diciotto"
+  },
+  {
+   "id": "B170",
+   "categoria": "Sport",
+   "difficolta": "Media",
+   "domanda": "Quanto è lunga una maratona?",
+   "risposta": "42,195 km"
+  },
+  {
+   "id": "B171",
+   "categoria": "Sport",
+   "difficolta": "Media",
+   "domanda": "Quale tennista italiano ha vinto gli Australian Open nel 2024?",
+   "risposta": "Jannik Sinner"
+  },
+  {
+   "id": "B172",
+   "categoria": "Sport",
+   "difficolta": "Media",
+   "domanda": "In quale città della Brianza c'è il circuito di Formula 1 detto \"tempio della velocità\"?",
+   "risposta": "Monza"
+  },
+  {
+   "id": "B173",
+   "categoria": "Sport",
+   "difficolta": "Media",
+   "domanda": "In quale corsa ciclistica il primo in classifica indossa la maglia gialla?",
+   "risposta": "Tour de France"
+  },
+  {
+   "id": "B174",
+   "categoria": "Sport",
+   "difficolta": "Media",
+   "domanda": "Quanti set bisogna vincere in una partita maschile di uno Slam di tennis?",
+   "risposta": "Tre",
+   "info": "Si gioca al meglio dei cinque set."
+  },
+  {
+   "id": "B175",
+   "categoria": "Sport",
+   "difficolta": "Difficile",
+   "domanda": "Quale tennista ha vinto Wimbledon 8 volte, record maschile?",
+   "risposta": "Roger Federer"
+  },
+  {
+   "id": "B176",
+   "categoria": "Sport",
+   "difficolta": "Difficile",
+   "domanda": "Quale pilota ha vinto 7 Mondiali di Formula 1, come Michael Schumacher?",
+   "risposta": "Lewis Hamilton"
+  },
+  {
+   "id": "B177",
+   "categoria": "Sport",
+   "difficolta": "Difficile",
+   "domanda": "Quale nuotatore vinse 8 ori in una sola Olimpiade, a Pechino 2008?",
+   "risposta": "Michael Phelps"
+  },
+  {
+   "id": "B178",
+   "categoria": "Sport",
+   "difficolta": "Difficile",
+   "domanda": "Quale paese ospitò e vinse il primo Mondiale di calcio, nel 1930?",
+   "risposta": "Uruguay"
+  },
+  {
+   "id": "B179",
+   "categoria": "Sport",
+   "difficolta": "Difficile",
+   "domanda": "Quanti minuti dura un quarto di una partita NBA?",
+   "risposta": "12 minuti",
+   "info": "Nel basket FIBA, in Europa, i quarti sono di 10 minuti."
+  },
+  {
+   "id": "B180",
+   "categoria": "Sport",
+   "difficolta": "Difficile",
+   "domanda": "In quale specialità dell'atletica si usa la tecnica \"Fosbury\"?",
+   "risposta": "Salto in alto",
+   "info": "Prende il nome da Dick Fosbury, oro alle Olimpiadi del 1968."
+  },
+  {
+   "id": "B181",
+   "categoria": "Cibo e tradizioni",
+   "difficolta": "Facile",
+   "domanda": "Da quale paese arrivano i tacos?",
+   "risposta": "Messico"
+  },
+  {
+   "id": "B182",
+   "categoria": "Cibo e tradizioni",
+   "difficolta": "Facile",
+   "domanda": "Qual è l'ingrediente principale del guacamole?",
+   "risposta": "Avocado"
+  },
+  {
+   "id": "B183",
+   "categoria": "Cibo e tradizioni",
+   "difficolta": "Facile",
+   "domanda": "Quale dolce natalizio milanese contiene canditi e uvetta?",
+   "risposta": "Panettone"
+  },
+  {
+   "id": "B184",
+   "categoria": "Cibo e tradizioni",
+   "difficolta": "Facile",
+   "domanda": "Che cosa si mangia a Capodanno con il cotechino per portare soldi?",
+   "risposta": "Lenticchie",
+   "info": "Si dice che ricordino le monete."
+  },
+  {
+   "id": "B185",
+   "categoria": "Cibo e tradizioni",
+   "difficolta": "Facile",
+   "domanda": "In quale paese si festeggia il Ringraziamento mangiando il tacchino?",
+   "risposta": "Stati Uniti",
+   "info": "Il quarto giovedì di novembre."
+  },
+  {
+   "id": "B186",
+   "categoria": "Cibo e tradizioni",
+   "difficolta": "Facile",
+   "domanda": "Da quale paese viene il sushi?",
+   "risposta": "Giappone"
+  },
+  {
+   "id": "B187",
+   "categoria": "Cibo e tradizioni",
+   "difficolta": "Media",
+   "domanda": "In quale paese a mezzanotte di Capodanno si mangiano 12 chicchi d'uva, uno per ogni rintocco?",
+   "risposta": "Spagna",
+   "info": "Sono le \"uvas de la suerte\": un chicco per ogni mese dell'anno nuovo."
+  },
+  {
+   "id": "B188",
+   "categoria": "Cibo e tradizioni",
+   "difficolta": "Media",
+   "domanda": "Quale altro formaggio va nel pesto alla genovese, insieme al Parmigiano?",
+   "risposta": "Pecorino"
+  },
+  {
+   "id": "B189",
+   "categoria": "Cibo e tradizioni",
+   "difficolta": "Media",
+   "domanda": "Con quale frutto secco si fa il marzapane?",
+   "risposta": "Mandorle"
+  },
+  {
+   "id": "B190",
+   "categoria": "Cibo e tradizioni",
+   "difficolta": "Media",
+   "domanda": "In quale città si svolge l'Oktoberfest?",
+   "risposta": "Monaco di Baviera",
+   "info": "Nonostante il nome, inizia a settembre."
+  },
+  {
+   "id": "B191",
+   "categoria": "Cibo e tradizioni",
+   "difficolta": "Media",
+   "domanda": "Quale bevanda si ottiene dall'agave blu?",
+   "risposta": "Tequila"
+  },
+  {
+   "id": "B192",
+   "categoria": "Cibo e tradizioni",
+   "difficolta": "Media",
+   "domanda": "Chi è il santo patrono di Milano?",
+   "risposta": "Sant'Ambrogio",
+   "info": "Si festeggia il 7 dicembre con la fiera degli \"Oh bej! Oh bej!\"."
+  },
+  {
+   "id": "B193",
+   "categoria": "Cibo e tradizioni",
+   "difficolta": "Media",
+   "domanda": "In quale paese il Capodanno si chiama \"Hogmanay\"?",
+   "risposta": "Scozia",
+   "info": "Si canta \"Auld Lang Syne\", che da noi è \"Il valzer delle candele\"."
+  },
+  {
+   "id": "B194",
+   "categoria": "Cibo e tradizioni",
+   "difficolta": "Media",
+   "domanda": "Quale spezia dà il colore giallo al risotto alla milanese?",
+   "risposta": "Zafferano",
+   "info": "È la spezia più cara del mondo: si ricava dai pistilli di un fiore."
+  },
+  {
+   "id": "B195",
+   "categoria": "Cibo e tradizioni",
+   "difficolta": "Difficile",
+   "domanda": "Che cosa sono le \"puntarelle\" della cucina romana?",
+   "risposta": "Germogli di cicoria",
+   "info": "Si condiscono con alici, aglio e aceto."
+  },
+  {
+   "id": "B196",
+   "categoria": "Cibo e tradizioni",
+   "difficolta": "Difficile",
+   "domanda": "In quale paese a Capodanno si rompono vecchi piatti davanti alla porta degli amici?",
+   "risposta": "Danimarca",
+   "info": "Più cocci trovi, più amici hai."
+  },
+  {
+   "id": "B197",
+   "categoria": "Cibo e tradizioni",
+   "difficolta": "Difficile",
+   "domanda": "Come si chiama la torta greca di Capodanno con una moneta nascosta dentro?",
+   "risposta": "Vasilopita",
+   "info": "Chi trova la moneta avrà fortuna tutto l'anno."
+  },
+  {
+   "id": "B198",
+   "categoria": "Cibo e tradizioni",
+   "difficolta": "Difficile",
+   "domanda": "In quale paese a Capodanno si mangiano le \"oliebollen\", frittelle con uvetta?",
+   "risposta": "Paesi Bassi"
+  },
+  {
+   "id": "B199",
+   "categoria": "Cibo e tradizioni",
+   "difficolta": "Difficile",
+   "domanda": "In quale città si corre il Palio in piazza del Campo?",
+   "risposta": "Siena",
+   "info": "Si corre due volte all'anno, il 2 luglio e il 16 agosto."
+  },
+  {
+   "id": "B200",
+   "categoria": "Cibo e tradizioni",
+   "difficolta": "Difficile",
+   "domanda": "Che cosa rende nero il risotto alla veneziana?",
+   "risposta": "Il nero di seppia"
+  },
+  {
+   "id": "B201",
+   "categoria": "Curiosità",
+   "difficolta": "Facile",
+   "domanda": "Quanti giorni ha un anno bisestile?",
+   "risposta": "366"
+  },
+  {
+   "id": "B202",
+   "categoria": "Curiosità",
+   "difficolta": "Facile",
+   "domanda": "Di quanti colori è fatto l'arcobaleno secondo la tradizione?",
+   "risposta": "Sette"
+  },
+  {
+   "id": "B203",
+   "categoria": "Curiosità",
+   "difficolta": "Facile",
+   "domanda": "Quanti zeri ha un milione?",
+   "risposta": "Sei"
+  },
+  {
+   "id": "B204",
+   "categoria": "Curiosità",
+   "difficolta": "Media",
+   "domanda": "Quante tessere ha un domino classico?",
+   "risposta": "28"
+  },
+  {
+   "id": "B205",
+   "categoria": "Curiosità",
+   "difficolta": "Media",
+   "domanda": "In quale paese emiliano ha sede la Ferrari?",
+   "risposta": "Maranello"
+  },
+  {
+   "id": "B206",
+   "categoria": "Curiosità",
+   "difficolta": "Media",
+   "domanda": "Quale numero è scritto \"L\" in numeri romani?",
+   "risposta": "50"
+  },
+  {
+   "id": "B207",
+   "categoria": "Curiosità",
+   "difficolta": "Media",
+   "domanda": "Quante carte ci sono in un mazzo di carte napoletane?",
+   "risposta": "40"
+  },
+  {
+   "id": "B208",
+   "categoria": "Curiosità",
+   "difficolta": "Media",
+   "domanda": "Quanti anni di matrimonio si festeggiano con le nozze d'oro?",
+   "risposta": "50"
+  },
+  {
+   "id": "B209",
+   "categoria": "Curiosità",
+   "difficolta": "Difficile",
+   "domanda": "Quanti giorni dura circa un anno su Marte?",
+   "risposta": "687",
+   "info": "Quasi il doppio di un anno terrestre."
+  },
+  {
+   "id": "B210",
+   "categoria": "Curiosità",
+   "difficolta": "Difficile",
+   "domanda": "Quanti secondi ci sono in un giorno?",
+   "risposta": "86.400"
+  }
+ ]
 }

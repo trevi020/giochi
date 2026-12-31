@@ -112,7 +112,8 @@ apps-script/nomi-cose-citta/Code.gs + NomiCoseCitta_database.xlsx   script e mod
 cinque-secondi/index.html   gioco 5 Secondi
 cinque-secondi/domande.json richieste "Dimmi 3 …" (esportate dal foglio)
 buzzer/index.html           Buzzer Quiz (prototipo): TV (?tv), telefono (?s=CODICE), pagina iniziale
-buzzer/domande.json         10 domande di prova (testo, bandiere, immagini), scritte da Claude
+buzzer/domande.json         210 domande in 11 categorie e 3 difficoltà (60 con immagine), scritte da Claude
+apps-script/buzzer/Code.gs + Buzzer_database.xlsx                   script e modello del foglio
 firebase/database.rules.json regole del Realtime Database da incollare nella console Firebase
 apps-script/cinque-secondi/Code.gs + CinqueSecondi_database.xlsx    script e modello del foglio
 ```
@@ -307,6 +308,13 @@ telefono di ogni partecipante. **Una sola pagina, tre ruoli:** `buzzer/?tv` sche
   compare su TV e telefoni → un **altro giocatore a caso** (collegato) decide Giusta/Sbagliata dal
   suo telefono → dopo 7 s (`AUTO_MS`) si passa da soli alla domanda dopo. Se nessuno prenota entro
   il tempo scelto (10/20/30 s/∞) si mostra la risposta. Servono almeno 2 giocatori.
+- **Prima di creare la stanza** si scelgono le categorie e le difficoltà (più voci insieme, oppure
+  "Tutte"; con "Tutte" attivo, toccare una voce sceglie solo quella). Si vede quante domande
+  restano con quei filtri; con zero domande "Crea la stanza" è disattivato. Filtri in `cfg`.
+- **Tempo per rispondere** dopo la prenotazione: 5 s, 10 s o nessuno (`cfg.risposta`; in `stato`
+  `rispostaAt`, `rispostaDur`, `scaduto`). Barra su TV e telefoni, tre bip negli ultimi 3 secondi.
+  Allo scadere compare "Tempo scaduto" (scelta di Alberto): in B chi ha prenotato deve comunque
+  premere Avanti per mostrare la risposta, poi il giudice decide; in A decide il conduttore.
 - Punti per risposta giusta (+1/2/3) e penalità (0/−1) dalle impostazioni della TV; il telefono
   che si ricarica rientra da solo con lo stesso id (e con lo stesso nome si riprende il posto di
   un giocatore scollegato). La TV può riprendere la stanza dopo un ricaricamento ("Riprendi").
@@ -320,10 +328,12 @@ telefono di ogni partecipante. **Una sola pagina, tre ruoli:** `buzzer/?tv` sche
 
 ```json
 {
-  "gioco": "buzzer", "versione": "2026-12-31T12:00",
+  "gioco": "buzzer", "versione": "2026-12-31T18:00",
   "impostazioni": { "puntiGiusta": 1, "penalitaSbagliata": 0, "secondiPrenotazione": 20,
-                    "numeroDomande": 0, "suoni": true, "titoloEvento": "Capodanno 2027" },
-  "categorie": ["Bandiere", "Fiumi", "…"],
+                    "secondiRisposta": 0, "numeroDomande": 10, "suoni": true,
+                    "titoloEvento": "Capodanno 2027" },
+  "categorie": ["Bandiere", "Luoghi del mondo", "Arte", "Geografia", "Storia", "Scienza e natura",
+                "Cinema e TV", "Musica", "Sport", "Cibo e tradizioni", "Curiosità"],
   "domande": [ { "id": "B001", "categoria": "Bandiere", "difficolta": "Facile",
                  "domanda": "Di quale regione italiana è questa bandiera?",
                  "immagine": "https://… (facoltativa)", "risposta": "Sardegna",
@@ -331,6 +341,14 @@ telefono di ogni partecipante. **Una sola pagina, tre ruoli:** `buzzer/?tv` sche
 }
 ```
 
-Le domande devono essere **diverse da quelle del Quiz Master**. Per ora non c'è un foglio Google
-né un `Code.gs`: si farà quando il gioco sarà definitivo (stesso schema degli altri, `salvaSuDrive_`).
+Si aggiorna dal foglio Google (`apps-script/buzzer/Code.gs`, menu "🔔 Buzzer Quiz → Esporta per
+GitHub"). Fogli: Domande (ID, Categoria, Difficoltà, Domanda, Immagine, Risposta, Curiosità, Fonte
+immagine, Attiva), Impostazioni, Leggimi; il menu "Mostra anteprime immagini" mette `=IMAGE()` in
+colonna J. Lo script porta i valori delle impostazioni al più vicino tra quelli offerti dal gioco.
+Se cambi il formato aggiorna insieme `datiGioco_` nello script e `normalizza` in `buzzer/index.html`.
+
+Le domande devono essere **diverse da quelle del Quiz Master** (controllate in automatico confrontando
+risposte e parole chiave con `quiz/domande.json`). Le immagini vengono da flagcdn.com (bandiere degli
+stati USA) e dall'immagine principale delle voci di Wikipedia (solo licenze libere, autore e licenza
+in `fonte`).
 

@@ -10,7 +10,7 @@ la TV con i telefoni.
 | Quiz Master | `quiz/` | `quiz/domande.json` |
 | Nomi, Cose, Città | `nomi-cose-citta/` | `nomi-cose-citta/dati.json` |
 | 5 Secondi | `cinque-secondi/` | `cinque-secondi/domande.json` |
-| Buzzer Quiz (prototipo) | `buzzer/` | `buzzer/domande.json` |
+| Buzzer Quiz | `buzzer/` | `buzzer/domande.json` |
 
 ## Pubblicare la prima volta (solo dal sito di GitHub)
 
@@ -59,6 +59,20 @@ incolla il `Code.gs` della stessa cartella, salva e ricarica il foglio.
   (il foglio "Legenda effetti" spiega gli effetti automatici degli imprevisti).
 - 5 Secondi: menu **⏱️ 5 Secondi → Esporta per GitHub** → `domande.json` nella cartella
   `cinque-secondi`. Fogli: Domande, Impostazioni.
+
+## Aggiornare le domande del Buzzer Quiz
+
+Le domande stanno in `buzzer/domande.json` (210 domande, 11 categorie, 3 difficoltà). Si
+modificano dal foglio Google come per gli altri giochi.
+
+**Preparare il foglio (una volta sola):** importa in Google Fogli
+`apps-script/buzzer/Buzzer_database.xlsx` (**File → Importa → Carica**, "Crea un nuovo foglio di
+lavoro"), poi in **Estensioni → Apps Script** incolla `apps-script/buzzer/Code.gs`, salva e
+ricarica il foglio. Il foglio "Leggimi" spiega le colonne.
+
+**Esportare:** menu **🔔 Buzzer Quiz → Esporta per GitHub** → **Scarica domande.json** → su GitHub
+apri la cartella `buzzer` → **Add file → Upload files** → trascina il file → **Commit changes**.
+Con **Mostra anteprime immagini** vedi le immagini direttamente nel foglio, in colonna J.
 
 ## Buzzer Quiz: collegare Firebase (una volta sola)
 

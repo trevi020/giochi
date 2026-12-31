@@ -104,19 +104,28 @@ body.portrait .wide-only{display:none}
 body.portrait .logo{font-size:28px}
 
 /* impostazioni */
-.setup{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px}
-body.portrait .setup{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:16px}
-.mode{display:block;text-align:left;width:100%;background:rgba(255,244,218,.06);border:2px solid rgba(255,201,74,.35);border-radius:18px;padding:calc(14px * var(--k)) 18px;color:var(--cream);cursor:pointer;margin-bottom:12px}
-.mode:last-child{margin-bottom:0}
+.setup{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"modi opz" "temi opz";gap:16px 22px}
+.setup .p-modi{grid-area:modi}.setup .p-temi{grid-area:temi;overflow:auto}.setup .opts{grid-area:opz}
+body.portrait .setup{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"modi" "temi" "opz";gap:14px;overflow:auto;align-content:start}
+body.portrait .setup .p-temi,body.portrait .setup .opts{overflow:visible}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode{display:block;text-align:left;width:100%;background:rgba(255,244,218,.06);border:2px solid rgba(255,201,74,.35);border-radius:18px;padding:calc(12px * var(--k)) 16px;color:var(--cream);cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.chips:last-child{margin-bottom:0}
+.chips button{min-height:38px;border-radius:999px;border:2px solid rgba(255,201,74,.5);background:transparent;color:var(--cream);font-weight:800;font-size:16px;padding:0 14px;cursor:pointer}
+.chips button small{font-weight:700;font-size:13px;opacity:.75;margin-left:4px}
+.chips button[aria-pressed="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.sub-h{margin:0 0 8px;font-weight:900;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:#E7C9A6}
 .mode[aria-pressed="true"]{background:var(--cream);color:var(--ink);border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,201,74,.35)}
-.mode b{font-family:var(--title);font-weight:400;font-size:21px;display:block;margin-bottom:6px}
-.mode span{font-size:17px;line-height:1.35;font-weight:700}
+.mode b{font-family:var(--title);font-weight:400;font-size:20px;display:block;margin-bottom:4px}
+.mode span{font-size:15.5px;line-height:1.32;font-weight:700;display:block}
 .opts{overflow:auto}
-.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px * var(--k)) 0;border-bottom:1px dashed rgba(255,201,74,.25)}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(8px * var(--k)) 0;border-bottom:1px dashed rgba(255,201,74,.25)}
 .opt:last-child{border-bottom:0}
 .opt>span{font-weight:800;font-size:18px}
 .opt>span small{display:block;font-weight:700;font-size:14px;color:#E7C9A6}
 .opt.dis{opacity:.4}
+#quanteBox .opt{border-top:1px dashed rgba(255,201,74,.25);border-bottom:0;margin-top:4px}
 .seg{display:flex;gap:6px;flex:none}
 .seg button{min-width:54px;height:46px;border-radius:12px;border:2px solid rgba(255,201,74,.5);background:transparent;color:var(--cream);font-weight:900;font-size:18px;cursor:pointer;padding:0 10px}
 .seg button[aria-pressed="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
@@ -223,6 +232,8 @@ button.buzz{cursor:pointer}
 .buzz.wait{background:radial-gradient(circle at 35% 30%,#9A8890,#5E4A52 52%,#3A2A30);box-shadow:0 12px 0 #221A1D;color:#EADCDC}
 .buzz.sent{background:radial-gradient(circle at 35% 30%,#FFF3B8,#FFC94A 50%,#B07A12);box-shadow:0 12px 0 #6E4A08;color:var(--ink)}
 .buzz.me{background:var(--pc);box-shadow:0 12px 0 rgba(0,0,0,.45),0 0 60px var(--pc);animation:pop .4s ease-out;text-shadow:0 2px 4px rgba(0,0,0,.4)}
+.pbar{width:100%;max-width:460px;height:12px;border-radius:999px;background:rgba(255,255,255,.15);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--gold);transform-origin:left;animation-name:drain;animation-timing-function:linear;animation-fill-mode:forwards}
 .ansbox{width:100%;max-width:460px;background:var(--cream);color:var(--ink);border-radius:16px;padding:12px 16px;box-shadow:0 5px 0 var(--gold-d);text-align:center}
 .ansbox small{display:block;font-weight:900;color:var(--wine);text-transform:uppercase;font-size:13px;letter-spacing:1.5px}
 .ansbox b{display:block;font-family:var(--title);font-weight:400;font-size:28px;line-height:1.1;overflow-wrap:anywhere}
@@ -258,21 +269,31 @@ button.buzz{cursor:pointer}
       <a class="ibtn" href="../" data-home aria-label="Menu giochi"></a>
       <button class="ibtn" type="button" data-fs aria-label="Schermo intero"></button>
     </header>
-    <p class="prova" data-prova hidden>Modalità prova: Firebase non è ancora configurato. TV e telefoni funzionano solo come schede di questo stesso browser.</p>
+    <p class="prova" data-prova hidden>Modalità prova: TV e telefoni funzionano solo come schede di questo stesso browser.</p>
     <div class="setup">
-      <div class="panel">
+      <div class="panel p-modi">
         <h2>Come si gioca?</h2>
-        <button type="button" class="mode" data-modo="A">
-          <b>A · Con il conduttore</b>
-          <span>Il conduttore non gioca: dal suo telefono vede la risposta, decide se è giusta e passa alla domanda dopo.</span>
-        </button>
-        <button type="button" class="mode" data-modo="B">
-          <b>B · Senza conduttore</b>
-          <span>Giocano tutti. Chi prenota risponde a voce e preme «Avanti»: la risposta compare sulla TV e un altro giocatore a caso decide se era giusta.</span>
-        </button>
+        <div class="modes">
+          <button type="button" class="mode" data-modo="A">
+            <b>A · Conduttore</b>
+            <span>Un conduttore, che non gioca, guida dal telefono e giudica.</span>
+          </button>
+          <button type="button" class="mode" data-modo="B">
+            <b>B · Tutti in gioco</b>
+            <span>Giocano tutti: un giocatore a caso giudica la risposta.</span>
+          </button>
+        </div>
+      </div>
+      <div class="panel p-temi">
+        <h2>Quali domande?</h2>
+        <p class="sub-h">Categorie</p>
+        <div class="chips" id="catBox" role="group" aria-label="Categorie delle domande"></div>
+        <div id="quanteBox"></div>
       </div>
       <div class="panel opts">
         <h2>Impostazioni</h2>
+        <p class="sub-h">Difficoltà delle domande</p>
+        <div class="chips" id="difBox" role="group" aria-label="Difficoltà delle domande"></div>
         <div id="optBox"></div>
       </div>
     </div>
@@ -685,7 +706,7 @@ const DEMO = {
     { id: 'D3', categoria: 'Prova', domanda: 'Di che colore è il cavallo bianco di Napoleone?', risposta: 'Bianco', info: '' }
   ]
 };
-let MAZZO = [], IMPOST_JSON = {}, MAZZO_DEMO = false;
+let MAZZO = [], IMPOST_JSON = {}, MAZZO_DEMO = false, CATEGORIE_JSON = [];
 function normalizza(d) {
   const arr = Array.isArray(d) ? d : (d && Array.isArray(d.domande) ? d.domande : []);
   return arr.map((q, i) => ({
@@ -699,7 +720,7 @@ function caricaDomande() {
   if (caricamento) return caricamento;
   caricamento = fetch('domande.json', { cache: 'no-cache' })
     .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then((d) => { MAZZO = normalizza(d); IMPOST_JSON = (d && d.impostazioni) || {}; if (!MAZZO.length) throw new Error('vuoto'); })
+    .then((d) => { MAZZO = normalizza(d); IMPOST_JSON = (d && d.impostazioni) || {}; CATEGORIE_JSON = (d && d.categorie) || []; if (!MAZZO.length) throw new Error('vuoto'); })
     .catch(() => { MAZZO = normalizza(DEMO); IMPOST_JSON = {}; MAZZO_DEMO = true; });
   return caricamento;
 }
@@ -718,6 +739,7 @@ const SCELTE = {
   punti: { t: 'Punti per risposta giusta', v: [1, 2, 3], l: (x) => '+' + x },
   penalita: { t: 'Risposta sbagliata', v: [0, 1], l: (x) => (x ? '−' + x : '0') },
   secondi: { t: 'Tempo per prenotarsi', s: 'Solo senza conduttore: poi si passa oltre', v: [10, 20, 30, 0], l: (x) => (x ? x + ' s' : '∞') },
+  risposta: { t: 'Tempo per rispondere', s: 'Dopo la prenotazione', v: [5, 10, 0], l: (x) => (x ? x + ' s' : 'Nessuno') },
   quante: { t: 'Domande per partita', v: [5, 10, 20, 0], l: (x) => (x ? String(x) : 'Tutte') }
 };
 
@@ -774,32 +796,74 @@ function avviaTV() {
   if (s && s.codice) { const b = $('#btnRiprendi'); b.hidden = false; b.textContent = 'Riprendi ' + s.codice; }
   caricaDomande().then(() => {
     const j = IMPOST_JSON;
-    const def = { modo: 'A', punti: Number(j.puntiGiusta) || 1, penalita: Math.abs(Number(j.penalitaSbagliata) || 0), secondi: j.secondiPrenotazione != null ? Number(j.secondiPrenotazione) : 20, quante: Number(j.numeroDomande) || 10 };
+    const def = { modo: 'A', punti: Number(j.puntiGiusta) || 1, penalita: Math.abs(Number(j.penalitaSbagliata) || 0), secondi: j.secondiPrenotazione != null ? Number(j.secondiPrenotazione) : 20,
+      risposta: [5, 10].includes(Number(j.secondiRisposta)) ? Number(j.secondiRisposta) : 0, quante: Number(j.numeroDomande) || 10, categorie: [], livelli: [] };
     OPZ = Object.assign(def, leggi(LOC, LS_OPZ, {}));
     SUONI = j.suoni !== false;
     disegnaImpostazioni();
-    $('#deckInfo').textContent = MAZZO_DEMO ? 'File domande non trovato: uso ' + MAZZO.length + ' domande di prova' : MAZZO.length + ' domande caricate';
   });
+}
+const LIVELLI = ['Facile', 'Media', 'Difficile'];
+function temiMazzo() {
+  const ord = (Array.isArray(CATEGORIE_JSON) ? CATEGORIE_JSON : []).slice();
+  MAZZO.forEach((q) => { if (q.categoria && !ord.includes(q.categoria)) ord.push(q.categoria); });
+  return ord.filter((c) => MAZZO.some((q) => q.categoria === c));
+}
+function filtrate() {
+  const c = OPZ.categorie || [], l = OPZ.livelli || [];
+  return MAZZO.filter((q) => (!c.length || c.includes(q.categoria)) && (!l.length || l.includes(q.difficolta)));
+}
+function chip(attr, v, testo, on, n) {
+  return '<button type="button" ' + attr + '="' + esc(v) + '" aria-pressed="' + on + '">' + esc(testo) + (n != null ? '<small>' + n + '</small>' : '') + '</button>';
+}
+/* "Tutte" = nessun filtro. Con "Tutte" attivo, toccare una voce sceglie solo quella; togliendo l'ultima si torna a "Tutte". */
+function cambiaFiltro(lista, v, tutte) {
+  if (v === '*') return [];
+  let l = (lista || []).slice();
+  if (!l.length) return [v];
+  l = l.includes(v) ? l.filter((x) => x !== v) : l.concat(v);
+  return l.length >= tutte.length ? [] : l;
 }
 function disegnaImpostazioni() {
   $$('.mode').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modo === OPZ.modo)));
-  $('#optBox').innerHTML = Object.keys(SCELTE).map((k) => {
+  const temi = temiMazzo();
+  OPZ.categorie = (OPZ.categorie || []).filter((c) => temi.includes(c));
+  OPZ.livelli = (OPZ.livelli || []).filter((c) => LIVELLI.includes(c));
+  $('#catBox').innerHTML = chip('data-cat', '*', 'Tutte', !OPZ.categorie.length, MAZZO.length) +
+    temi.map((c) => chip('data-cat', c, c, OPZ.categorie.includes(c), MAZZO.filter((q) => q.categoria === c).length)).join('');
+  $('#difBox').innerHTML = chip('data-dif', '*', 'Tutte', !OPZ.livelli.length) +
+    LIVELLI.map((d) => chip('data-dif', d, d, OPZ.livelli.includes(d))).join('');
+  const n = filtrate().length;
+  $('#deckInfo').textContent = MAZZO_DEMO ? 'File domande non trovato: uso ' + MAZZO.length + ' domande di prova'
+    : n ? n + (n === 1 ? ' domanda' : ' domande') + ' con questi filtri' : 'Nessuna domanda con questi filtri';
+  $('#btnCrea').disabled = !n;
+  const riga = (k) => {
     const c = SCELTE[k], dis = k === 'secondi' && OPZ.modo === 'A';
     return '<div class="opt' + (dis ? ' dis' : '') + '"><span>' + esc(c.t) + (c.s ? '<small>' + esc(c.s) + '</small>' : '') + '</span><div class="seg" role="group" aria-label="' + esc(c.t) + '">' +
       c.v.map((v) => '<button type="button" data-opt="' + k + '" data-v="' + v + '" aria-pressed="' + (OPZ[k] === v) + '"' + (dis ? ' disabled' : '') + '>' + esc(c.l(v)) + '</button>').join('') + '</div></div>';
-  }).join('');
+  };
+  $('#optBox').innerHTML = Object.keys(SCELTE).filter((k) => k !== 'quante').map(riga).join('');
+  $('#quanteBox').innerHTML = riga('quante');
 }
 $$('.mode').forEach((b) => b.addEventListener('click', () => { OPZ.modo = b.dataset.modo; scrivi(LOC, LS_OPZ, OPZ); disegnaImpostazioni(); }));
-$('#optBox').addEventListener('click', (e) => {
+['#optBox', '#quanteBox'].forEach((sel) => $(sel).addEventListener('click', (e) => {
   const b = e.target.closest('[data-opt]'); if (!b || b.disabled) return;
   OPZ[b.dataset.opt] = Number(b.dataset.v); scrivi(LOC, LS_OPZ, OPZ); disegnaImpostazioni();
+}));
+$('#catBox').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-cat]'); if (!b) return;
+  OPZ.categorie = cambiaFiltro(OPZ.categorie, b.dataset.cat, temiMazzo()); scrivi(LOC, LS_OPZ, OPZ); disegnaImpostazioni();
+});
+$('#difBox').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-dif]'); if (!b) return;
+  OPZ.livelli = cambiaFiltro(OPZ.livelli, b.dataset.dif, LIVELLI); scrivi(LOC, LS_OPZ, OPZ); disegnaImpostazioni();
 });
 $('#btnCrea').addEventListener('click', creaStanza);
 $('#btnRiprendi').addEventListener('click', () => { const s = leggi(LOC, LS_TV, null); if (s && s.codice) riprendiStanza(s.codice); });
 
 function preparaOrdine() {
   const usc = leggi(LOC, LS_USC, {});
-  const arr = mescola(MAZZO.slice()).sort((a, b) => (usc[a.id] || 0) - (usc[b.id] || 0));
+  const arr = mescola(filtrate()).sort((a, b) => (usc[a.id] || 0) - (usc[b.id] || 0));
   const n = OPZ.quante > 0 ? Math.min(OPZ.quante, arr.length) : arr.length;
   return arr.slice(0, n).map((q) => q.id);
 }
@@ -815,8 +879,9 @@ async function creaStanza() {
     let code = nuovoCodice();
     for (let i = 0; i < 6 && (await NET.get('stanze/' + code + '/info')); i++) code = nuovoCodice();
     TV.codice = code;
-    TV.cfg = { modo: OPZ.modo, punti: OPZ.punti, penalita: OPZ.penalita, secondi: OPZ.secondi };
+    TV.cfg = { modo: OPZ.modo, punti: OPZ.punti, penalita: OPZ.penalita, secondi: OPZ.secondi, risposta: OPZ.risposta, categorie: OPZ.categorie, livelli: OPZ.livelli };
     TV.ordine = preparaOrdine();
+    if (!TV.ordine.length) { toast('Nessuna domanda con questi filtri'); TV.codice = null; b.disabled = false; return; }
     TV.G = Object.assign(statoBase(), { fase: 'lobby', n: 0, tot: TV.ordine.length, giro: 0, q: null, ver: 1 });
     TV.punti = {};
     await NET.set('stanze/' + code, { info: { creata: NET.now(), modo: OPZ.modo, titolo: IMPOST_JSON.titoloEvento || '' }, cfg: TV.cfg, motore: { ordine: TV.ordine }, stato: TV.G });
@@ -861,7 +926,7 @@ function lasciaStanza() {
 }
 
 /* ---------- stato e fasi ---------- */
-function statoBase() { return { chi: null, giudice: null, esclusi: null, errore: null, rivela: false, risposta: null, info: null, esito: null, apertoAt: null, apreAt: null, scadeAt: null, autoAt: null }; }
+function statoBase() { return { chi: null, giudice: null, esclusi: null, errore: null, rivela: false, risposta: null, info: null, esito: null, apertoAt: null, apreAt: null, scadeAt: null, autoAt: null, rispostaAt: null, rispostaDur: null, scaduto: null }; }
 function setStato(patch) {
   const prima = TV.G.fase, giroPrima = TV.G.giro;
   TV.G = Object.assign({}, TV.G, patch, { ver: (TV.G.ver || 0) + 1 });
@@ -872,8 +937,13 @@ function setStato(patch) {
 }
 function programmaTimer() {
   clearTimeout(TV.t1); TV.t1 = null;
+  (TV.tick || []).forEach(clearTimeout); TV.tick = [];
   const G = TV.G; if (!G || !NET) return;
   const now = NET.now();
+  if (G.fase === 'prenotato' && G.rispostaAt && !G.scaduto) {
+    TV.t1 = setTimeout(tempoScaduto, Math.max(0, G.rispostaAt - now));
+    [3000, 2000, 1000].forEach((ms) => { const d = G.rispostaAt - ms - now; if (d > 0) TV.tick.push(setTimeout(() => tono(1000, 0.08, 'square', 0.12), d)); });
+  }
   if (G.fase === 'domanda') TV.t1 = setTimeout(apri, Math.max(0, (G.apreAt || now) - now));
   else if (G.fase === 'aperto' && G.scadeAt) TV.t1 = setTimeout(nessuno, Math.max(0, G.scadeAt - now));
   else if (G.fase === 'esito' && G.autoAt) TV.t1 = setTimeout(prossimaDomanda, Math.max(0, G.autoAt - now));
@@ -930,8 +1000,16 @@ function decidi() {
     if (!best || t < best.t || (t === best.t && id < best.id)) best = { id, t };
   });
   if (!best) return;
-  setStato({ fase: 'prenotato', chi: best.id });
+  const sec = Number(TV.cfg.risposta) || 0;
+  setStato({ fase: 'prenotato', chi: best.id, scaduto: null, rispostaAt: sec ? NET.now() + sec * 1000 : null, rispostaDur: sec ? sec * 1000 : null });
   SFX.buzz();
+}
+/* Tempo per rispondere finito: si mostra "Tempo scaduto". Senza conduttore chi ha prenotato
+   preme comunque Avanti per far vedere la risposta (poi decide il giudice); con il conduttore decide lui. */
+function tempoScaduto() {
+  const G = TV.G; if (G.fase !== 'prenotato' || G.scaduto) return;
+  tono(300, 0.5, 'sawtooth', 0.2);
+  setStato({ scaduto: true });
 }
 function verifica() {   /* solo modalità B: la risposta si mostra e decide un altro giocatore */
   const G = TV.G; if (TV.cfg.modo !== 'B' || G.fase !== 'prenotato') return;
@@ -978,6 +1056,8 @@ function fine() {
 function nuovaPartita() {
   if (TV.G.fase !== 'fine') return;
   OPZ.modo = TV.cfg.modo;
+  if (TV.cfg.categorie) OPZ.categorie = TV.cfg.categorie;
+  if (TV.cfg.livelli) OPZ.livelli = TV.cfg.livelli;
   TV.ordine = preparaOrdine();
   TV.punti = {};
   NET.remove(R('punti'));
@@ -1088,7 +1168,7 @@ let imgSrc = '';
 function renderGioco() {
   const G = TV.G, q = G.q || {}, modo = TV.cfg.modo;
   $('#gNum').innerHTML = 'Domanda <b>' + G.n + '/' + G.tot + '</b>';
-  $('#gCat').textContent = q.categoria || 'Quiz';
+  $('#gCat').textContent = (q.categoria || 'Quiz') + (q.difficolta ? ' · ' + q.difficolta : '');
   $('#gCat').hidden = !q.categoria;
   $('#gRoom').innerHTML = 'Stanza <b>' + esc(TV.codice) + '</b>';
   const box = $('#gImgBox'), img = $('#gImg');
@@ -1131,11 +1211,12 @@ function renderGioco() {
       break;
     case 'prenotato':
       cls = 'st-who'; big = '🔔 ' + esc(nomeDi(G.chi));
-      if (modo === 'B') { sub = 'Dì la risposta ad alta voce, poi premi AVANTI sul telefono'; act = btn('avanti', 'Avanti'); }
-      else { sub = 'Risponde! Il conduttore decide se è giusta'; act = btn('giusta', '✔ Giusta') + btn('sbagliata', '✘ Sbagliata'); }
+      if (modo === 'B') { sub = G.scaduto ? '⏰ Tempo scaduto! Premi AVANTI sul telefono per vedere la risposta' : 'Dì la risposta ad alta voce, poi premi AVANTI sul telefono'; act = btn('avanti', 'Avanti'); }
+      else { sub = G.scaduto ? '⏰ Tempo scaduto! Il conduttore decide' : 'Risponde! Il conduttore decide se è giusta'; act = btn('giusta', '✔ Giusta') + btn('sbagliata', '✘ Sbagliata'); }
+      if (G.rispostaAt && G.rispostaDur && !G.scaduto) { sub += ' · ' + Math.round(G.rispostaDur / 1000) + ' secondi'; extra = bar(G.rispostaAt, G.rispostaDur); }
       break;
     case 'verifica':
-      big = 'Ha risposto ' + nome(G.chi);
+      big = (G.scaduto ? '⏰ Tempo scaduto per ' : 'Ha risposto ') + nome(G.chi);
       sub = G.giudice ? 'Decide ' + esc(nomeDi(G.giudice)) + ' dal suo telefono: era giusta?' : 'Era giusta? Decidete qui';
       act = btn('giusta', '✔ Giusta', G.giudice ? 'ghost small' : 'green') + btn('sbagliata', '✘ Sbagliata', G.giudice ? 'ghost small' : 'red');
       break;
@@ -1204,7 +1285,7 @@ function vistaHome() {
     '<a class="btn big wide" href="' + esc(link({ entra: '' })) + '">📱 Gioca col telefono</a>' +
     '<a class="btn big ghost wide" href="' + esc(link({ tv: '' })) + '">📺 Schermo della partita</a>' +
     '<a class="btn ghost small wide" href="../">Menu giochi</a></div>' +
-    (PROVA ? '<p class="prova">Modalità prova: Firebase non è configurato, i telefoni veri non si collegano. Apri lo schermo e i giocatori in schede diverse di questo browser.</p>' : '');
+    (PROVA ? '<p class="prova">Modalità prova: i telefoni veri non si collegano. Apri lo schermo e i giocatori in schede diverse di questo browser.</p>' : '');
 }
 function vistaEntra(code, errore) {
   const io = leggi(ID_STORE, LS_IO, null) || leggi(LOC, LS_IO, null);
@@ -1404,10 +1485,16 @@ function renderPH() {
   const col = master ? '#FFC94A' : colPH(PH.id);
   const top = '<div class="logo">BUZZER <span>QUIZ</span></div><div class="sp"></div><span class="chip" style="border-color:' + esc(col) + '"><b>' + esc(PH.codice) + '</b> · ' + esc(PH.nome) + '</span>';
   metti(pTop, top);
-  if (master) { metti(pFoot, 'Sei il conduttore'); metti(pBody, vistaMaster(G)); return; }
+  if (master) { metti(pFoot, 'Sei il conduttore'); metti(pBody, vistaMaster(G), barraPH(G)); return; }
   const mie = Number(PH.punti[PH.id]) || 0;
   metti(pFoot, G.fase === 'lobby' ? '' : 'I tuoi punti <b>' + mie + '</b>');
-  metti(pBody, vistaGiocatore(G));
+  metti(pBody, vistaGiocatore(G), barraPH(G));
+}
+/* barra del tempo per rispondere (fuori dalla cache di metti, così il resto non si ridisegna) */
+function barraPH(G) {
+  if (!G || G.fase !== 'prenotato' || !G.rispostaAt || !G.rispostaDur || G.scaduto) return '';
+  const resto = Math.max(0, G.rispostaAt - NET.now());
+  return '<div class="pbar" role="img" aria-label="Tempo per rispondere"><i style="animation-duration:' + G.rispostaDur + 'ms;animation-delay:-' + Math.max(0, G.rispostaDur - resto) + 'ms"></i></div>';
 }
 function vistaGiocatore(G) {
   const io = PH.id, modo = (PH.info && PH.info.modo) || 'A';
@@ -1430,13 +1517,14 @@ function vistaGiocatore(G) {
       return '<button type="button" class="buzz go" data-act="prenota">Prenota!</button><p class="ptxt">Tocca appena sai la risposta</p>';
     case 'prenotato':
       if (G.chi === io) {
-        if (modo === 'B') return disco('me', 'Tocca<br>a te!') + '<p class="ptxt">Dì la risposta ad alta voce, poi premi Avanti: la risposta giusta comparirà sulla TV.</p>' +
+        if (modo === 'B') return disco('me', G.scaduto ? 'Tempo<br>scaduto!' : 'Tocca<br>a te!') + '<p class="ptxt">' + (G.scaduto ? 'Premi Avanti per vedere la risposta sulla TV.' : 'Dì la risposta ad alta voce, poi premi Avanti: la risposta giusta comparirà sulla TV.') + '</p>' +
           '<button type="button" class="btn big green wide" data-act="avanti"' + (attesa ? ' disabled' : '') + '>' + (attesa ? 'Inviato…' : 'Avanti') + '</button>';
+        if (G.scaduto) return disco('me', 'Tempo<br>scaduto!') + '<p class="ptxt">Il conduttore decide se hai risposto in tempo.</p>';
         return disco('me', 'Tocca<br>a te!') + '<p class="ptxt">Dì la risposta ad alta voce: il conduttore decide se è giusta.</p>';
       }
-      return '<p class="pbig">🔔</p><p class="ptxt">Ha prenotato ' + chiPH(G.chi) + '</p><p class="psmall">Ascolta la risposta…</p>';
+      return '<p class="pbig">' + (G.scaduto ? '⏰' : '🔔') + '</p><p class="ptxt">Ha prenotato ' + chiPH(G.chi) + '</p><p class="psmall">' + (G.scaduto ? 'Tempo scaduto!' : 'Ascolta la risposta…') + '</p>';
     case 'verifica':
-      if (G.giudice === io) return '<p class="pbig">Decidi tu!</p><p class="ptxt">' + chiPH(G.chi) + ' ha detto la risposta giusta?</p>' + risposta() +
+      if (G.giudice === io) return '<p class="pbig">Decidi tu!</p><p class="ptxt">' + (G.scaduto ? '⏰ Tempo scaduto. ' : '') + chiPH(G.chi) + ' ha detto la risposta giusta' + (G.scaduto ? ' in tempo' : '') + '?</p>' + risposta() +
         '<div class="duo"><button type="button" class="btn green" data-act="giusta"' + (attesa ? ' disabled' : '') + '>✔ Giusta</button><button type="button" class="btn red" data-act="sbagliata"' + (attesa ? ' disabled' : '') + '>✘ Sbagliata</button></div>';
       return '<p class="ptxt">Ha risposto ' + chiPH(G.chi) + '</p>' + risposta() + '<p class="psmall">' + (G.giudice ? 'Decide ' + esc(nomePH(G.giudice)) + '…' : 'Si decide sulla TV…') + '</p>';
     case 'esito': {
@@ -1480,7 +1568,7 @@ function vistaMaster(G) {
       parte = '<p class="ptxt" style="color:var(--green-l)">Buzzer aperto: aspetto le prenotazioni…</p><button type="button" class="btn ghost wide" data-act="rivela"' + dis + '>Nessuno: mostra la risposta</button>';
       break;
     case 'prenotato':
-      parte = '<p class="ptxt">🔔 Risponde ' + chiPH(G.chi) + '</p><div class="duo"><button type="button" class="btn green" data-act="giusta"' + dis + '>✔ Giusta</button><button type="button" class="btn red" data-act="sbagliata"' + dis + '>✘ Sbagliata</button></div>';
+      parte = '<p class="ptxt">' + (G.scaduto ? '⏰ Tempo scaduto per ' : '🔔 Risponde ') + chiPH(G.chi) + '</p><div class="duo"><button type="button" class="btn green" data-act="giusta"' + dis + '>✔ Giusta</button><button type="button" class="btn red" data-act="sbagliata"' + dis + '>✘ Sbagliata</button></div>';
       break;
     case 'esito':
       parte = '<p class="ptxt">' + (G.esito === 'giusta' ? '✔ Punto a ' + chiPH(G.chi) : G.esito === 'sbagliata' ? '✘ Nessuno ha indovinato' : 'Risposta mostrata a tutti') + '</p>' +
