@@ -1,0 +1,13 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "stanze": {
+      "$codice": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        ".validate": "$codice.matches(/^[A-Z]{4}$/)"
+      }
+    }
+  }
+}

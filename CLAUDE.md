@@ -1,6 +1,6 @@
 # Giochi di Capodanno — contesto per Claude Code
 
-Raccolta di giochi da festa (**Taboo**, **Quiz Master**, **Nomi, Cose, Città**, **5 Secondi**) usati su un
+Raccolta di giochi da festa (**Taboo**, **Quiz Master**, **Nomi, Cose, Città**, **5 Secondi**, **Buzzer Quiz**) usati su un
 tablet **Huawei MatePad 11**, in orizzontale e in verticale, spesso installati come app a
 schermo intero. Sito **completamente statico** pubblicato su **GitHub Pages**.
 Il proprietario è Alberto: rispondi e commenta in **italiano**, e consegna file completi
@@ -11,12 +11,17 @@ pronti all'uso, non frammenti.
 - **Nessun backend e nessun collegamento ai Google Fogli.** Il repository è pubblico: niente
   URL di Apps Script, token, chiavi o dati personali nel codice. I contenuti arrivano da file
   JSON esportati a mano dal foglio (menu "Esporta per GitHub") e caricati qui.
+  **Unica eccezione, approvata da Alberto:** il Buzzer Quiz usa **Firebase Realtime Database**
+  (con accesso anonimo) per far parlare TV e telefoni. La configurazione web di Firebase
+  (`FIREBASE_CONFIG` in `buzzer/index.html`) è pubblica per natura; la sicurezza sta nelle regole
+  `firebase/database.rules.json`. Nessun altro gioco deve usare servizi esterni.
 - **Percorsi sempre relativi** (`taboo/`, `../`, `carte.json`): il sito vive sotto
   `https://<utente>.github.io/<repo>/`, quindi un `/` iniziale punterebbe fuori dal sito.
 - **Niente build, niente framework, niente dipendenze npm.** Ogni gioco è un solo
   `index.html` con CSS e JS dentro. Uniche risorse esterne: Google Fonts (Bricolage Grotesque in Taboo, Limelight e Josefin Sans
-  nel menu, Alfa Slab One e Bitter in Nomi Cose Città, Monoton e Outfit in 5 Secondi) e le
-  immagini delle bandiere del quiz.
+  nel menu, Alfa Slab One e Bitter in Nomi Cose Città, Monoton e Outfit in 5 Secondi, Bungee e
+  Nunito nel Buzzer Quiz), le immagini delle domande (flagcdn.com, Wikimedia Commons) e l'SDK
+  Firebase da gstatic.com caricato solo dal Buzzer Quiz.
 - **Interfaccia in italiano**, accessibile: veri `<button>`, `aria-label` sui pulsanti con
   sola icona, contrasto sufficiente, `prefers-reduced-motion` rispettato.
 - Quello che va ricordato tra una partita e l'altra resta in `localStorage` del dispositivo,
@@ -45,6 +50,11 @@ resta con la sua grafica originale). Il menu ha uno stile suo, vedi sotto.
 - **5 Secondi → "Fuochi al neon"**: fondo quasi nero `#0B0820`, neon rosa `#FF4FB0`, azzurro
   `#5FF3FF`, lime `#C6FF5F` con alone (box-shadow/text-shadow), fuochi d'artificio stilizzati
   fissi sullo sfondo, ogni giocatore ha un colore neon. Logo e vincitore in Monoton, testi Outfit.
+- **Buzzer Quiz → "Sipario e luci da studio"** (provvisorio, scelto da Claude per il prototipo):
+  sipario di velluto bordeaux a pieghe (`#4A0C1C`/`#6C162D`), frangia dorata in alto, fasci di luce,
+  oro `#FFC94A` (scuro `#B07A12`), crema `#FFF4DA` per i pannelli della domanda, cornice a
+  lampadine che "corrono" attorno alla domanda, pulsante PRENOTA verde rotondo sul telefono.
+  Titoli Bungee, testi Nunito.
 
 ## Stile del menu principale: "Déco nero e oro" su verde smeraldo
 
@@ -60,7 +70,9 @@ verde dello stile 1). Vale solo per `index.html`: menu e giochi hanno di proposi
 - Carte: bordo oro da 1 px più un secondo filo interno (box-shadow inset), motivo a gradini
   sopra l'etichetta, nome in maiuscolo, pulsante pieno oro senza angoli arrotondati.
 - Niente neve e niente stile arcade. Il menu non scorre: misure con `clamp()`/`vmin`, sul
-  telefono le carte vanno una sotto l'altra senza descrizione.
+  telefono le carte vanno una sotto l'altra senza descrizione; sul tablet in verticale sono
+  carte orizzontali una sotto l'altra (nome e descrizione a sinistra, "Gioca" a destra). Con 5
+  giochi in orizzontale le carte sono 5 colonne.
 
 ## Adattamento allo schermo (importante)
 
@@ -97,6 +109,9 @@ nomi-cose-citta/dati.json   categorie, jolly, imprevisti, impostazioni (esportat
 apps-script/nomi-cose-citta/Code.gs + NomiCoseCitta_database.xlsx   script e modello del foglio
 cinque-secondi/index.html   gioco 5 Secondi
 cinque-secondi/domande.json richieste "Dimmi 3 …" (esportate dal foglio)
+buzzer/index.html           Buzzer Quiz (prototipo): TV (?tv), telefono (?s=CODICE), pagina iniziale
+buzzer/domande.json         10 domande di prova (testo, bandiere, immagini), scritte da Claude
+firebase/database.rules.json regole del Realtime Database da incollare nella console Firebase
 apps-script/cinque-secondi/Code.gs + CinqueSecondi_database.xlsx    script e modello del foglio
 ```
 
@@ -258,4 +273,62 @@ regola solo scritta. Se cambi il formato aggiorna `apps-script/nomi-cose-citta/C
 - Mazzo filtrato per categorie e difficoltà; le richieste mai uscite sul tablet escono prima.
 - Memoria locale: `cinque_partita_v1`, `cinque_uscite_v1`, `cinque_storico_v1`.
   Tastiera: Spazio/Invio = via, → fatto, ← sbagliato.
+
+## Buzzer Quiz (prototipo)
+
+Quiz con le domande sulla TV (tablet collegato via HDMI, Chromecast o mirroring) e un buzzer sul
+telefono di ogni partecipante. **Una sola pagina, tre ruoli:** `buzzer/?tv` schermo della partita,
+`buzzer/?s=CODICE` telefono (giocatore o conduttore), `buzzer/` pagina iniziale con le due scelte.
+
+- **Rete:** Firebase Realtime Database + Auth anonima, SDK modulare 10.12.2 importato da gstatic
+  solo quando serve. Con `FIREBASE_CONFIG = null` (o `?prova` nell'indirizzo) parte la
+  **modalità prova**: stessa interfaccia di rete (`reteLocale`) ma su `localStorage` + evento
+  `storage`, quindi TV e "telefoni" sono schede dello stesso browser; l'identità del telefono
+  sta in `sessionStorage` (ogni scheda è un giocatore). Così si prova tutto senza Firebase.
+- **Dati:** `stanze/<CODICE 4 lettere>/{info, cfg, stato, motore, segreto, giocatori, master,
+  punti, premute, comandi}`. **La TV è l'unica che scrive `stato`, `punti`, `motore` e
+  `segreto`** e fa da arbitro; i telefoni scrivono solo la propria voce in `giocatori` (o
+  `master`), le prenotazioni in `premute/<giro>/<id>` (ora del server stimata) e i comandi in
+  `comandi/<chiave>`, che la TV esegue (se validi per fase e mittente) e cancella.
+- **Equità:** ogni telefono stima lo scarto con l'orologio del server
+  (`.info/serverTimeOffset`) e registra l'ora della pressione; la TV, alla prima prenotazione,
+  aspetta `FINESTRA_MS` (450 ms) e sceglie il tempo più basso. È il telefono a diventare verde
+  quando il buzzer si apre, quindi il ritardo del mirroring non penalizza nessuno.
+- **Fasi di `stato.fase`:** `lobby` → `domanda` (lettura, buzzer chiuso ~2 s) → `aperto` →
+  `prenotato` → [solo B: `verifica`] → `esito` → domanda dopo … → `fine`.
+- **Modalità A (con conduttore):** il conduttore non gioca; entra dal telefono con "Sono il
+  conduttore", vede domanda e risposta (`segreto`), segna Giusta/Sbagliata (sbagliata = giocatore
+  escluso e buzzer riaperto per gli altri; se non resta nessuno si mostra la risposta), "Nessuno:
+  mostra la risposta", "Prossima domanda", "Termina", "Nuova partita". La TV ha gli stessi
+  pulsanti come riserva.
+- **Modalità B (senza conduttore):** chi prenota risponde a voce e preme **Avanti** → la risposta
+  compare su TV e telefoni → un **altro giocatore a caso** (collegato) decide Giusta/Sbagliata dal
+  suo telefono → dopo 7 s (`AUTO_MS`) si passa da soli alla domanda dopo. Se nessuno prenota entro
+  il tempo scelto (10/20/30 s/∞) si mostra la risposta. Servono almeno 2 giocatori.
+- Punti per risposta giusta (+1/2/3) e penalità (0/−1) dalle impostazioni della TV; il telefono
+  che si ricarica rientra da solo con lo stesso id (e con lo stesso nome si riprende il posto di
+  un giocatore scollegato). La TV può riprendere la stanza dopo un ricaricamento ("Riprendi").
+  "Chiudi stanza" cancella i dati della stanza da Firebase.
+- QR della sala d'attesa generato in pagina (codificatore compatto, byte mode, correzione M,
+  versioni 1–10), niente servizi esterni.
+- Memoria locale: `buzzer_tv_v1` (stanza da riprendere), `buzzer_impostazioni_v1`,
+  `buzzer_uscite_v1` (domande già uscite: le nuove prima), `buzzer_io_v1` (identità del telefono).
+
+### Formato di `buzzer/domande.json`
+
+```json
+{
+  "gioco": "buzzer", "versione": "2026-12-31T12:00",
+  "impostazioni": { "puntiGiusta": 1, "penalitaSbagliata": 0, "secondiPrenotazione": 20,
+                    "numeroDomande": 0, "suoni": true, "titoloEvento": "Capodanno 2027" },
+  "categorie": ["Bandiere", "Fiumi", "…"],
+  "domande": [ { "id": "B001", "categoria": "Bandiere", "difficolta": "Facile",
+                 "domanda": "Di quale regione italiana è questa bandiera?",
+                 "immagine": "https://… (facoltativa)", "risposta": "Sardegna",
+                 "info": "curiosità mostrata con la risposta", "fonte": "autore · licenza" } ]
+}
+```
+
+Le domande devono essere **diverse da quelle del Quiz Master**. Per ora non c'è un foglio Google
+né un `Code.gs`: si farà quando il gioco sarà definitivo (stesso schema degli altri, `salvaSuDrive_`).
 

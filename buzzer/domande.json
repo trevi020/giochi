@@ -1,0 +1,89 @@
+{
+  "gioco": "buzzer",
+  "versione": "2026-12-31T12:00",
+  "impostazioni": {
+    "puntiGiusta": 1,
+    "penalitaSbagliata": 0,
+    "secondiPrenotazione": 20,
+    "numeroDomande": 0,
+    "suoni": true,
+    "titoloEvento": "Capodanno 2027"
+  },
+  "categorie": ["Bandiere", "Fiumi", "Arte", "Scienza", "Musica", "Tradizioni"],
+  "domande": [
+    {
+      "id": "B001", "categoria": "Bandiere", "difficolta": "Facile",
+      "domanda": "Di quale regione italiana è questa bandiera?",
+      "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Flag_of_Sardinia%2C_Italy.svg/960px-Flag_of_Sardinia%2C_Italy.svg.png",
+      "risposta": "Sardegna",
+      "info": "Sono i \"quattro mori\": quattro teste bendate divise da una croce rossa.",
+      "fonte": "Angelus · CC BY-SA 3.0 · Wikimedia Commons"
+    },
+    {
+      "id": "B002", "categoria": "Bandiere", "difficolta": "Media",
+      "domanda": "Di quale regione italiana è questa bandiera?",
+      "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Flag_of_Sicily.svg/960px-Flag_of_Sicily.svg.png",
+      "risposta": "Sicilia",
+      "info": "Al centro c'è la Trinacria: la testa di Medusa con tre gambe piegate, una per ogni punta dell'isola.",
+      "fonte": "Angelo Romano · Pubblico dominio · Wikimedia Commons"
+    },
+    {
+      "id": "B003", "categoria": "Bandiere", "difficolta": "Media",
+      "domanda": "Di quale stato degli USA è questa bandiera?",
+      "immagine": "https://flagcdn.com/w640/us-tx.png",
+      "risposta": "Texas",
+      "info": "Per la sua unica stella il Texas è chiamato \"Lone Star State\".",
+      "fonte": "flagcdn.com"
+    },
+    {
+      "id": "B004", "categoria": "Fiumi", "difficolta": "Facile",
+      "domanda": "Quale fiume scorre sotto questo ponte?",
+      "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Castel_Sant%27Angelo-Ponte_Sant%27Angelo-Tiber-Rome.jpg/960px-Castel_Sant%27Angelo-Ponte_Sant%27Angelo-Tiber-Rome.jpg",
+      "risposta": "Tevere",
+      "info": "È Ponte Sant'Angelo a Roma, davanti a Castel Sant'Angelo.",
+      "fonte": "Yair Haklai · CC BY-SA 3.0 · Wikimedia Commons"
+    },
+    {
+      "id": "B005", "categoria": "Fiumi", "difficolta": "Difficile",
+      "domanda": "Quale fiume attraversa la città di questo ponte?",
+      "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Charles_Bridge%2C_Prague.jpg/960px-Charles_Bridge%2C_Prague.jpg",
+      "risposta": "Moldava (Vltava)",
+      "info": "È il Ponte Carlo di Praga, costruito nel Trecento.",
+      "fonte": "LibertinaGrim · CC BY-SA 3.0 · Wikimedia Commons"
+    },
+    {
+      "id": "B006", "categoria": "Fiumi", "difficolta": "Media",
+      "domanda": "Su quale fiume si affaccia questo palazzo?",
+      "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Parliament_Building%2C_Budapest%2C_outside.jpg/960px-Parliament_Building%2C_Budapest%2C_outside.jpg",
+      "risposta": "Danubio",
+      "info": "È il Parlamento di Budapest. Il Danubio divide la città in Buda e Pest.",
+      "fonte": "Epistola8 · CC BY-SA 4.0 · Wikimedia Commons"
+    },
+    {
+      "id": "B007", "categoria": "Arte", "difficolta": "Facile",
+      "domanda": "Chi ha dipinto questo quadro?",
+      "immagine": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/960px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+      "risposta": "Vincent van Gogh",
+      "info": "È \"Notte stellata\" (1889), dipinta dalla finestra della casa di cura di Saint-Rémy.",
+      "fonte": "Pubblico dominio · Wikimedia Commons"
+    },
+    {
+      "id": "B008", "categoria": "Scienza", "difficolta": "Media",
+      "domanda": "Qual è il pianeta più caldo del Sistema Solare?",
+      "risposta": "Venere",
+      "info": "Non è il più vicino al Sole, ma la sua atmosfera densa di anidride carbonica trattiene il calore: oltre 460 °C."
+    },
+    {
+      "id": "B009", "categoria": "Tradizioni", "difficolta": "Media",
+      "domanda": "In quale paese a mezzanotte di Capodanno si mangiano 12 chicchi d'uva, uno per ogni rintocco?",
+      "risposta": "Spagna",
+      "info": "Sono le \"uvas de la suerte\": un chicco per ogni mese dell'anno nuovo."
+    },
+    {
+      "id": "B010", "categoria": "Musica", "difficolta": "Facile",
+      "domanda": "Quale gruppo ha pubblicato \"Bohemian Rhapsody\" nel 1975?",
+      "risposta": "Queen",
+      "info": "Dura quasi 6 minuti e non ha un ritornello: la casa discografica non la voleva come singolo."
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 # Giochi di Capodanno
 
-Giochi da festa per tablet, ognuno con il suo stile. Sito statico su GitHub Pages: nessun
-collegamento a servizi esterni, i contenuti stanno nei file JSON di ogni gioco.
+Giochi da festa per tablet, ognuno con il suo stile. Sito statico su GitHub Pages: i contenuti
+stanno nei file JSON di ogni gioco. Unica eccezione: il Buzzer Quiz usa Firebase per far parlare
+la TV con i telefoni.
 
 | Gioco | Cartella | Contenuti |
 |---|---|---|
@@ -9,6 +10,7 @@ collegamento a servizi esterni, i contenuti stanno nei file JSON di ogni gioco.
 | Quiz Master | `quiz/` | `quiz/domande.json` |
 | Nomi, Cose, Città | `nomi-cose-citta/` | `nomi-cose-citta/dati.json` |
 | 5 Secondi | `cinque-secondi/` | `cinque-secondi/domande.json` |
+| Buzzer Quiz (prototipo) | `buzzer/` | `buzzer/domande.json` |
 
 ## Pubblicare la prima volta (solo dal sito di GitHub)
 
@@ -57,6 +59,37 @@ incolla il `Code.gs` della stessa cartella, salva e ricarica il foglio.
   (il foglio "Legenda effetti" spiega gli effetti automatici degli imprevisti).
 - 5 Secondi: menu **⏱️ 5 Secondi → Esporta per GitHub** → `domande.json` nella cartella
   `cinque-secondi`. Fogli: Domande, Impostazioni.
+
+## Buzzer Quiz: collegare Firebase (una volta sola)
+
+Senza Firebase il Buzzer Quiz funziona solo in **modalità prova**: TV e "telefoni" sono schede
+dello stesso browser. Per giocare con i telefoni veri:
+
+1. Vai su <https://console.firebase.google.com> → **Crea un progetto** (nome a piacere, per
+   esempio `giochi-capodanno`; Google Analytics non serve).
+2. **Build → Realtime Database → Crea database** → posizione **Belgio (europe-west1)** →
+   **Avvia in modalità bloccata**.
+3. Nella scheda **Regole** del database incolla il contenuto di `firebase/database.rules.json`
+   → **Pubblica**. Così si legge e si scrive solo dentro `stanze/<codice>` e solo dal gioco.
+4. **Build → Authentication → Inizia → Metodo di accesso → Anonimo → Attiva → Salva**.
+   In **Authentication → Impostazioni → Domini autorizzati** aggiungi `trevi020.github.io`.
+5. Ingranaggio **⚙ → Impostazioni progetto → Le tue app** → icona **Web `</>`** → nome `giochi`
+   (Firebase Hosting non serve) → **Registra app**. Copia l'oggetto `firebaseConfig`: deve
+   contenere anche `databaseURL`; se manca, prendilo in alto nella pagina Realtime Database.
+6. In `buzzer/index.html` sostituisci `const FIREBASE_CONFIG = null;` con
+   `const FIREBASE_CONFIG = { apiKey: "…", authDomain: "…", databaseURL: "…", projectId: "…", appId: "…" };`
+   e pubblica su GitHub.
+
+La `apiKey` di Firebase non è una password: identifica il progetto ed è fatta per stare nelle
+pagine web. A proteggere i dati sono le regole del punto 3. Il piano gratuito (Spark) basta e
+avanza per una festa.
+
+**Come si gioca:** sul tablet collegato alla TV apri il gioco → **Schermo della partita** →
+scegli A (con il conduttore) o B (senza) → **Crea la stanza**. Gli altri inquadrano il QR (oppure
+aprono l'indirizzo e scrivono il codice di 4 lettere) e mettono il loro nome. Il conduttore entra
+dal telefono con **Sono il conduttore**. A fine serata **Chiudi stanza** cancella i dati.
+
+Per provare sul computer anche con Firebase configurato, aggiungi `?prova` all'indirizzo.
 
 ## Sul tablet
 

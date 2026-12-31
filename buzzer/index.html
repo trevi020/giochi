@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4A0C1C">
+<title>Buzzer Quiz</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<!--
+  =====================================================================
+  BUZZER QUIZ · stile "Sipario e luci da studio"
+  Una sola pagina per tre ruoli:
+    ?tv        → schermo della partita (tablet collegato alla TV)
+    ?s=CODICE  → telefono di un giocatore (o del conduttore)
+    (niente)   → pagina iniziale con le due scelte
+  I dispositivi si parlano tramite Firebase Realtime Database
+  (eccezione alla regola "nessun backend", vale solo per questo gioco).
+  Senza configurazione Firebase il gioco va in MODALITÀ PROVA: TV e
+  "telefoni" sono schede dello stesso browser (utile per provare).
+  =====================================================================
+-->
+<style>
+:root{
+  --velvet:#5B1124; --velvet-d:#2E0711; --wine:#7A1020;
+  --gold:#FFC94A; --gold-l:#FFE29A; --gold-d:#B07A12;
+  --cream:#FFF4DA; --ink:#2B1810;
+  --green:#1FA463; --green-l:#5BE39A; --red:#D93A3A; --red-d:#8E1F1F;
+  --title:'Bungee', Impact, 'Arial Black', sans-serif;
+  --body:'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --k:1; --pc:var(--gold);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{
+  font-family:var(--body);color:var(--cream);background-color:var(--velvet-d);
+  background-image:
+    radial-gradient(ellipse 34% 70% at 18% -12%, rgba(255,226,154,.26), transparent 72%),
+    radial-gradient(ellipse 34% 70% at 82% -12%, rgba(255,226,154,.26), transparent 72%),
+    radial-gradient(ellipse 80% 50% at 50% 115%, rgba(0,0,0,.55), transparent 70%),
+    repeating-linear-gradient(90deg,#4A0C1C 0,#6C162D 26px,#4A0C1C 52px,#36081A 66px,#4A0C1C 80px);
+  -webkit-tap-highlight-color:transparent;
+}
+[hidden]{display:none !important}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--gold-l);outline-offset:3px}
+
+/* ---------- elementi comuni ---------- */
+.logo{font-family:var(--title);font-size:34px;line-height:1;color:var(--gold);letter-spacing:1px;display:flex;align-items:center;gap:10px;white-space:nowrap;
+  text-shadow:0 3px 0 var(--wine),0 6px 10px rgba(0,0,0,.45)}
+.logo span{color:var(--cream)}
+.logo .yr{font-family:var(--body);font-weight:900;font-size:.42em;letter-spacing:.5px;background:var(--cream);color:var(--velvet);border-radius:999px;padding:5px 10px;text-shadow:none}
+.sp{flex:1}
+.chip{font-weight:800;font-size:17px;background:rgba(255,244,218,.1);border:1.5px solid rgba(255,201,74,.5);color:var(--cream);border-radius:999px;padding:7px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.chip b{color:var(--gold);font-family:var(--title);font-weight:400;letter-spacing:1px}
+.ibtn{width:50px;height:50px;flex:none;border-radius:50%;border:2px solid rgba(255,201,74,.6);background:rgba(30,4,10,.55);color:var(--gold);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
+.ibtn:hover{background:rgba(255,201,74,.18)}
+.ibtn svg{width:24px;height:24px}
+.btn{font-family:var(--title);font-weight:400;text-transform:uppercase;letter-spacing:.5px;border:0;border-radius:14px;padding:0 24px;min-height:54px;font-size:19px;
+  background:var(--gold);color:var(--ink);box-shadow:0 5px 0 var(--gold-d),0 8px 16px rgba(0,0,0,.35);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center;line-height:1.05}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--gold-d),0 4px 10px rgba(0,0,0,.35)}
+.btn.big{min-height:calc(68px * var(--k));font-size:24px;padding:0 38px}
+.btn.green{background:var(--green);color:#fff;box-shadow:0 5px 0 #0B5A32,0 8px 16px rgba(0,0,0,.35)}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 5px 0 var(--red-d),0 8px 16px rgba(0,0,0,.35)}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid rgba(255,201,74,.65);box-shadow:none}
+.btn.ghost:active{transform:translateY(2px)}
+.btn.small{min-height:44px;font-size:15px;padding:0 16px}
+.btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.panel{background:rgba(28,4,10,.74);border:2px solid rgba(255,201,74,.5);border-radius:22px;padding:16px 20px;box-shadow:0 10px 30px rgba(0,0,0,.35);min-height:0}
+.panel h2{font-family:var(--title);font-weight:400;font-size:20px;color:var(--gold);margin:0 0 10px;letter-spacing:.5px}
+.prova{font-size:15px;font-weight:700;line-height:1.35;background:rgba(255,201,74,.13);border:1.5px dashed var(--gold);border-radius:12px;padding:8px 12px;color:var(--gold-l)}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--pc);flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+
+/* cornice a lampadine */
+.marquee{position:relative;border-radius:28px;padding:16px;background:linear-gradient(#7A1020,#4A0A17);box-shadow:0 0 0 3px var(--gold-d),0 16px 40px rgba(0,0,0,.5);min-height:0}
+.marquee::before{content:'';position:absolute;inset:3px;border-radius:25px;padding:8px;pointer-events:none;
+  background:radial-gradient(circle,#FFF7D0 0 2.6px,#FFC94A 3.4px,rgba(255,201,74,0) 5px) 0 0/20px 20px;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:bulbs 1.1s steps(2) infinite}
+@keyframes bulbs{to{background-position:10px 0}}
+.marquee>.card{position:relative;height:100%;background:var(--cream);color:var(--ink);border-radius:16px;padding:18px 22px;overflow:hidden;box-shadow:inset 0 0 0 2px rgba(122,16,32,.25)}
+@keyframes pulse{50%{transform:scale(1.04)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+@keyframes drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:50;background:var(--cream);color:var(--ink);font-weight:800;font-size:17px;padding:12px 20px;border-radius:14px;box-shadow:0 6px 0 var(--gold-d),0 10px 24px rgba(0,0,0,.4);max-width:min(92vw,640px);text-align:center}
+
+/* =====================================================================
+   SCHERMO TV (palco scalato come negli altri giochi)
+   ===================================================================== */
+#stage{position:fixed;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;z-index:2}
+#stage::before,body.ph::before{content:'';position:absolute;left:0;right:0;top:0;height:12px;z-index:3;
+  background:repeating-linear-gradient(90deg,var(--gold) 0 12px,var(--gold-d) 12px 24px);box-shadow:0 3px 8px rgba(0,0,0,.45)}
+body.ph::before{position:fixed;height:8px}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;gap:calc(14px * var(--k));padding:calc(30px * var(--k)) 34px calc(22px * var(--k))}
+.screen.on{display:flex}
+body.portrait .screen{padding:calc(32px * var(--k)) 26px calc(26px * var(--k))}
+.top{display:flex;align-items:center;gap:12px;flex:none;min-width:0}
+.foot{display:flex;align-items:center;gap:12px;flex:none;flex-wrap:wrap}
+body.portrait .wide-only{display:none}
+body.portrait .logo{font-size:28px}
+
+/* impostazioni */
+.setup{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px}
+body.portrait .setup{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:16px}
+.mode{display:block;text-align:left;width:100%;background:rgba(255,244,218,.06);border:2px solid rgba(255,201,74,.35);border-radius:18px;padding:calc(14px * var(--k)) 18px;color:var(--cream);cursor:pointer;margin-bottom:12px}
+.mode:last-child{margin-bottom:0}
+.mode[aria-pressed="true"]{background:var(--cream);color:var(--ink);border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,201,74,.35)}
+.mode b{font-family:var(--title);font-weight:400;font-size:21px;display:block;margin-bottom:6px}
+.mode span{font-size:17px;line-height:1.35;font-weight:700}
+.opts{overflow:auto}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px * var(--k)) 0;border-bottom:1px dashed rgba(255,201,74,.25)}
+.opt:last-child{border-bottom:0}
+.opt>span{font-weight:800;font-size:18px}
+.opt>span small{display:block;font-weight:700;font-size:14px;color:#E7C9A6}
+.opt.dis{opacity:.4}
+.seg{display:flex;gap:6px;flex:none}
+.seg button{min-width:54px;height:46px;border-radius:12px;border:2px solid rgba(255,201,74,.5);background:transparent;color:var(--cream);font-weight:900;font-size:18px;cursor:pointer;padding:0 10px}
+.seg button[aria-pressed="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.deck{font-weight:700;font-size:16px;color:#E7C9A6}
+
+/* sala d'attesa */
+.lobby{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px}
+body.portrait .lobby{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:16px}
+.join .card{display:flex;align-items:center;gap:28px}
+body.portrait .join .card{gap:20px}
+.qr{width:calc(290px * var(--k));max-width:44%;aspect-ratio:1;flex:none;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 0 rgba(122,16,32,.35)}
+.qr svg{display:block;width:100%;height:100%}
+.jtxt{min-width:0}
+.jtxt .lbl{margin:0;font-weight:800;font-size:19px;color:#6B4A3A}
+.jtxt .url{margin:4px 0 14px;font-weight:900;font-size:25px;line-height:1.15;color:var(--ink);overflow-wrap:anywhere}
+.code{font-family:var(--title);font-size:calc(104px * var(--k));letter-spacing:8px;color:var(--wine);line-height:1}
+body.portrait .code{font-size:calc(84px * var(--k))}
+.players{display:flex;flex-direction:column}
+.mline{font-weight:700;font-size:17px;margin:0 0 12px;color:#F3D9B0}
+.mline b{color:var(--gold)}
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px;overflow:auto;min-height:0;flex:1}
+.plist li{display:flex}
+.plist button{display:flex;align-items:center;gap:8px;background:var(--pc);color:#fff;font-weight:900;font-size:20px;border:0;border-radius:999px;padding:8px 16px;box-shadow:0 4px 0 rgba(0,0,0,.35);cursor:pointer;animation:pop .35s ease-out;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.plist li.off button{opacity:.45}
+.empty{font-weight:700;font-size:18px;color:#E7C9A6}
+
+/* partita */
+.play{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:20px}
+body.portrait .play{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:14px}
+.qcard{display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;text-align:center}
+.qimg{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.qimg img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;border:4px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.28);background:#fff}
+.qtxt{margin:0;font-weight:900;font-size:var(--qf,56px);line-height:1.12;overflow-wrap:break-word;max-width:100%}
+.fonte{margin:0;font-size:12px;font-weight:700;color:#8A7563}
+.qans{width:100%;background:var(--gold);border-radius:14px;padding:10px 16px;box-shadow:0 4px 0 var(--gold-d);animation:pop .4s ease-out;flex:none}
+.qans b{font-family:var(--title);font-weight:400;font-size:calc(40px * var(--k));display:block;line-height:1.05;overflow-wrap:anywhere}
+.qans small{display:block;font-size:18px;font-weight:800;margin-top:4px;line-height:1.25}
+.score{display:flex;flex-direction:column}
+.slist{list-style:none;margin:0;padding:0;overflow:auto;display:flex;flex-direction:column;gap:8px;min-height:0}
+.slist li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:rgba(255,244,218,.08);border:2px solid transparent;font-weight:800;font-size:19px;flex:none}
+.slist .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slist b{font-family:var(--title);font-weight:400;color:var(--gold);font-size:22px}
+.slist li.on{background:var(--pc);color:#fff;border-color:#fff}
+.slist li.on b{color:#fff}
+.slist li.x{opacity:.5}.slist li.x .nm{text-decoration:line-through}
+.slist li.off{opacity:.4}
+body.portrait .slist{flex-direction:row;flex-wrap:wrap;max-height:calc(120px * var(--k))}
+body.portrait .slist li{padding:7px 12px}
+body.portrait .score h2{display:none}
+.status{flex:none;min-height:calc(108px * var(--k));display:flex;align-items:center;gap:16px;padding:12px 20px 16px;border-radius:20px;background:rgba(20,2,8,.8);border:2px solid rgba(255,201,74,.45);position:relative;overflow:hidden}
+body.portrait .status{flex-wrap:wrap}
+.st-main{flex:1;min-width:0}
+.st-big{font-family:var(--title);font-size:calc(42px * var(--k));line-height:1.05;color:var(--cream);overflow-wrap:anywhere}
+.st-sub{font-weight:800;font-size:19px;color:#F3D9B0;margin-top:4px}
+.st-go .st-big{color:var(--green-l);text-shadow:0 0 18px rgba(91,227,154,.6);display:inline-block;animation:pulse .9s infinite}
+.st-who .st-big{color:var(--pc);text-shadow:0 0 22px var(--pc);animation:pop .35s ease-out}
+.st-ok .st-big{color:var(--green-l)}
+.st-ko .st-big{color:#FF8A8A}
+.st-act{display:flex;gap:10px;flex:none;flex-wrap:wrap}
+.bar{position:absolute;left:0;bottom:0;height:7px;width:100%;background:var(--gold);transform-origin:left;animation-name:drain;animation-timing-function:linear;animation-fill-mode:forwards}
+
+/* fine */
+.end{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(12px * var(--k));text-align:center}
+.kicker{margin:0;font-weight:900;font-size:22px;letter-spacing:4px;text-transform:uppercase;color:#F3D9B0}
+.champ{font-family:var(--title);font-size:calc(80px * var(--k));line-height:1.05;color:var(--gold);text-shadow:0 4px 0 var(--wine),0 0 30px rgba(255,201,74,.45);max-width:100%;overflow-wrap:anywhere;animation:pop .6s ease-out}
+.rank{list-style:none;margin:0;padding:0;width:min(640px,100%);display:flex;flex-direction:column;gap:8px;overflow:auto;min-height:0}
+.rank li{display:flex;align-items:center;gap:12px;padding:calc(9px * var(--k)) 16px;border-radius:14px;background:rgba(255,244,218,.09);border:2px solid var(--pc);font-weight:800;font-size:20px}
+.rank .pos{font-family:var(--title);color:var(--gold);width:34px;text-align:left}
+.rank .nm{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank b{font-family:var(--title);font-weight:400;color:var(--gold)}
+
+/* finestra menu TV */
+.modal{position:absolute;inset:0;z-index:20;background:rgba(10,1,4,.7);display:flex;align-items:center;justify-content:center}
+.modal .panel{width:min(520px,90%);display:flex;flex-direction:column;gap:12px}
+
+/* =====================================================================
+   TELEFONO
+   ===================================================================== */
+#phone{position:fixed;inset:0;margin:0 auto;max-width:620px;display:flex;flex-direction:column;gap:12px;
+  padding:calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 14px)}
+.ptop{display:flex;align-items:center;gap:10px;flex:none;min-width:0}
+.ptop .logo{font-size:22px}
+.pbody{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding:4px 2px}
+.pbody>*:first-child{margin-top:auto}.pbody>*:last-child{margin-bottom:auto}
+.pfoot{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;min-height:34px;font-weight:800;font-size:17px;color:#F3D9B0}
+.pfoot b{font-family:var(--title);font-weight:400;color:var(--gold);font-size:22px}
+.pbig{font-family:var(--title);font-size:clamp(30px,9vw,46px);line-height:1.05;color:var(--gold);text-shadow:0 3px 0 var(--wine);overflow-wrap:anywhere;margin:0}
+.ptxt{margin:0;font-weight:800;font-size:19px;line-height:1.35;max-width:440px}
+.psmall{margin:0;font-weight:700;font-size:15px;color:#E7C9A6;max-width:440px}
+.hero .logo{font-size:clamp(38px,12vw,62px);flex-direction:column;gap:6px}
+.hero .logo .yr{font-size:18px}
+.stack{display:flex;flex-direction:column;gap:12px;width:100%;max-width:420px}
+.btn.wide{width:100%}
+.field{width:100%;max-width:420px;text-align:left}
+.field label{display:block;font-weight:900;font-size:16px;margin:0 0 6px;color:var(--gold-l)}
+.field input{width:100%;height:58px;border-radius:14px;border:3px solid var(--gold);background:var(--cream);color:var(--ink);font-family:var(--body);font-weight:900;font-size:24px;padding:0 14px}
+#fCode{font-family:var(--title);font-weight:400;letter-spacing:8px;text-transform:uppercase;text-align:center;font-size:32px}
+.err{margin:0;min-height:22px;font-weight:800;font-size:16px;color:#FFB3B3;max-width:420px}
+.buzz{width:min(76vw,44dvh,330px);aspect-ratio:1;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;
+  font-family:var(--title);font-size:clamp(28px,9vw,46px);line-height:1.05;color:#fff;user-select:none;-webkit-user-select:none;touch-action:manipulation;flex:none}
+button.buzz{cursor:pointer}
+.buzz.go{background:radial-gradient(circle at 35% 30%,#9BF8C8,#22B566 48%,#0C6A3A);box-shadow:0 12px 0 #08442A,0 0 0 8px rgba(255,255,255,.14),0 0 60px rgba(91,227,154,.7);animation:pulse 1s infinite}
+.buzz.go:active{transform:translateY(8px);box-shadow:0 4px 0 #08442A,0 0 40px rgba(91,227,154,.7);animation:none}
+.buzz.wait{background:radial-gradient(circle at 35% 30%,#9A8890,#5E4A52 52%,#3A2A30);box-shadow:0 12px 0 #221A1D;color:#EADCDC}
+.buzz.sent{background:radial-gradient(circle at 35% 30%,#FFF3B8,#FFC94A 50%,#B07A12);box-shadow:0 12px 0 #6E4A08;color:var(--ink)}
+.buzz.me{background:var(--pc);box-shadow:0 12px 0 rgba(0,0,0,.45),0 0 60px var(--pc);animation:pop .4s ease-out;text-shadow:0 2px 4px rgba(0,0,0,.4)}
+.ansbox{width:100%;max-width:460px;background:var(--cream);color:var(--ink);border-radius:16px;padding:12px 16px;box-shadow:0 5px 0 var(--gold-d);text-align:center}
+.ansbox small{display:block;font-weight:900;color:var(--wine);text-transform:uppercase;font-size:13px;letter-spacing:1.5px}
+.ansbox b{display:block;font-family:var(--title);font-weight:400;font-size:28px;line-height:1.1;overflow-wrap:anywhere}
+.ansbox p{margin:6px 0 0;font-weight:700;font-size:15px;line-height:1.3}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:460px}
+.duo .btn{min-height:92px;font-size:22px;padding:0 10px}
+.who{color:var(--pc);text-shadow:0 0 16px var(--pc)}
+.mq{width:100%;max-width:520px;text-align:left;background:rgba(20,2,8,.75);border:2px solid rgba(255,201,74,.45);border-radius:18px;padding:12px 14px}
+.mq .cat{margin:0 0 4px;font-weight:900;font-size:14px;color:var(--gold);text-transform:uppercase;letter-spacing:1px}
+.mq .q{margin:0;font-weight:800;font-size:18px;line-height:1.3}
+.mq img{display:block;max-width:100%;max-height:20dvh;margin:8px auto 0;border-radius:8px;border:3px solid #fff;background:#fff}
+.mini{list-style:none;margin:0;padding:0;width:100%;max-width:460px;display:flex;flex-direction:column;gap:6px}
+.mini li{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:rgba(255,244,218,.09);border:2px solid transparent;font-weight:800;font-size:17px;text-align:left}
+.mini li.me{border-color:var(--pc)}
+.mini li.off{opacity:.45}
+.mini .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini b{font-family:var(--title);font-weight:400;color:var(--gold)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= SCHERMO TV ================= -->
+<div id="stage" hidden>
+  <!-- impostazioni -->
+  <section class="screen" id="scr-setup" aria-labelledby="tSetup">
+    <header class="top">
+      <div class="logo" id="tSetup">BUZZER <span>QUIZ</span> <b class="yr"></b></div>
+      <div class="sp"></div>
+      <a class="ibtn" href="../" data-home aria-label="Menu giochi"></a>
+      <button class="ibtn" type="button" data-fs aria-label="Schermo intero"></button>
+    </header>
+    <p class="prova" data-prova hidden>Modalità prova: Firebase non è ancora configurato. TV e telefoni funzionano solo come schede di questo stesso browser.</p>
+    <div class="setup">
+      <div class="panel">
+        <h2>Come si gioca?</h2>
+        <button type="button" class="mode" data-modo="A">
+          <b>A · Con il conduttore</b>
+          <span>Il conduttore non gioca: dal suo telefono vede la risposta, decide se è giusta e passa alla domanda dopo.</span>
+        </button>
+        <button type="button" class="mode" data-modo="B">
+          <b>B · Senza conduttore</b>
+          <span>Giocano tutti. Chi prenota risponde a voce e preme «Avanti»: la risposta compare sulla TV e un altro giocatore a caso decide se era giusta.</span>
+        </button>
+      </div>
+      <div class="panel opts">
+        <h2>Impostazioni</h2>
+        <div id="optBox"></div>
+      </div>
+    </div>
+    <footer class="foot">
+      <span class="deck" id="deckInfo">Carico le domande…</span>
+      <div class="sp"></div>
+      <button type="button" class="btn ghost" id="btnRiprendi" hidden>Riprendi</button>
+      <button type="button" class="btn big" id="btnCrea">Crea la stanza</button>
+    </footer>
+  </section>
+
+  <!-- sala d'attesa -->
+  <section class="screen" id="scr-lobby" aria-label="Sala d'attesa">
+    <header class="top">
+      <div class="logo">BUZZER <span>QUIZ</span></div>
+      <span class="chip wide-only" id="lModo"></span>
+      <div class="sp"></div>
+      <a class="ibtn" href="../" data-home aria-label="Menu giochi"></a>
+      <button class="ibtn" type="button" data-fs aria-label="Schermo intero"></button>
+    </header>
+    <div class="lobby">
+      <div class="marquee join">
+        <div class="card">
+          <div class="qr" id="lQr"></div>
+          <div class="jtxt">
+            <p class="lbl">Inquadra il QR oppure apri</p>
+            <p class="url" id="lUrl"></p>
+            <p class="lbl">e scrivi il codice della stanza</p>
+            <div class="code" id="lCode"></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel players">
+        <h2>Giocatori <span id="lCount"></span></h2>
+        <p class="mline" id="lMaster"></p>
+        <ul class="plist" id="lList"></ul>
+      </div>
+    </div>
+    <footer class="foot">
+      <button type="button" class="btn ghost small" data-tv="chiudi">Chiudi stanza</button>
+      <button type="button" class="btn ghost small" id="btnProva" data-tv="prova" hidden>+ Telefono di prova</button>
+      <div class="sp"></div>
+      <span class="deck" id="lHint"></span>
+      <button type="button" class="btn big green" id="btnInizia" data-tv="inizia">Inizia</button>
+    </footer>
+  </section>
+
+  <!-- partita -->
+  <section class="screen" id="scr-gioco" aria-label="Partita">
+    <header class="top">
+      <div class="logo wide-only">BUZZER <span>QUIZ</span></div>
+      <span class="chip" id="gNum"></span>
+      <span class="chip" id="gCat"></span>
+      <div class="sp"></div>
+      <span class="chip wide-only" id="gRoom"></span>
+      <button class="ibtn" type="button" data-tv="menu" aria-label="Menu della partita"></button>
+      <button class="ibtn" type="button" data-fs aria-label="Schermo intero"></button>
+    </header>
+    <div class="play">
+      <div class="marquee">
+        <div class="card qcard" id="gCard">
+          <div class="qimg" id="gImgBox"><img id="gImg" alt=""></div>
+          <p class="qtxt" id="gTxt"></p>
+          <p class="fonte" id="gFonte"></p>
+          <div class="qans" id="gAns" hidden></div>
+        </div>
+      </div>
+      <aside class="panel score">
+        <h2>Classifica</h2>
+        <ul class="slist" id="gScore"></ul>
+      </aside>
+    </div>
+    <div class="status" id="gStatus" aria-live="polite"></div>
+  </section>
+
+  <!-- fine -->
+  <section class="screen" id="scr-fine" aria-label="Classifica finale">
+    <header class="top">
+      <div class="logo">BUZZER <span>QUIZ</span></div>
+      <div class="sp"></div>
+      <a class="ibtn" href="../" data-home aria-label="Menu giochi"></a>
+      <button class="ibtn" type="button" data-fs aria-label="Schermo intero"></button>
+    </header>
+    <div class="end">
+      <p class="kicker" id="fKick">Vince</p>
+      <div class="champ" id="fChamp"></div>
+      <ol class="rank" id="fRank"></ol>
+    </div>
+    <footer class="foot">
+      <button type="button" class="btn ghost small" data-tv="chiudi">Chiudi stanza</button>
+      <div class="sp"></div>
+      <button type="button" class="btn big" data-tv="nuova">Nuova partita</button>
+    </footer>
+  </section>
+
+  <!-- menu della partita -->
+  <div class="modal" id="tvMenu" hidden role="dialog" aria-modal="true" aria-labelledby="tvMenuT">
+    <div class="panel">
+      <h2 id="tvMenuT">Menu della partita</h2>
+      <button type="button" class="btn" data-tv="m-chiudimenu">Torna alla partita</button>
+      <button type="button" class="btn ghost" data-tv="m-salta">Salta: mostra la risposta</button>
+      <button type="button" class="btn ghost" data-tv="m-termina">Termina e vai alla classifica</button>
+      <button type="button" class="btn ghost" data-tv="chiudi">Chiudi la stanza</button>
+      <a class="btn ghost" href="../">Menu giochi</a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TELEFONO ================= -->
+<main id="phone" hidden>
+  <header class="ptop" id="pTop"></header>
+  <div class="pbody" id="pBody" aria-live="polite"></div>
+  <footer class="pfoot" id="pFoot"></footer>
+</main>
+
+<template id="icoHome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></template>
+<template id="icoFs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></template>
+<template id="icoMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></template>
+
+<script>
+'use strict';
+/* =====================================================================
+   CONFIGURAZIONE FIREBASE
+   Incolla qui l'oggetto "firebaseConfig" della console Firebase
+   (Impostazioni progetto → Le tue app → App web). Esempio:
+   const FIREBASE_CONFIG = {
+     apiKey: "AIza…", authDomain: "nome-progetto.firebaseapp.com",
+     databaseURL: "https://nome-progetto-default-rtdb.europe-west1.firebasedatabase.app",
+     projectId: "nome-progetto", appId: "1:…:web:…"
+   };
+   Con null il gioco funziona solo in modalità prova (schede dello stesso browser).
+   Aggiungendo ?prova all'indirizzo si forza la modalità prova anche con Firebase.
+   ===================================================================== */
+const FIREBASE_CONFIG = null;
+const FIREBASE_VER = '10.12.2';
+
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const params = new URLSearchParams(location.search);
+const PROVA = !FIREBASE_CONFIG || params.has('prova');
+const reduceMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const ANNO = (() => { const d = new Date(); return d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear(); })();
+const COLORI = ['#E5484D', '#2F80ED', '#21A366', '#F2994A', '#9B51E0', '#0E9C9C', '#E0559B', '#8D6E63', '#3FA9F5', '#B8941F', '#5E8C31', '#C04BC9'];
+const LS_IO = 'buzzer_io_v1', LS_TV = 'buzzer_tv_v1', LS_OPZ = 'buzzer_impostazioni_v1', LS_USC = 'buzzer_uscite_v1';
+const AUTO_MS = 7000;      // modalità B: pausa sull'esito prima della domanda dopo
+const FINESTRA_MS = 450;   // dopo la prima prenotazione si aspetta questo tempo e vince chi ha premuto prima
+
+/* ---------- memoria locale (sempre dentro try/catch) ---------- */
+let LOC = null, SES = null;
+try { LOC = window.localStorage; } catch (e) { LOC = null; }
+try { SES = window.sessionStorage; } catch (e) { SES = null; }
+const ID_STORE = PROVA ? SES : LOC;   // in prova ogni scheda è un "telefono" diverso
+function leggi(st, k, def) { try { const v = JSON.parse(st.getItem(k) || 'null'); return v == null ? def : v; } catch (e) { return def; } }
+function scrivi(st, k, v) { try { st.setItem(k, JSON.stringify(v)); } catch (e) { /* pazienza */ } }
+function togli(st, k) { try { st.removeItem(k); } catch (e) { /* pazienza */ } }
+
+/* ---------- indirizzi ---------- */
+const BASE = location.href.split(/[?#]/)[0];
+function link(q) {
+  const p = new URLSearchParams(q || {});
+  if (params.has('prova')) p.set('prova', '');
+  const s = p.toString().replace(/=(?=&|$)/g, '');
+  return BASE + (s ? '?' + s : '');
+}
+
+/* ---------- varie ---------- */
+function toast(msg) {
+  $$('.toast').forEach((t) => t.remove());
+  const t = document.createElement('div');
+  t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), msg.length > 60 ? 5000 : 2600);
+}
+function mescola(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function nuovoId() { return 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function chiaveComando() { return 'c' + String(Date.now()).padStart(14, '0') + Math.random().toString(36).slice(2, 7); }
+function vibra(p) { try { if (navigator.vibrate && !(navigator.userActivation && !navigator.userActivation.hasBeenActive)) navigator.vibrate(p); } catch (e) { /* iPhone: niente vibrazione */ } }
+function pulisci(o) { return JSON.parse(JSON.stringify(o, (k, v) => (v === undefined ? null : v))); }
+$$('.yr').forEach((e) => { e.textContent = ANNO; });
+$$('[data-home]').forEach((b) => b.appendChild($('#icoHome').content.cloneNode(true)));
+$$('[data-fs]').forEach((b) => b.appendChild($('#icoFs').content.cloneNode(true)));
+$$('[data-tv="menu"]').forEach((b) => b.appendChild($('#icoMenu').content.cloneNode(true)));
+$$('[data-prova]').forEach((e) => { e.hidden = !PROVA; });
+
+/* ---------- suoni (su iPhone partono solo dopo un tocco) ---------- */
+let actx = null, SUONI = true;
+function audio() {
+  if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { actx = null; } }
+  if (actx && actx.state === 'suspended') { try { actx.resume(); } catch (e) { /* ok */ } }
+  return actx;
+}
+function tono(f, dur, type, vol, delay) {
+  if (!SUONI) return;
+  const a = audio(); if (!a) return;
+  try {
+    const t = a.currentTime + (delay || 0);
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(vol || 0.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.03);
+  } catch (e) { /* ok */ }
+}
+const SFX = {
+  apri() { tono(880, 0.12, 'triangle', 0.22); tono(1320, 0.2, 'triangle', 0.22, 0.1); },
+  buzz() { tono(196, 0.5, 'sawtooth', 0.22); tono(200, 0.5, 'square', 0.1); },
+  mio() { tono(660, 0.12, 'square', 0.15); tono(990, 0.25, 'square', 0.15, 0.12); },
+  rivela() { tono(523, 0.18, 'triangle', 0.2); tono(784, 0.3, 'triangle', 0.2, 0.14); },
+  giusta() { [523, 659, 784, 1047].forEach((f, i) => tono(f, 0.28, 'triangle', 0.22, i * 0.09)); },
+  sbagliata() { tono(233, 0.3, 'square', 0.16); tono(156, 0.55, 'square', 0.16, 0.24); },
+  fine() { [392, 523, 659, 784, 659, 784, 1047].forEach((f, i) => tono(f, 0.3, 'triangle', 0.2, i * 0.13)); }
+};
+
+/* ---------- schermo sempre acceso ---------- */
+let wakeLock = null, vuoleSveglio = false;
+async function tieniAcceso() {
+  vuoleSveglio = true;
+  try { if ('wakeLock' in navigator && document.visibilityState === 'visible') wakeLock = await navigator.wakeLock.request('screen'); } catch (e) { wakeLock = null; }
+}
+document.addEventListener('visibilitychange', () => { if (vuoleSveglio && document.visibilityState === 'visible') tieniAcceso(); });
+
+/* =====================================================================
+   RETE: Firebase oppure prova locale (stessa interfaccia)
+   listen(percorso, cb) → funzione per smettere · get · set · update · remove
+   presenza(percorso, quandoCollegato, quandoScollegato) · now() = ora del server
+   ===================================================================== */
+let NET = null;
+function pathGet(o, p) {
+  for (const k of p.split('/').filter(Boolean)) { if (o == null || typeof o !== 'object') return null; o = o[k]; }
+  return o === undefined ? null : o;
+}
+function pathSet(o, p, v) {
+  const ks = p.split('/').filter(Boolean); let c = o;
+  for (let i = 0; i < ks.length - 1; i++) { if (c[ks[i]] == null || typeof c[ks[i]] !== 'object') c[ks[i]] = {}; c = c[ks[i]]; }
+  const last = ks[ks.length - 1];
+  if (v == null) delete c[last]; else c[last] = JSON.parse(JSON.stringify(v));
+}
+function reteLocale() {
+  const KEY = 'buzzer_rete_prova_v1', ascolti = [];
+  const leggiT = () => { try { return JSON.parse(LOC.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } };
+  let inAttesa = false;
+  function avvisa() {
+    if (inAttesa) return; inAttesa = true;
+    setTimeout(() => { inAttesa = false; const t = leggiT(); ascolti.slice().forEach((l) => emetti(l, t)); }, 0);
+  }
+  function emetti(l, t) {
+    const v = pathGet(t, l.p), s = JSON.stringify(v);
+    if (s === l.last) return; l.last = s;
+    try { l.cb(v == null ? null : JSON.parse(s)); } catch (e) { console.error(e); }
+  }
+  function modifica(fn) { const t = leggiT(); fn(t); try { LOC.setItem(KEY, JSON.stringify(t)); } catch (e) { /* pieno */ } avvisa(); }
+  window.addEventListener('storage', (e) => { if (e.key === KEY) avvisa(); });
+  return {
+    locale: true,
+    now: () => Date.now(),
+    listen(p, cb) { const l = { p, cb, last: undefined }; ascolti.push(l); setTimeout(() => emetti(l, leggiT()), 0); return () => { const i = ascolti.indexOf(l); if (i >= 0) ascolti.splice(i, 1); }; },
+    async get(p) { return pathGet(leggiT(), p); },
+    async set(p, v) { modifica((t) => pathSet(t, p, v)); },
+    async update(p, o) { modifica((t) => Object.keys(o).forEach((k) => pathSet(t, p + '/' + k, o[k]))); },
+    async remove(p) { modifica((t) => pathSet(t, p, null)); },
+    presenza(p, on, off) { this.update(p, on); window.addEventListener('pagehide', () => modifica((t) => Object.keys(off).forEach((k) => pathSet(t, p + '/' + k, off[k])))); }
+  };
+}
+async function reteFirebase(cfg) {
+  const b = 'https://www.gstatic.com/firebasejs/' + FIREBASE_VER + '/';
+  const [A, D, U] = await Promise.all([import(b + 'firebase-app.js'), import(b + 'firebase-database.js'), import(b + 'firebase-auth.js')]);
+  const app = A.initializeApp(cfg);
+  await U.signInAnonymously(U.getAuth(app));
+  const db = D.getDatabase(app), r = (p) => D.ref(db, p);
+  let off = 0;
+  D.onValue(r('.info/serverTimeOffset'), (s) => { off = Number(s.val()) || 0; });
+  return {
+    locale: false,
+    now: () => Date.now() + off,
+    listen(p, cb) { return D.onValue(r(p), (s) => { try { cb(s.val()); } catch (e) { console.error(e); } }); },
+    async get(p) { return (await D.get(r(p))).val(); },
+    set: (p, v) => D.set(r(p), v == null ? null : pulisci(v)),
+    update: (p, o) => D.update(r(p), pulisci(o)),
+    remove: (p) => D.remove(r(p)),
+    presenza(p, on, offObj) {
+      D.onValue(r('.info/connected'), (s) => {
+        if (s.val() === true) D.onDisconnect(r(p)).update(offObj).then(() => D.update(r(p), on)).catch(() => {});
+      });
+    }
+  };
+}
+async function rete() {
+  if (NET) return NET;
+  NET = PROVA ? reteLocale() : await reteFirebase(FIREBASE_CONFIG);
+  return NET;
+}
+function erroreRete(e) {
+  console.error(e);
+  const m = String((e && (e.code || e.message)) || e);
+  if (/auth|admin-restricted|operation-not-allowed/i.test(m)) return 'Firebase: attiva l\'accesso "Anonimo" in Authentication.';
+  if (/permission/i.test(m)) return 'Firebase: le regole del database non permettono l\'accesso.';
+  return 'Connessione non riuscita: controlla internet e riprova.';
+}
+
+/* =====================================================================
+   CODICE QR (generatore compatto, byte mode, correzione M, versioni 1–10)
+   ===================================================================== */
+const QR = (() => {
+  const ECC = [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26], BLK = [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+  const rawMods = (v) => { let r = (16 * v + 128) * v + 64; if (v >= 2) { const na = Math.floor(v / 7) + 2; r -= (25 * na - 10) * na - 55; if (v >= 7) r -= 36; } return r; };
+  const dataCw = (v) => Math.floor(rawMods(v) / 8) - ECC[v] * BLK[v];
+  function mul(x, y) { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z; }
+  function divisor(d) { const r = new Array(d).fill(0); r[d - 1] = 1; let root = 1; for (let i = 0; i < d; i++) { for (let j = 0; j < d; j++) { r[j] = mul(r[j], root); if (j + 1 < d) r[j] ^= r[j + 1]; } root = mul(root, 2); } return r; }
+  function resto(data, div) { const r = div.map(() => 0); for (const b of data) { const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => { r[i] ^= mul(c, f); }); } return r; }
+  function penalita(M, n) {
+    let p = 0, dark = 0;
+    for (let y = 0; y < n; y++) {
+      let rx = 1, ry = 1;
+      for (let x = 1; x < n; x++) {
+        if (M[y][x] === M[y][x - 1]) { rx++; if (rx === 5) p += 3; else if (rx > 5) p++; } else rx = 1;
+        if (M[x][y] === M[x - 1][y]) { ry++; if (ry === 5) p += 3; else if (ry > 5) p++; } else ry = 1;
+      }
+    }
+    for (let y = 0; y < n - 1; y++) for (let x = 0; x < n - 1; x++) { const c = M[y][x]; if (c === M[y][x + 1] && c === M[y + 1][x] && c === M[y + 1][x + 1]) p += 3; }
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (M[y][x]) dark++;
+    p += Math.max(0, Math.ceil(Math.abs(dark * 20 - n * n * 10) / (n * n)) - 1) * 10;
+    return p;
+  }
+  function make(text) {
+    const bytes = Array.from(new TextEncoder().encode(text));
+    let v = 1;
+    for (; v <= 10; v++) if (4 + (v < 10 ? 8 : 16) + bytes.length * 8 <= dataCw(v) * 8) break;
+    if (v > 10) return null;
+    const bits = [], put = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+    put(4, 4); put(bytes.length, v < 10 ? 8 : 16); bytes.forEach((b) => put(b, 8));
+    const cap = dataCw(v) * 8;
+    put(0, Math.min(4, cap - bits.length)); put(0, (8 - bits.length % 8) % 8);
+    for (let pad = 0xEC; bits.length < cap; pad ^= 0xEC ^ 0x11) put(pad, 8);
+    const data = []; for (let i = 0; i < bits.length; i += 8) { let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; data.push(b); }
+    const nb = BLK[v], el = ECC[v], raw = Math.floor(rawMods(v) / 8), nShort = nb - raw % nb, shortLen = Math.floor(raw / nb), div = divisor(el), blocks = [];
+    for (let i = 0, k = 0; i < nb; i++) { const dat = data.slice(k, k + shortLen - el + (i < nShort ? 0 : 1)); k += dat.length; const ecc = resto(dat, div); if (i < nShort) dat.push(0); blocks.push(dat.concat(ecc)); }
+    const cw = []; for (let i = 0; i < blocks[0].length; i++) blocks.forEach((b, j) => { if (i !== shortLen - el || j >= nShort) cw.push(b[i]); });
+    const size = v * 4 + 17;
+    const M = Array.from({ length: size }, () => new Array(size).fill(false)), F = Array.from({ length: size }, () => new Array(size).fill(false));
+    const set = (x, y, d) => { M[y][x] = d; F[y][x] = true; };
+    for (let i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    const finder = (cx, cy) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const x = cx + dx, y = cy + dy; if (x < 0 || y < 0 || x >= size || y >= size) continue; const d = Math.max(Math.abs(dx), Math.abs(dy)); set(x, y, d !== 2 && d !== 4); } };
+    finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+    if (v > 1) {
+      const na = Math.floor(v / 7) + 2, step = Math.ceil((v * 4 + 4) / (na * 2 - 2)) * 2, pos = [6];
+      for (let p = size - 7; pos.length < na; p -= step) pos.splice(1, 0, p);
+      for (let i = 0; i < na; i++) for (let j = 0; j < na; j++) {
+        if ((i === 0 && j === 0) || (i === 0 && j === na - 1) || (i === na - 1 && j === 0)) continue;
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(pos[i] + dx, pos[j] + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+      }
+    }
+    const fmt = (mask) => {
+      const d = mask; let r = d; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+      const b = ((d << 10) | r) ^ 0x5412, g = (i) => ((b >>> i) & 1) === 1;
+      for (let i = 0; i <= 5; i++) set(8, i, g(i));
+      set(8, 7, g(6)); set(8, 8, g(7)); set(7, 8, g(8));
+      for (let i = 9; i < 15; i++) set(14 - i, 8, g(i));
+      for (let i = 0; i < 8; i++) set(size - 1 - i, 8, g(i));
+      for (let i = 8; i < 15; i++) set(8, size - 15 + i, g(i));
+      set(8, size - 8, true);
+    };
+    fmt(0);
+    if (v >= 7) {
+      let r = v; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25);
+      const b = (v << 12) | r;
+      for (let i = 0; i < 18; i++) { const bit = ((b >>> i) & 1) === 1, a = size - 11 + i % 3, c = Math.floor(i / 3); set(a, c, bit); set(c, a, bit); }
+    }
+    let i = 0;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let vert = 0; vert < size; vert++) for (let j = 0; j < 2; j++) {
+        const x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert;
+        if (!F[y][x] && i < cw.length * 8) { M[y][x] = ((cw[i >>> 3] >>> (7 - (i & 7))) & 1) === 1; i++; }
+      }
+    }
+    const fn = [(x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, (x) => x % 3 === 0, (x, y) => (x + y) % 3 === 0,
+      (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0, (x, y) => x * y % 2 + x * y % 3 === 0,
+      (x, y) => (x * y % 2 + x * y % 3) % 2 === 0, (x, y) => ((x + y) % 2 + x * y % 3) % 2 === 0];
+    const apply = (m) => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!F[y][x] && fn[m](x, y)) M[y][x] = !M[y][x]; };
+    let best = 0, bestP = Infinity;
+    for (let m = 0; m < 8; m++) { apply(m); fmt(m); const p = penalita(M, size); if (p < bestP) { bestP = p; best = m; } apply(m); }
+    apply(best); fmt(best);
+    return { size, M };
+  }
+  function svg(text) {
+    const q = make(text); if (!q) return '';
+    const n = q.size, b = 3; let d = '';
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.M[y][x]) d += 'M' + (x + b) + ' ' + (y + b) + 'h1v1h-1z';
+    return '<svg viewBox="0 0 ' + (n + 2 * b) + ' ' + (n + 2 * b) + '" shape-rendering="crispEdges" role="img" aria-label="Codice QR per entrare nella stanza"><rect width="100%" height="100%" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+  }
+  return { make, svg };
+})();
+
+/* =====================================================================
+   DOMANDE
+   ===================================================================== */
+const DEMO = {
+  impostazioni: {},
+  domande: [
+    { id: 'D1', categoria: 'Prova', domanda: 'Quante zampe ha un ragno?', risposta: 'Otto', info: 'Gli insetti invece ne hanno sei.' },
+    { id: 'D2', categoria: 'Prova', domanda: 'Qual è la capitale del Portogallo?', risposta: 'Lisbona', info: '' },
+    { id: 'D3', categoria: 'Prova', domanda: 'Di che colore è il cavallo bianco di Napoleone?', risposta: 'Bianco', info: '' }
+  ]
+};
+let MAZZO = [], IMPOST_JSON = {}, MAZZO_DEMO = false;
+function normalizza(d) {
+  const arr = Array.isArray(d) ? d : (d && Array.isArray(d.domande) ? d.domande : []);
+  return arr.map((q, i) => ({
+    id: String(q.id || 'B' + (i + 1)), categoria: String(q.categoria || ''), difficolta: String(q.difficolta || ''),
+    domanda: String(q.domanda || '').trim(), immagine: q.immagine ? String(q.immagine).trim() : '',
+    risposta: String(q.risposta || '').trim(), info: String(q.info || '').trim(), fonte: String(q.fonte || '').trim()
+  })).filter((q) => q.domanda && q.risposta);
+}
+let caricamento = null;
+function caricaDomande() {
+  if (caricamento) return caricamento;
+  caricamento = fetch('domande.json', { cache: 'no-cache' })
+    .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then((d) => { MAZZO = normalizza(d); IMPOST_JSON = (d && d.impostazioni) || {}; if (!MAZZO.length) throw new Error('vuoto'); })
+    .catch(() => { MAZZO = normalizza(DEMO); IMPOST_JSON = {}; MAZZO_DEMO = true; });
+  return caricamento;
+}
+
+/* =====================================================================
+   ===================  SCHERMO TV (motore del gioco)  =================
+   La TV è l'unica che scrive lo "stato": i telefoni mandano comandi e
+   prenotazioni, la TV decide.
+   Dati in Firebase: stanze/CODICE/{info,cfg,stato,motore,segreto,
+   giocatori,master,punti,premute,comandi}
+   ===================================================================== */
+const TV = { codice: null, cfg: null, G: null, giocatori: {}, master: null, punti: {}, premute: {}, fatti: new Set(), ordine: [], unsub: [], t1: null, tw: null, qrCodice: null };
+let OPZ = null;
+const R = (p) => 'stanze/' + TV.codice + (p ? '/' + p : '');
+const SCELTE = {
+  punti: { t: 'Punti per risposta giusta', v: [1, 2, 3], l: (x) => '+' + x },
+  penalita: { t: 'Risposta sbagliata', v: [0, 1], l: (x) => (x ? '−' + x : '0') },
+  secondi: { t: 'Tempo per prenotarsi', s: 'Solo senza conduttore: poi si passa oltre', v: [10, 20, 30, 0], l: (x) => (x ? x + ' s' : '∞') },
+  quante: { t: 'Domande per partita', v: [5, 10, 20, 0], l: (x) => (x ? String(x) : 'Tutte') }
+};
+
+const stage = $('#stage');
+function fit() {
+  if (!document.body.classList.contains('tv')) return;
+  const vw = Math.round(window.innerWidth), vh = Math.round(window.innerHeight);
+  if (!vw || !vh) return;
+  const portrait = vh > vw * 1.05, W = portrait ? 720 : 1280, minH = portrait ? 1000 : 700;
+  let s = vw / W, H = vh / s;
+  if (H < minH) { H = minH; s = vh / H; }
+  stage.style.width = W + 'px'; stage.style.height = Math.round(H) + 'px';
+  stage.style.transform = 'translate(' + (vw - W * s) / 2 + 'px,' + (vh - H * s) / 2 + 'px) scale(' + s + ')';
+  document.body.classList.toggle('portrait', portrait);
+  const k = portrait ? Math.max(0.82, Math.min(1.25, H / 1180)) : Math.max(0.84, Math.min(1.25, H / 800));
+  document.documentElement.style.setProperty('--k', k.toFixed(3));
+  adattaTesto();
+}
+let fitT = null;
+function scheduleFit() { clearTimeout(fitT); fitT = setTimeout(fit, 120); }
+window.addEventListener('resize', scheduleFit);
+window.addEventListener('orientationchange', scheduleFit);
+
+/* schermo intero */
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+function schermoIntero() {
+  try {
+    if (fsEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    const el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!req) { toast('Schermo intero non disponibile: usa il menu del browser'); return; }
+    const p = req.call(el, { navigationUI: 'hide' });
+    if (p && p.catch) p.catch(() => toast('Schermo intero non disponibile: usa il menu del browser'));
+  } catch (e) { toast('Schermo intero non disponibile: usa il menu del browser'); }
+}
+document.addEventListener('fullscreenchange', scheduleFit);
+document.addEventListener('webkitfullscreenchange', scheduleFit);
+document.addEventListener('click', (e) => { if (e.target.closest('[data-fs]')) schermoIntero(); });
+
+/* riscrive un elemento solo se il contenuto è cambiato (così le animazioni non ripartono) */
+function metti(el, html, extra) {
+  if (el._html === html) return;
+  el._html = html;
+  el.innerHTML = html + (extra || '');
+}
+function show(name) { $$('.screen').forEach((s) => s.classList.toggle('on', s.id === 'scr-' + name)); }
+
+/* ---------- impostazioni ---------- */
+function avviaTV() {
+  document.body.classList.add('tv');
+  stage.hidden = false;
+  fit();
+  show('setup');
+  const s = leggi(LOC, LS_TV, null);
+  if (s && s.codice) { const b = $('#btnRiprendi'); b.hidden = false; b.textContent = 'Riprendi ' + s.codice; }
+  caricaDomande().then(() => {
+    const j = IMPOST_JSON;
+    const def = { modo: 'A', punti: Number(j.puntiGiusta) || 1, penalita: Math.abs(Number(j.penalitaSbagliata) || 0), secondi: j.secondiPrenotazione != null ? Number(j.secondiPrenotazione) : 20, quante: Number(j.numeroDomande) || 10 };
+    OPZ = Object.assign(def, leggi(LOC, LS_OPZ, {}));
+    SUONI = j.suoni !== false;
+    disegnaImpostazioni();
+    $('#deckInfo').textContent = MAZZO_DEMO ? 'File domande non trovato: uso ' + MAZZO.length + ' domande di prova' : MAZZO.length + ' domande caricate';
+  });
+}
+function disegnaImpostazioni() {
+  $$('.mode').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modo === OPZ.modo)));
+  $('#optBox').innerHTML = Object.keys(SCELTE).map((k) => {
+    const c = SCELTE[k], dis = k === 'secondi' && OPZ.modo === 'A';
+    return '<div class="opt' + (dis ? ' dis' : '') + '"><span>' + esc(c.t) + (c.s ? '<small>' + esc(c.s) + '</small>' : '') + '</span><div class="seg" role="group" aria-label="' + esc(c.t) + '">' +
+      c.v.map((v) => '<button type="button" data-opt="' + k + '" data-v="' + v + '" aria-pressed="' + (OPZ[k] === v) + '"' + (dis ? ' disabled' : '') + '>' + esc(c.l(v)) + '</button>').join('') + '</div></div>';
+  }).join('');
+}
+$$('.mode').forEach((b) => b.addEventListener('click', () => { OPZ.modo = b.dataset.modo; scrivi(LOC, LS_OPZ, OPZ); disegnaImpostazioni(); }));
+$('#optBox').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-opt]'); if (!b || b.disabled) return;
+  OPZ[b.dataset.opt] = Number(b.dataset.v); scrivi(LOC, LS_OPZ, OPZ); disegnaImpostazioni();
+});
+$('#btnCrea').addEventListener('click', creaStanza);
+$('#btnRiprendi').addEventListener('click', () => { const s = leggi(LOC, LS_TV, null); if (s && s.codice) riprendiStanza(s.codice); });
+
+function preparaOrdine() {
+  const usc = leggi(LOC, LS_USC, {});
+  const arr = mescola(MAZZO.slice()).sort((a, b) => (usc[a.id] || 0) - (usc[b.id] || 0));
+  const n = OPZ.quante > 0 ? Math.min(OPZ.quante, arr.length) : arr.length;
+  return arr.slice(0, n).map((q) => q.id);
+}
+function segnaUscita(id) { const usc = leggi(LOC, LS_USC, {}); usc[id] = (usc[id] || 0) + 1; scrivi(LOC, LS_USC, usc); }
+function nuovoCodice() { const L = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; let s = ''; for (let i = 0; i < 4; i++) s += L[Math.floor(Math.random() * L.length)]; return s; }
+
+async function creaStanza() {
+  audio();
+  const b = $('#btnCrea'); b.disabled = true;
+  try {
+    await caricaDomande();
+    await rete();
+    let code = nuovoCodice();
+    for (let i = 0; i < 6 && (await NET.get('stanze/' + code + '/info')); i++) code = nuovoCodice();
+    TV.codice = code;
+    TV.cfg = { modo: OPZ.modo, punti: OPZ.punti, penalita: OPZ.penalita, secondi: OPZ.secondi };
+    TV.ordine = preparaOrdine();
+    TV.G = Object.assign(statoBase(), { fase: 'lobby', n: 0, tot: TV.ordine.length, giro: 0, q: null, ver: 1 });
+    TV.punti = {};
+    await NET.set('stanze/' + code, { info: { creata: NET.now(), modo: OPZ.modo, titolo: IMPOST_JSON.titoloEvento || '' }, cfg: TV.cfg, motore: { ordine: TV.ordine }, stato: TV.G });
+    ascoltaTV();
+  } catch (e) { toast(erroreRete(e)); NET = null; }
+  b.disabled = false;
+}
+async function riprendiStanza(code) {
+  audio();
+  try {
+    await caricaDomande();
+    await rete();
+    const room = await NET.get('stanze/' + code);
+    if (!room || !room.stato || !room.cfg) { toast('La stanza ' + code + ' non esiste più'); togli(LOC, LS_TV); $('#btnRiprendi').hidden = true; return; }
+    TV.codice = code; TV.cfg = room.cfg; TV.G = room.stato;
+    TV.ordine = (room.motore && room.motore.ordine) || [];
+    TV.punti = room.punti || {};
+    OPZ.modo = TV.cfg.modo;
+    ascoltaTV();
+  } catch (e) { toast(erroreRete(e)); NET = null; }
+}
+function ascoltaTV() {
+  TV.unsub.forEach((f) => { try { f(); } catch (e) { /* ok */ } });
+  TV.unsub = []; TV.fatti = new Set(); TV.qrCodice = null;
+  const L = (p, cb) => TV.unsub.push(NET.listen(R(p), cb));
+  L('giocatori', (v) => { TV.giocatori = v || {}; renderTV(); });
+  L('master', (v) => { TV.master = v || null; renderTV(); });
+  L('punti', (v) => { TV.punti = v || {}; renderTV(); });
+  L('premute', (v) => { TV.premute = v || {}; controllaPremute(); });
+  L('comandi', (v) => gestisciComandi(v || {}));
+  scrivi(LOC, LS_TV, { codice: TV.codice });
+  tieniAcceso();
+  programmaTimer();
+  renderTV();
+}
+function lasciaStanza() {
+  TV.unsub.forEach((f) => { try { f(); } catch (e) { /* ok */ } });
+  TV.unsub = []; clearTimeout(TV.t1); clearTimeout(TV.tw); TV.tw = null;
+  TV.codice = null; TV.G = null; TV.giocatori = {}; TV.master = null; TV.punti = {};
+  togli(LOC, LS_TV); $('#btnRiprendi').hidden = true; $('#tvMenu').hidden = true;
+  disegnaImpostazioni(); show('setup');
+}
+
+/* ---------- stato e fasi ---------- */
+function statoBase() { return { chi: null, giudice: null, esclusi: null, errore: null, rivela: false, risposta: null, info: null, esito: null, apertoAt: null, apreAt: null, scadeAt: null, autoAt: null }; }
+function setStato(patch) {
+  const prima = TV.G.fase, giroPrima = TV.G.giro;
+  TV.G = Object.assign({}, TV.G, patch, { ver: (TV.G.ver || 0) + 1 });
+  NET.set(R('stato'), pulisci(TV.G));
+  if (TV.G.fase !== prima || TV.G.giro !== giroPrima) { clearTimeout(TV.tw); TV.tw = null; }
+  programmaTimer();
+  renderTV();
+}
+function programmaTimer() {
+  clearTimeout(TV.t1); TV.t1 = null;
+  const G = TV.G; if (!G || !NET) return;
+  const now = NET.now();
+  if (G.fase === 'domanda') TV.t1 = setTimeout(apri, Math.max(0, (G.apreAt || now) - now));
+  else if (G.fase === 'aperto' && G.scadeAt) TV.t1 = setTimeout(nessuno, Math.max(0, G.scadeAt - now));
+  else if (G.fase === 'esito' && G.autoAt) TV.t1 = setTimeout(prossimaDomanda, Math.max(0, G.autoAt - now));
+  if (G.fase === 'aperto') controllaPremute();
+}
+const domandaN = (n) => { const id = TV.ordine[n - 1]; return MAZZO.find((q) => q.id === id) || MAZZO[(n - 1) % MAZZO.length]; };
+const pubblica = (q) => ({ id: q.id, categoria: q.categoria, difficolta: q.difficolta, domanda: q.domanda, immagine: q.immagine || null, fonte: q.fonte || null });
+const soluzione = () => { const q = domandaN(TV.G.n); return { risposta: q.risposta, info: q.info || null }; };
+const ids = () => Object.keys(TV.giocatori).sort((a, b) => (TV.giocatori[a].entrato || 0) - (TV.giocatori[b].entrato || 0));
+const collegati = () => ids().filter((id) => TV.giocatori[id].online !== false);
+const nomeDi = (id) => (TV.giocatori[id] && TV.giocatori[id].nome) || '?';
+const coloreDi = (id) => (TV.giocatori[id] && TV.giocatori[id].colore) || '#FFC94A';
+const minimo = () => (TV.cfg.modo === 'B' ? 2 : 1);
+function precarica(n) { const q = TV.G && n <= TV.G.tot ? domandaN(n) : null; if (q && q.immagine) { const i = new Image(); i.src = q.immagine; } }
+
+function inizia() {
+  if (TV.G.fase !== 'lobby') return;
+  if (collegati().length < minimo()) { toast(TV.cfg.modo === 'B' ? 'Senza conduttore servono almeno 2 giocatori' : 'Serve almeno un giocatore'); return; }
+  audio();
+  prossimaDomanda();
+}
+function prossimaDomanda() {
+  const n = (TV.G.n || 0) + 1;
+  if (n > TV.G.tot) { fine(); return; }
+  const q = domandaN(n);
+  segnaUscita(q.id);
+  NET.remove(R('premute'));
+  NET.set(R('segreto'), { risposta: q.risposta, info: q.info || '' });
+  setStato(Object.assign(statoBase(), { fase: 'domanda', n, q: pubblica(q), apreAt: NET.now() + (q.immagine ? 2600 : 2000) }));
+  precarica(n + 1);
+}
+function apri() {
+  const G = TV.G;
+  if (G.fase !== 'domanda') return;
+  const now = NET.now(), sec = TV.cfg.modo === 'B' ? TV.cfg.secondi : 0;
+  setStato({ fase: 'aperto', giro: (G.giro || 0) + 1, apertoAt: now, chi: null, scadeAt: G.scadeAt || (sec > 0 ? now + sec * 1000 : null) });
+  SFX.apri();
+}
+function controllaPremute() {
+  const G = TV.G;
+  if (!G || G.fase !== 'aperto' || TV.tw) return;
+  const p = TV.premute[G.giro];
+  if (!p || !Object.keys(p).length) return;
+  TV.tw = setTimeout(decidi, FINESTRA_MS);
+}
+function decidi() {
+  TV.tw = null;
+  const G = TV.G; if (G.fase !== 'aperto') return;
+  const p = TV.premute[G.giro] || {}, fuori = G.esclusi || {};
+  let best = null;
+  Object.keys(p).forEach((id) => {
+    if (!TV.giocatori[id] || fuori[id]) return;
+    const t = Math.max(Number(p[id]) || 0, G.apertoAt || 0);
+    if (!best || t < best.t || (t === best.t && id < best.id)) best = { id, t };
+  });
+  if (!best) return;
+  setStato({ fase: 'prenotato', chi: best.id });
+  SFX.buzz();
+}
+function verifica() {   /* solo modalità B: la risposta si mostra e decide un altro giocatore */
+  const G = TV.G; if (TV.cfg.modo !== 'B' || G.fase !== 'prenotato') return;
+  const cand = collegati().filter((id) => id !== G.chi);
+  const giudice = cand.length ? cand[Math.floor(Math.random() * cand.length)] : null;
+  const s = soluzione();
+  setStato({ fase: 'verifica', giudice, rivela: true, risposta: s.risposta, info: s.info });
+  SFX.rivela();
+}
+function giudica(ok) {
+  const G = TV.G, modo = TV.cfg.modo;
+  if (!G.chi || G.fase !== (modo === 'A' ? 'prenotato' : 'verifica')) return;
+  const s = soluzione(), auto = modo === 'B' ? NET.now() + AUTO_MS : null;
+  if (ok) {
+    aggiungiPunti(G.chi, TV.cfg.punti);
+    setStato({ fase: 'esito', esito: 'giusta', rivela: true, risposta: s.risposta, info: s.info, autoAt: auto });
+    SFX.giusta(); return;
+  }
+  if (TV.cfg.penalita) aggiungiPunti(G.chi, -TV.cfg.penalita);
+  SFX.sbagliata();
+  if (modo === 'A') {
+    const esclusi = Object.assign({}, G.esclusi || {}, { [G.chi]: true });
+    if (collegati().some((id) => !esclusi[id])) {   // c'è ancora qualcuno: il buzzer si riapre
+      setStato({ fase: 'domanda', esclusi, errore: G.chi, chi: null, apreAt: NET.now() + 1800 });
+      return;
+    }
+    setStato({ fase: 'esito', esito: 'sbagliata', esclusi, rivela: true, risposta: s.risposta, info: s.info });
+    return;
+  }
+  setStato({ fase: 'esito', esito: 'sbagliata', rivela: true, risposta: s.risposta, info: s.info, autoAt: auto });
+}
+function nessuno() {
+  const G = TV.G;
+  if (!['domanda', 'aperto', 'prenotato', 'verifica'].includes(G.fase)) return;
+  const s = soluzione();
+  setStato({ fase: 'esito', esito: 'nessuno', chi: null, giudice: null, rivela: true, risposta: s.risposta, info: s.info, autoAt: TV.cfg.modo === 'B' ? NET.now() + AUTO_MS : null });
+  SFX.rivela();
+}
+function fine() {
+  setStato(Object.assign(statoBase(), { fase: 'fine' }));
+  NET.remove(R('segreto')); NET.remove(R('premute'));
+  SFX.fine();
+}
+function nuovaPartita() {
+  if (TV.G.fase !== 'fine') return;
+  OPZ.modo = TV.cfg.modo;
+  TV.ordine = preparaOrdine();
+  TV.punti = {};
+  NET.remove(R('punti'));
+  NET.set(R('motore'), { ordine: TV.ordine });
+  setStato(Object.assign(statoBase(), { fase: 'lobby', n: 0, tot: TV.ordine.length, q: null }));
+}
+async function chiudiStanza() {
+  if (!confirm('Chiudere la stanza ' + TV.codice + '? I telefoni verranno scollegati.')) return;
+  const code = TV.codice;
+  lasciaStanza();
+  try { await NET.remove('stanze/' + code); } catch (e) { /* ok */ }
+}
+function aggiungiPunti(id, d) {
+  const v = (Number(TV.punti[id]) || 0) + d;
+  TV.punti = Object.assign({}, TV.punti, { [id]: v });
+  NET.set(R('punti/' + id), v);
+}
+
+/* ---------- comandi dai telefoni ---------- */
+function gestisciComandi(tutti) {
+  Object.keys(tutti).sort().forEach((k) => {
+    if (TV.fatti.has(k)) return;
+    TV.fatti.add(k);
+    NET.remove(R('comandi/' + k));
+    try { esegui(tutti[k] || {}); } catch (e) { console.error(e); }
+  });
+}
+function esegui(c) {
+  const G = TV.G; if (!G) return;
+  if (c.n != null && c.n !== G.n) return;            // comando vecchio
+  const master = TV.cfg.modo === 'A' && TV.master && c.da === TV.master.id;
+  switch (c.tipo) {
+    case 'inizia': if (master) inizia(); break;
+    case 'avanti': if (c.da === G.chi) verifica(); break;
+    case 'giudizio':
+      if (TV.cfg.modo === 'A' ? master : c.da === G.giudice) giudica(c.valore === 'giusta');
+      break;
+    case 'rivela': if (master) nessuno(); break;
+    case 'prossima': if (master && G.fase === 'esito') prossimaDomanda(); break;
+    case 'termina': if (master && G.fase !== 'lobby' && G.fase !== 'fine') fine(); break;
+    case 'nuova': if (master) nuovaPartita(); break;
+  }
+}
+
+/* ---------- pulsanti della TV ---------- */
+stage.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-tv]'); if (!b) return;
+  const a = b.dataset.tv;
+  if (a === 'menu') { $('#tvMenu').hidden = false; return; }
+  if (a.startsWith('m-')) $('#tvMenu').hidden = true;
+  if (!TV.G && a !== 'm-chiudimenu') return;
+  if (a === 'chiudi') chiudiStanza();
+  else if (a === 'inizia') inizia();
+  else if (a === 'prova') window.open(link({ s: TV.codice }), '_blank');
+  else if (a === 'avanti') verifica();
+  else if (a === 'giusta') giudica(true);
+  else if (a === 'sbagliata') giudica(false);
+  else if (a === 'rivela' || a === 'm-salta') nessuno();
+  else if (a === 'prossima') { if (TV.G.fase === 'esito') prossimaDomanda(); }
+  else if (a === 'm-termina') { if (TV.G.fase !== 'lobby' && TV.G.fase !== 'fine' && confirm('Terminare la partita e mostrare la classifica?')) fine(); }
+  else if (a === 'nuova') nuovaPartita();
+  else if (a === 'togli') {
+    const id = b.dataset.id;
+    if (TV.G.fase === 'lobby' && confirm('Togliere ' + nomeDi(id) + ' dalla partita?')) { NET.remove(R('giocatori/' + id)); NET.remove(R('punti/' + id)); }
+  }
+});
+document.addEventListener('keydown', (e) => {
+  if (!document.body.classList.contains('tv') || e.target.tagName === 'INPUT') return;
+  if (e.key === 'f' || e.key === 'F') schermoIntero();
+  if (e.key === 'Escape') $('#tvMenu').hidden = true;
+});
+
+/* ---------- disegno della TV ---------- */
+function renderTV() {
+  const G = TV.G;
+  if (!G) { show('setup'); return; }
+  if (G.fase === 'lobby') { show('lobby'); renderLobby(); }
+  else if (G.fase === 'fine') { show('fine'); renderFine(); }
+  else { show('gioco'); renderGioco(); }
+}
+function renderLobby() {
+  const code = TV.codice, url = link({ s: code });
+  $('#lCode').textContent = code;
+  $('#lUrl').textContent = BASE.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  if (TV.qrCodice !== code) { $('#lQr').innerHTML = QR.svg(url); TV.qrCodice = code; }
+  $('#lModo').textContent = TV.cfg.modo === 'A' ? 'A · Con il conduttore' : 'B · Senza conduttore';
+  const tutti = ids();
+  $('#lCount').textContent = tutti.length ? '(' + tutti.length + ')' : '';
+  $('#lList').innerHTML = tutti.length ? tutti.map((id) => {
+    const g = TV.giocatori[id];
+    return '<li class="' + (g.online === false ? 'off' : '') + '"><button type="button" data-tv="togli" data-id="' + esc(id) + '" style="--pc:' + esc(g.colore) + '" aria-label="' + esc(g.nome) + (g.online === false ? ' (scollegato)' : '') + ': tocca per toglierlo">' + esc(g.nome) + '</button></li>';
+  }).join('') : '<li class="empty">Nessuno ancora: entrate dal telefono!</li>';
+  const m = TV.master;
+  $('#lMaster').hidden = TV.cfg.modo !== 'A';
+  $('#lMaster').innerHTML = m && m.online !== false
+    ? 'Conduttore: <b>' + esc(m.nome) + '</b> ✓'
+    : 'Conduttore: nessuno. Entra dal telefono con «Sono il conduttore» (oppure guida dai pulsanti della TV).';
+  const n = collegati().length, ok = n >= minimo();
+  $('#btnInizia').disabled = !ok;
+  $('#lHint').textContent = ok ? '' : (TV.cfg.modo === 'B' ? 'Servono almeno 2 giocatori' : 'Aspetto i giocatori…');
+  $('#btnProva').hidden = !NET || !NET.locale;
+}
+function classifica() {
+  return ids().map((id) => ({ id, nome: nomeDi(id), colore: coloreDi(id), punti: Number(TV.punti[id]) || 0, on: TV.giocatori[id].online !== false }))
+    .sort((a, b) => b.punti - a.punti || (TV.giocatori[a.id].entrato || 0) - (TV.giocatori[b.id].entrato || 0));
+}
+let imgSrc = '';
+function renderGioco() {
+  const G = TV.G, q = G.q || {}, modo = TV.cfg.modo;
+  $('#gNum').innerHTML = 'Domanda <b>' + G.n + '/' + G.tot + '</b>';
+  $('#gCat').textContent = q.categoria || 'Quiz';
+  $('#gCat').hidden = !q.categoria;
+  $('#gRoom').innerHTML = 'Stanza <b>' + esc(TV.codice) + '</b>';
+  const box = $('#gImgBox'), img = $('#gImg');
+  box.hidden = !q.immagine;
+  if (q.immagine && imgSrc !== q.immagine) { img.src = q.immagine; imgSrc = q.immagine; }
+  img.alt = q.immagine ? 'Immagine della domanda' : '';
+  $('#gTxt').textContent = q.domanda || '';
+  $('#gFonte').textContent = q.fonte ? 'Immagine: ' + q.fonte : '';
+  $('#gFonte').hidden = !q.fonte;
+  const ans = $('#gAns');
+  ans.hidden = !G.rivela;
+  if (G.rivela) metti(ans, '<b>' + esc(G.risposta) + '</b>' + (G.info ? '<small>' + esc(G.info) + '</small>' : ''));
+  adattaTesto();
+
+  const fuori = G.esclusi || {};
+  $('#gScore').innerHTML = classifica().map((p) => {
+    const cls = [p.id === G.chi ? 'on' : '', fuori[p.id] ? 'x' : '', p.on ? '' : 'off'].join(' ').trim();
+    return '<li class="' + cls + '" style="--pc:' + esc(p.colore) + '"><span class="dot"></span><span class="nm">' + esc(p.nome) + '</span><b>' + p.punti + '</b></li>';
+  }).join('');
+
+  const now = NET.now();
+  const bar = (fino, durata) => {
+    if (!fino || !durata) return '';
+    const resto = Math.max(0, fino - now);
+    return '<div class="bar" style="animation-duration:' + durata + 'ms;animation-delay:-' + Math.max(0, durata - resto) + 'ms"></div>';
+  };
+  const nome = (id) => '<span style="--pc:' + esc(coloreDi(id)) + '">' + esc(nomeDi(id)) + '</span>';
+  const btn = (a, t, cls) => '<button type="button" class="btn ' + (cls || 'ghost small') + '" data-tv="' + a + '">' + t + '</button>';
+  const ultima = G.n >= G.tot;
+  let cls = '', big = '', sub = '', act = '', extra = '';
+  switch (G.fase) {
+    case 'domanda':
+      if (G.errore) { cls = 'st-ko'; big = esc(nomeDi(G.errore)) + ' ha sbagliato'; sub = 'Il buzzer si riapre per gli altri…'; }
+      else { big = 'Preparatevi…'; sub = 'Leggete la domanda: il buzzer si apre tra un attimo'; }
+      break;
+    case 'aperto':
+      cls = 'st-go'; big = 'Prenotatevi!'; sub = 'Premete il pulsante sul telefono';
+      if (G.scadeAt) extra = bar(G.scadeAt, TV.cfg.secondi * 1000);
+      act = btn('rivela', 'Nessuno: mostra risposta');
+      break;
+    case 'prenotato':
+      cls = 'st-who'; big = '🔔 ' + esc(nomeDi(G.chi));
+      if (modo === 'B') { sub = 'Dì la risposta ad alta voce, poi premi AVANTI sul telefono'; act = btn('avanti', 'Avanti'); }
+      else { sub = 'Risponde! Il conduttore decide se è giusta'; act = btn('giusta', '✔ Giusta') + btn('sbagliata', '✘ Sbagliata'); }
+      break;
+    case 'verifica':
+      big = 'Ha risposto ' + nome(G.chi);
+      sub = G.giudice ? 'Decide ' + esc(nomeDi(G.giudice)) + ' dal suo telefono: era giusta?' : 'Era giusta? Decidete qui';
+      act = btn('giusta', '✔ Giusta', G.giudice ? 'ghost small' : 'green') + btn('sbagliata', '✘ Sbagliata', G.giudice ? 'ghost small' : 'red');
+      break;
+    case 'esito':
+      if (G.esito === 'giusta') { cls = 'st-ok'; big = '✔ ' + esc(nomeDi(G.chi)) + ' +' + TV.cfg.punti; sub = 'Risposta giusta!'; }
+      else if (G.esito === 'sbagliata') { cls = 'st-ko'; big = '✘ Risposta sbagliata'; sub = TV.cfg.penalita ? esc(nomeDi(G.chi)) + ' perde ' + TV.cfg.penalita + ' punto' : 'Nessun punto questa volta'; }
+      else { big = 'Nessuno ha indovinato'; sub = 'Ecco la risposta'; }
+      if (G.autoAt) { sub += ' · ' + (ultima ? 'classifica' : 'prossima domanda') + ' tra poco'; extra = bar(G.autoAt, AUTO_MS); }
+      else if (modo === 'A') sub += TV.master && TV.master.online !== false ? ' · il conduttore passa alla prossima' : '';
+      act = btn('prossima', ultima ? 'Classifica' : 'Prossima', modo === 'A' && !(TV.master && TV.master.online !== false) ? 'btn big' : 'ghost small');
+      break;
+  }
+  $('#gStatus').className = 'status ' + cls;
+  metti($('#gStatus'), '<div class="st-main"><div class="st-big">' + big + '</div>' + (sub ? '<div class="st-sub">' + sub + '</div>' : '') + '</div>' +
+    (act ? '<div class="st-act">' + act + '</div>' : ''), extra);
+  const who = $('#gStatus .st-big');
+  if (G.fase === 'prenotato') who.style.setProperty('--pc', coloreDi(G.chi));
+}
+function adattaTesto() {
+  const el = $('#gTxt'); if (!el || !el.textContent) return;
+  const n = el.textContent.length, img = !$('#gImgBox').hidden, ans = !$('#gAns').hidden;
+  const portrait = document.body.classList.contains('portrait');
+  let f = img ? (portrait ? 38 : 40) : (portrait ? 58 : 64);
+  if (n > 130) f *= 0.66; else if (n > 80) f *= 0.8;
+  if (ans && !img) f *= 0.85;
+  el.style.setProperty('--qf', Math.round(f * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--k')) || 1)) + 'px');
+}
+function renderFine() {
+  const c = classifica();
+  const top = c.length ? c[0].punti : 0, primi = c.filter((p) => p.punti === top);
+  $('#fKick').textContent = !c.length ? 'Partita finita' : primi.length > 1 ? 'Pari merito' : 'Vince';
+  $('#fChamp').textContent = primi.map((p) => p.nome).join(' e ');
+  $('#fChamp').style.color = primi.length === 1 ? primi[0].colore : '';
+  let pos = 0, prec = null;
+  $('#fRank').innerHTML = c.map((p, i) => {
+    if (p.punti !== prec) { pos = i + 1; prec = p.punti; }
+    return '<li style="--pc:' + esc(p.colore) + '"><span class="pos">' + pos + '°</span><span class="dot"></span><span class="nm">' + esc(p.nome) + '</span><b>' + p.punti + '</b></li>';
+  }).join('');
+}
+
+/* =====================================================================
+   ========================  TELEFONO  =================================
+   ===================================================================== */
+const PH = { codice: null, id: null, nome: '', ruolo: null, info: null, stato: null, giocatori: {}, punti: {}, master: null, segreto: null, inviato: null, attesaVer: null, unsub: [], visto: false };
+const R2 = (p) => 'stanze/' + PH.codice + (p ? '/' + p : '');
+const pBody = $('#pBody'), pTop = $('#pTop'), pFoot = $('#pFoot');
+
+function avviaTelefono() {
+  document.body.classList.add('ph');
+  $('#phone').hidden = false;
+  const code = (params.get('s') || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+  if (!code && !params.has('entra')) { vistaHome(); return; }
+  const io = leggi(ID_STORE, LS_IO, null);
+  if (code && io && io.codice === code && io.id) { rientra(io); return; }
+  vistaEntra(code, '');
+}
+function testata(destra) {
+  pTop._html = null; pTop.innerHTML = '<div class="logo">BUZZER <span>QUIZ</span></div><div class="sp"></div>' + (destra || '');
+}
+function vistaHome() {
+  pTop._html = null; pTop.innerHTML = ''; pFoot._html = null; pFoot.innerHTML = '';
+  pBody._html = null; pBody.innerHTML =
+    '<div class="hero"><div class="logo">BUZZER <span>QUIZ</span><b class="yr">' + ANNO + '</b></div></div>' +
+    '<p class="ptxt">Le domande sulla TV, il pulsante per prenotarsi sul telefono di ognuno.</p>' +
+    '<div class="stack">' +
+    '<a class="btn big wide" href="' + esc(link({ entra: '' })) + '">📱 Gioca col telefono</a>' +
+    '<a class="btn big ghost wide" href="' + esc(link({ tv: '' })) + '">📺 Schermo della partita</a>' +
+    '<a class="btn ghost small wide" href="../">Menu giochi</a></div>' +
+    (PROVA ? '<p class="prova">Modalità prova: Firebase non è configurato, i telefoni veri non si collegano. Apri lo schermo e i giocatori in schede diverse di questo browser.</p>' : '');
+}
+function vistaEntra(code, errore) {
+  const io = leggi(ID_STORE, LS_IO, null) || leggi(LOC, LS_IO, null);
+  testata('<a class="ibtn" href="../" data-home aria-label="Menu giochi"></a>');
+  $('[data-home]', pTop).appendChild($('#icoHome').content.cloneNode(true));
+  pFoot._html = null; pFoot.innerHTML = '';
+  pBody._html = null; pBody.innerHTML =
+    '<p class="pbig">Entra in gioco</p>' +
+    '<form class="stack" id="fEntra" novalidate>' +
+    '<div class="field"><label for="fCode">Codice della stanza</label><input id="fCode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="ABCD" value="' + esc(code || '') + '"></div>' +
+    '<div class="field"><label for="fNome">Il tuo nome</label><input id="fNome" maxlength="14" autocomplete="nickname" placeholder="Come ti chiami?" value="' + esc((io && io.nome) || '') + '"></div>' +
+    '<p class="err" id="fErr" role="alert">' + esc(errore || '') + '</p>' +
+    '<button type="submit" class="btn big green wide" id="fGioca">Entra a giocare</button>' +
+    '<button type="button" class="btn ghost small wide" id="fMaster">Sono il conduttore</button>' +
+    '</form>' +
+    (PROVA ? '<p class="prova">Modalità prova: questa scheda fa da telefono.</p>' : '');
+  const fc = $('#fCode');
+  fc.addEventListener('input', () => { fc.value = fc.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4); });
+  $('#fEntra').addEventListener('submit', (e) => { e.preventDefault(); entra('giocatore'); });
+  $('#fMaster').addEventListener('click', () => entra('master'));
+  (code ? $('#fNome') : fc).focus();
+}
+async function entra(ruolo) {
+  audio(); tono(1, 0.01, 'sine', 0.0001);   // sblocca l'audio su iPhone
+  const code = $('#fCode').value.trim().toUpperCase(), nome = $('#fNome').value.trim().replace(/\s+/g, ' ');
+  const err = (m) => { $('#fErr').textContent = m; };
+  if (code.length !== 4) { err('Il codice è di 4 lettere: lo trovi sulla TV.'); return; }
+  if (!nome) { err('Scrivi il tuo nome.'); $('#fNome').focus(); return; }
+  $$('#fEntra button').forEach((b) => { b.disabled = true; });
+  err('Mi collego…');
+  try {
+    await rete();
+    PH.codice = code;
+    const info = await NET.get(R2('info'));
+    if (!info) throw { mio: 'Non trovo la stanza ' + code + ': controlla il codice sulla TV.' };
+    const io = leggi(ID_STORE, LS_IO, null);
+    let id = io && io.codice === code && io.ruolo === ruolo ? io.id : null;
+    if (ruolo === 'master') {
+      if (info.modo !== 'A') throw { mio: 'In questa partita non c\'è il conduttore: entra a giocare.' };
+      const m = await NET.get(R2('master'));
+      if (m && m.id !== id && m.online !== false && !confirm('C\'è già un conduttore (' + m.nome + '). Vuoi prendere tu il controllo?')) throw { mio: '' };
+      id = id || nuovoId();
+      await NET.set(R2('master'), { id, nome, online: true });
+    } else {
+      const gs = (await NET.get(R2('giocatori'))) || {};
+      const stesso = Object.keys(gs).find((k) => String(gs[k].nome).toLowerCase() === nome.toLowerCase());
+      if (stesso && stesso !== id) {
+        if (gs[stesso].online !== false) throw { mio: 'Il nome «' + nome + '» è già in gioco: scegline un altro.' };
+        id = stesso;   // stesso nome, scollegato: riprende il suo posto e i suoi punti
+      }
+      if (id && !gs[id]) id = null;
+      if (!id) {
+        id = nuovoId();
+        const usati = Object.keys(gs).map((k) => gs[k].colore);
+        const colore = COLORI.find((c) => !usati.includes(c)) || COLORI[Object.keys(gs).length % COLORI.length];
+        await NET.set(R2('giocatori/' + id), { nome, colore, online: true, entrato: NET.now() });
+      } else await NET.update(R2('giocatori/' + id), { nome, online: true });
+    }
+    collegaTelefono({ codice: code, id, nome, ruolo });
+  } catch (e) {
+    $$('#fEntra button').forEach((b) => { b.disabled = false; });
+    err(e && e.mio != null ? e.mio : erroreRete(e));
+    if (!(e && e.mio != null)) NET = null;
+  }
+}
+async function rientra(io) {
+  testata(''); pFoot._html = null; pFoot.innerHTML = '';
+  pBody._html = null; pBody.innerHTML = '<p class="pbig">Bentornato!</p><p class="ptxt">Mi ricollego alla stanza ' + esc(io.codice) + '…</p>';
+  try {
+    await rete();
+    PH.codice = io.codice;
+    const info = await NET.get(R2('info'));
+    if (!info) { togli(ID_STORE, LS_IO); vistaEntra('', 'La stanza ' + io.codice + ' non esiste più.'); return; }
+    if (io.ruolo === 'master') {
+      const m = await NET.get(R2('master'));
+      if (m && m.id !== io.id && m.online !== false) { vistaEntra(io.codice, 'Ora il conduttore è ' + m.nome + '.'); return; }
+      await NET.set(R2('master'), { id: io.id, nome: io.nome, online: true });
+    } else {
+      const g = await NET.get(R2('giocatori/' + io.id));
+      if (!g) { vistaEntra(io.codice, ''); return; }
+      await NET.update(R2('giocatori/' + io.id), { online: true });
+    }
+    collegaTelefono(io);
+  } catch (e) { vistaEntra(io.codice, erroreRete(e)); NET = null; }
+}
+function collegaTelefono(io) {
+  Object.assign(PH, { codice: io.codice, id: io.id, nome: io.nome, ruolo: io.ruolo, visto: false, inviato: null, attesaVer: null });
+  scrivi(ID_STORE, LS_IO, io);
+  if (ID_STORE !== LOC) scrivi(LOC, LS_IO, { nome: io.nome });   // ricorda il nome per la prossima volta
+  try { history.replaceState(null, '', link({ s: io.codice })); } catch (e) { /* ok */ }
+  NET.presenza(io.ruolo === 'master' ? R2('master') : R2('giocatori/' + io.id), { online: true }, { online: false });
+  PH.unsub.forEach((f) => { try { f(); } catch (e) { /* ok */ } });
+  PH.unsub = [];
+  const L = (p, cb) => PH.unsub.push(NET.listen(R2(p), cb));
+  L('info', (v) => { PH.info = v; if (!v) { stanzaChiusa(); return; } renderPH(); });
+  L('stato', (v) => { const prima = PH.stato; PH.stato = v; effetti(prima, v); renderPH(); });
+  L('giocatori', (v) => {
+    PH.giocatori = v || {};
+    if (PH.ruolo === 'giocatore') {
+      if (PH.giocatori[PH.id]) PH.visto = true;
+      else if (PH.visto) {   // sparito: tolto dalla TV oppure stanza chiusa?
+        PH.visto = false;
+        NET.get(R2('info')).then((i) => { if (i) tolto(); else stanzaChiusa(); }).catch(() => tolto());
+        return;
+      }
+    }
+    renderPH();
+  });
+  L('punti', (v) => { PH.punti = v || {}; renderPH(); });
+  L('master', (v) => {
+    PH.master = v || null;
+    if (PH.ruolo === 'master' && v && v.id !== PH.id) { smetti(); vistaEntra(PH.codice, 'Il controllo è passato a ' + v.nome + '.'); return; }
+    renderPH();
+  });
+  if (io.ruolo === 'master') L('segreto', (v) => { PH.segreto = v || null; renderPH(); });
+  tieniAcceso();
+  renderPH();
+}
+function smetti() { PH.unsub.forEach((f) => { try { f(); } catch (e) { /* ok */ } }); PH.unsub = []; }
+function stanzaChiusa() {
+  smetti(); togli(ID_STORE, LS_IO);
+  testata(''); pFoot._html = null; pFoot.innerHTML = '';
+  pBody._html = null; pBody.innerHTML = '<p class="pbig">Stanza chiusa</p><p class="ptxt">La partita è finita. Grazie per aver giocato!</p>' +
+    '<div class="stack"><a class="btn big wide" href="' + esc(link({ entra: '' })) + '">Entra in un\'altra stanza</a><a class="btn ghost small wide" href="../">Menu giochi</a></div>';
+}
+function tolto() {
+  smetti(); togli(ID_STORE, LS_IO);
+  vistaEntra(PH.codice, 'Sei stato tolto dalla partita: puoi rientrare.');
+}
+function effetti(prima, G) {
+  if (!G) return;
+  const p = prima || {}, io = PH.id, gioco = PH.ruolo === 'giocatore';
+  if (gioco && G.fase === 'aperto' && p.giro !== G.giro && !(G.esclusi && G.esclusi[io])) { SFX.apri(); vibra(60); }
+  if (G.fase === 'prenotato' && p.fase !== 'prenotato') {
+    if (G.chi === io) { SFX.mio(); vibra([90, 60, 240]); }
+    else if (PH.ruolo === 'master') { SFX.buzz(); vibra(150); }
+  }
+  if (G.fase === 'verifica' && p.fase !== 'verifica' && G.giudice === io) { SFX.rivela(); vibra([60, 40, 60]); }
+  if (G.fase === 'esito' && p.fase !== 'esito' && gioco && G.chi === io) { if (G.esito === 'giusta') SFX.giusta(); else SFX.sbagliata(); }
+  if (G.fase === 'fine' && p.fase !== 'fine') SFX.fine();
+}
+
+/* ---------- azioni del telefono ---------- */
+function invia(tipo, extra) {
+  const G = PH.stato || {};
+  PH.attesaVer = G.ver;
+  NET.set(R2('comandi/' + chiaveComando()), Object.assign({ da: PH.id, tipo, n: G.n || 0 }, extra || {}));
+  renderPH();
+}
+function prenota() {
+  const G = PH.stato;
+  if (!G || G.fase !== 'aperto' || (G.esclusi && G.esclusi[PH.id]) || PH.inviato === G.giro) return;
+  const t = NET.now();
+  PH.inviato = G.giro;
+  NET.set(R2('premute/' + G.giro + '/' + PH.id), t);
+  vibra(35);
+  renderPH();
+}
+pBody.addEventListener('pointerdown', (e) => {
+  const b = e.target.closest('[data-act="prenota"]');
+  if (b) { e.preventDefault(); prenota(); }
+});
+pBody.addEventListener('keydown', (e) => {
+  const b = e.target.closest('[data-act="prenota"]');
+  if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); prenota(); }
+});
+pBody.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+  const a = b.dataset.act;
+  if (a === 'prenota') return;
+  if (a === 'termina' && !confirm('Terminare la partita e mostrare la classifica?')) return;
+  if (a === 'giusta' || a === 'sbagliata') invia('giudizio', { valore: a });
+  else invia(a);
+});
+
+/* ---------- disegno del telefono ---------- */
+function rankPH() {
+  const g = PH.giocatori;
+  return Object.keys(g).map((id) => ({ id, nome: g[id].nome, colore: g[id].colore, on: g[id].online !== false, punti: Number(PH.punti[id]) || 0, entrato: g[id].entrato || 0 }))
+    .sort((a, b) => b.punti - a.punti || a.entrato - b.entrato);
+}
+const nomePH = (id) => (PH.giocatori[id] && PH.giocatori[id].nome) || '?';
+const colPH = (id) => (PH.giocatori[id] && PH.giocatori[id].colore) || '#FFC94A';
+const chiPH = (id) => '<b class="who" style="--pc:' + esc(colPH(id)) + '">' + esc(nomePH(id)) + '</b>';
+function miniClassifica(max) {
+  const r = rankPH().slice(0, max || 99);
+  return '<ul class="mini">' + r.map((p, i) => '<li class="' + (p.id === PH.id ? 'me ' : '') + (p.on ? '' : 'off') + '" style="--pc:' + esc(p.colore) + '"><span class="dot"></span><span class="nm">' + (i + 1) + '. ' + esc(p.nome) + '</span><b>' + p.punti + '</b></li>').join('') + '</ul>';
+}
+function renderPH() {
+  if (!PH.codice || !PH.info) return;
+  const G = PH.stato || { fase: 'lobby' };
+  const master = PH.ruolo === 'master';
+  const col = master ? '#FFC94A' : colPH(PH.id);
+  const top = '<div class="logo">BUZZER <span>QUIZ</span></div><div class="sp"></div><span class="chip" style="border-color:' + esc(col) + '"><b>' + esc(PH.codice) + '</b> · ' + esc(PH.nome) + '</span>';
+  metti(pTop, top);
+  if (master) { metti(pFoot, 'Sei il conduttore'); metti(pBody, vistaMaster(G)); return; }
+  const mie = Number(PH.punti[PH.id]) || 0;
+  metti(pFoot, G.fase === 'lobby' ? '' : 'I tuoi punti <b>' + mie + '</b>');
+  metti(pBody, vistaGiocatore(G));
+}
+function vistaGiocatore(G) {
+  const io = PH.id, modo = (PH.info && PH.info.modo) || 'A';
+  const fuori = !!(G.esclusi && G.esclusi[io]);
+  const attesa = PH.attesaVer != null && PH.attesaVer === G.ver;
+  const disco = (cls, txt) => '<div class="buzz ' + cls + '" style="--pc:' + esc(colPH(io)) + '" role="img" aria-label="' + esc(txt.replace(/<[^>]+>/g, ' ')) + '">' + txt + '</div>';
+  const risposta = () => G.rivela ? '<div class="ansbox"><small>La risposta</small><b>' + esc(G.risposta) + '</b>' + (G.info ? '<p>' + esc(G.info) + '</p>' : '') + '</div>' : '';
+  switch (G.fase) {
+    case 'lobby': {
+      const n = Object.keys(PH.giocatori).length;
+      return '<p class="pbig" style="color:' + esc(colPH(io)) + '">Ciao ' + esc(PH.nome) + '!</p><p class="ptxt">Sei dentro. Aspetta che la partita cominci e tieni gli occhi sulla TV.</p>' +
+        '<p class="psmall">' + n + (n === 1 ? ' giocatore collegato' : ' giocatori collegati') + (modo === 'A' ? ' · partita con conduttore' : ' · partita senza conduttore') + '</p>';
+    }
+    case 'domanda':
+      if (fuori) return disco('wait', 'Fuori') + '<p class="ptxt">Hai sbagliato questa domanda: aspetta la prossima.</p>';
+      return disco('wait', 'Aspetta…') + '<p class="ptxt">Leggi la domanda sulla TV: tra un attimo puoi prenotarti.</p>';
+    case 'aperto':
+      if (fuori) return disco('wait', 'Fuori') + '<p class="ptxt">Hai già sbagliato questa domanda.</p>';
+      if (PH.inviato === G.giro) return disco('sent', 'Inviata!') + '<p class="ptxt">Vediamo chi è stato il più veloce…</p>';
+      return '<button type="button" class="buzz go" data-act="prenota">Prenota!</button><p class="ptxt">Tocca appena sai la risposta</p>';
+    case 'prenotato':
+      if (G.chi === io) {
+        if (modo === 'B') return disco('me', 'Tocca<br>a te!') + '<p class="ptxt">Dì la risposta ad alta voce, poi premi Avanti: la risposta giusta comparirà sulla TV.</p>' +
+          '<button type="button" class="btn big green wide" data-act="avanti"' + (attesa ? ' disabled' : '') + '>' + (attesa ? 'Inviato…' : 'Avanti') + '</button>';
+        return disco('me', 'Tocca<br>a te!') + '<p class="ptxt">Dì la risposta ad alta voce: il conduttore decide se è giusta.</p>';
+      }
+      return '<p class="pbig">🔔</p><p class="ptxt">Ha prenotato ' + chiPH(G.chi) + '</p><p class="psmall">Ascolta la risposta…</p>';
+    case 'verifica':
+      if (G.giudice === io) return '<p class="pbig">Decidi tu!</p><p class="ptxt">' + chiPH(G.chi) + ' ha detto la risposta giusta?</p>' + risposta() +
+        '<div class="duo"><button type="button" class="btn green" data-act="giusta"' + (attesa ? ' disabled' : '') + '>✔ Giusta</button><button type="button" class="btn red" data-act="sbagliata"' + (attesa ? ' disabled' : '') + '>✘ Sbagliata</button></div>';
+      return '<p class="ptxt">Ha risposto ' + chiPH(G.chi) + '</p>' + risposta() + '<p class="psmall">' + (G.giudice ? 'Decide ' + esc(nomePH(G.giudice)) + '…' : 'Si decide sulla TV…') + '</p>';
+    case 'esito': {
+      let t;
+      if (G.esito === 'giusta') t = G.chi === io ? '<p class="pbig" style="color:var(--green-l)">Giusta!</p>' : '<p class="ptxt">✔ Ha indovinato ' + chiPH(G.chi) + '</p>';
+      else if (G.esito === 'sbagliata') t = G.chi === io ? '<p class="pbig" style="color:#FF8A8A">Sbagliata</p>' : '<p class="ptxt">✘ Risposta sbagliata</p>';
+      else t = '<p class="ptxt">Nessuno ha indovinato</p>';
+      return t + risposta() + '<p class="psmall">' + (G.n >= G.tot ? 'Arriva la classifica…' : 'Prossima domanda in arrivo…') + '</p>';
+    }
+    case 'fine': {
+      const r = rankPH(), i = r.findIndex((p) => p.id === io);
+      let pos = 1; for (let j = 0; j < i; j++) if (r[j].punti > r[i].punti) pos = j + 2;
+      if (i > 0 && r[i].punti === r[0].punti) pos = 1;
+      return '<p class="pbig">' + (pos === 1 ? 'Hai vinto!' : 'Sei ' + pos + '°') + '</p>' + miniClassifica(8) + '<p class="psmall">Grazie per aver giocato!</p>';
+    }
+  }
+  return '';
+}
+function vistaMaster(G) {
+  const s = PH.segreto, q = G.q || {};
+  const attesa = PH.attesaVer != null && PH.attesaVer === G.ver;
+  const dis = attesa ? ' disabled' : '';
+  const n = Object.keys(PH.giocatori).filter((id) => PH.giocatori[id].online !== false).length;
+  if (G.fase === 'lobby') {
+    return '<p class="pbig">Conduttore</p><p class="ptxt">' + n + (n === 1 ? ' giocatore collegato' : ' giocatori collegati') + '</p>' + miniClassifica() +
+      '<button type="button" class="btn big green wide" data-act="inizia"' + (n ? '' : ' disabled') + dis + '>Inizia la partita</button>';
+  }
+  if (G.fase === 'fine') {
+    return '<p class="pbig">Classifica</p>' + miniClassifica() + '<button type="button" class="btn big wide" data-act="nuova"' + dis + '>Nuova partita</button>';
+  }
+  const scheda = '<div class="mq"><p class="cat">Domanda ' + G.n + '/' + G.tot + (q.categoria ? ' · ' + esc(q.categoria) : '') + '</p><p class="q">' + esc(q.domanda) + '</p>' +
+    (q.immagine ? '<img src="' + esc(q.immagine) + '" alt="">' : '') + '</div>' +
+    '<div class="ansbox"><small>Risposta (solo per te)</small><b>' + esc(s ? s.risposta : '…') + '</b>' + (s && s.info ? '<p>' + esc(s.info) + '</p>' : '') + '</div>';
+  let parte = '';
+  switch (G.fase) {
+    case 'domanda':
+      parte = '<p class="ptxt">' + (G.errore ? '✘ ' + esc(nomePH(G.errore)) + ' ha sbagliato · si riapre il buzzer…' : 'Il buzzer si apre tra un attimo…') + '</p>' +
+        '<button type="button" class="btn ghost wide" data-act="rivela"' + dis + '>Nessuno: mostra la risposta</button>';
+      break;
+    case 'aperto':
+      parte = '<p class="ptxt" style="color:var(--green-l)">Buzzer aperto: aspetto le prenotazioni…</p><button type="button" class="btn ghost wide" data-act="rivela"' + dis + '>Nessuno: mostra la risposta</button>';
+      break;
+    case 'prenotato':
+      parte = '<p class="ptxt">🔔 Risponde ' + chiPH(G.chi) + '</p><div class="duo"><button type="button" class="btn green" data-act="giusta"' + dis + '>✔ Giusta</button><button type="button" class="btn red" data-act="sbagliata"' + dis + '>✘ Sbagliata</button></div>';
+      break;
+    case 'esito':
+      parte = '<p class="ptxt">' + (G.esito === 'giusta' ? '✔ Punto a ' + chiPH(G.chi) : G.esito === 'sbagliata' ? '✘ Nessuno ha indovinato' : 'Risposta mostrata a tutti') + '</p>' +
+        '<button type="button" class="btn big wide" data-act="prossima"' + dis + '>' + (G.n >= G.tot ? 'Classifica finale' : 'Prossima domanda') + '</button>';
+      break;
+  }
+  return scheda + parte + '<button type="button" class="btn ghost small" data-act="termina">Termina partita</button>';
+}
+
+/* =====================================================================
+   AVVIO
+   ===================================================================== */
+if (params.has('tv')) avviaTV(); else avviaTelefono();
+</script>
+</body>
+</html>
