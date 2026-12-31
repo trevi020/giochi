@@ -15,6 +15,8 @@ pronti all'uso, non frammenti.
   (con accesso anonimo) per far parlare TV e telefoni. La configurazione web di Firebase
   (`FIREBASE_CONFIG` in `buzzer/index.html`) è pubblica per natura; la sicurezza sta nelle regole
   `firebase/database.rules.json`. Nessun altro gioco deve usare servizi esterni.
+  Progetto Firebase di Alberto: `quizbuzzer-96e3c` (database in europe-west1, accesso Anonimo
+  attivo, dominio `trevi020.github.io` autorizzato).
 - **Percorsi sempre relativi** (`taboo/`, `../`, `carte.json`): il sito vive sotto
   `https://<utente>.github.io/<repo>/`, quindi un `/` iniziale punterebbe fuori dal sito.
 - **Niente build, niente framework, niente dipendenze npm.** Ogni gioco è un solo

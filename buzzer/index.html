@@ -406,7 +406,15 @@ button.buzz{cursor:pointer}
    Con null il gioco funziona solo in modalità prova (schede dello stesso browser).
    Aggiungendo ?prova all'indirizzo si forza la modalità prova anche con Firebase.
    ===================================================================== */
-const FIREBASE_CONFIG = null;
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCD45AmR0WVamajpt1RtgQy9wfZUA6RFgA",
+  authDomain: "quizbuzzer-96e3c.firebaseapp.com",
+  databaseURL: "https://quizbuzzer-96e3c-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "quizbuzzer-96e3c",
+  storageBucket: "quizbuzzer-96e3c.firebasestorage.app",
+  messagingSenderId: "382794585126",
+  appId: "1:382794585126:web:59206a2f638dc80dbd82e7"
+};
 const FIREBASE_VER = '10.12.2';
 
 const $ = (s, r) => (r || document).querySelector(s);
@@ -1283,7 +1291,7 @@ async function rientra(io) {
   } catch (e) { vistaEntra(io.codice, erroreRete(e)); NET = null; }
 }
 function collegaTelefono(io) {
-  Object.assign(PH, { codice: io.codice, id: io.id, nome: io.nome, ruolo: io.ruolo, visto: false, inviato: null, attesaVer: null });
+  Object.assign(PH, { codice: io.codice, id: io.id, nome: io.nome, ruolo: io.ruolo, visto: false, chiusa: false, inviato: null, attesaVer: null });
   scrivi(ID_STORE, LS_IO, io);
   if (ID_STORE !== LOC) scrivi(LOC, LS_IO, { nome: io.nome });   // ricorda il nome per la prossima volta
   try { history.replaceState(null, '', link({ s: io.codice })); } catch (e) { /* ok */ }
@@ -1299,7 +1307,10 @@ function collegaTelefono(io) {
       if (PH.giocatori[PH.id]) PH.visto = true;
       else if (PH.visto) {   // sparito: tolto dalla TV oppure stanza chiusa?
         PH.visto = false;
-        NET.get(R2('info')).then((i) => { if (i) tolto(); else stanzaChiusa(); }).catch(() => tolto());
+        setTimeout(() => {   // gli avvisi di Firebase possono arrivare in qualsiasi ordine
+          if (PH.chiusa) return;
+          NET.get(R2('info')).then((i) => { if (PH.chiusa) return; if (i) tolto(); else stanzaChiusa(); }).catch(() => { if (!PH.chiusa) tolto(); });
+        }, 400);
         return;
       }
     }
@@ -1317,6 +1328,7 @@ function collegaTelefono(io) {
 }
 function smetti() { PH.unsub.forEach((f) => { try { f(); } catch (e) { /* ok */ } }); PH.unsub = []; }
 function stanzaChiusa() {
+  PH.chiusa = true;
   smetti(); togli(ID_STORE, LS_IO);
   testata(''); pFoot._html = null; pFoot.innerHTML = '';
   pBody._html = null; pBody.innerHTML = '<p class="pbig">Stanza chiusa</p><p class="ptxt">La partita è finita. Grazie per aver giocato!</p>' +
